@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التقديمات | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>التقديمات (Submittals)</h1>
+            <p>إدارة ومتابعة تقديمات المقاولين</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-outline" id="btnExport"><i class="fas fa-download"></i> تصدير</button>
+            <button class="btn btn-primary" id="btnAdd"><i class="fas fa-plus"></i> إضافة تقديم</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4" style="margin-bottom: var(--sp-6);">
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">إجمالي التقديمات</div>
+              <div class="stat-card-value" id="statTotal">6</div>
+            </div>
+            <div class="stat-card-icon navy"><i class="fas fa-upload"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">معتمدة</div>
+              <div class="stat-card-value" id="statApproved">3</div>
+            </div>
+            <div class="stat-card-icon green"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">معلقة</div>
+              <div class="stat-card-value" id="statPending">2</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-clock"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">مرفوضة</div>
+              <div class="stat-card-value" id="statRejected">1</div>
+            </div>
+            <div class="stat-card-icon red"><i class="fas fa-times-circle"></i></div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="table-search"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="بحث في التقديمات..."></div>
+              <select class="table-filter" id="filterStatus">
+                <option value="">جميع الحالات</option>
+                <option value="معتمدة">معتمدة</option>
+                <option value="معلقة">معلقة</option>
+                <option value="مرفوضة">مرفوضة</option>
+                <option value="تحت المراجعة">تحت المراجعة</option>
+              </select>
+              <select class="table-filter" id="filterProject">
+                <option value="">جميع المشاريع</option>
+                <option value="برج المملكة">برج المملكة</option>
+                <option value="مجمع الواحة">مجمع الواحة</option>
+                <option value="مشروع النور">مشروع النور</option>
+              </select>
+            </div>
+            <div class="table-toolbar-right">
+              <button class="btn btn-outline btn-sm" id="btnExport2"><i class="fas fa-download"></i> تصدير</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>رقم التقديم</th>
+                  <th>العنوان</th>
+                  <th>المشروع</th>
+                  <th>المقاول</th>
+                  <th>نوع التقديم</th>
+                  <th>التاريخ</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info" id="tableInfo">عرض 1-6 من 6</span>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>initLayout('submittals', 'التقديمات');</script>
+  <script>
+(function(){
+  const SWAL_CONFIRM = '#F7941D';
+  const ROWS_PER_PAGE = 6;
+  let currentPage = 1;
+
+  let submittals = [
+    { id:'SUB-2026-001', title:'مواصفات خرسانة عادية FC30', project:'برج المملكة', contractor:'شركة الخرسانة الوطنية', type:'تصميمي', status:'معتمدة', date:'10/07/2026', notes:'تمت المراجعة والاعتماد من المهندس المشرف' },
+    { id:'SUB-2026-002', title:'مواصفات أنابيب التكييف المركزي', project:'مجمع الواحة', contractor:'مؤسسة التكييف الحديث', type:'تنفيذي', status:'معلقة', date:'14/07/2026', notes:'بانتظار مراجعة المهندس المعماري' },
+    { id:'SUB-2026-003', title:'مواصفات كابلات كهربائية 3 طور', project:'مشروع النور', contractor:'شركة الكهرباء المتخصصة', type:'إداري', status:'معتمدة', date:'17/07/2026', notes:'تم الاعتماد بعد التأكد من المطابقة للمعايير' },
+    { id:'SUB-2026-004', title:'مواصفات بلاط سيراميك 60x60', project:'برج المملكة', contractor:'شركة السيراميك الحديثة', type:'تصميمي', status:'مرفوضة', date:'19/07/2026', notes:'غير مطابق للمواصفات المطلوبة - يرجى الإعادة' },
+    { id:'SUB-2026-005', title:'مواصفات أبواب حديد مقاومة للحريق', project:'مجمع الواحة', contractor:'مؤسسة الأبواب المعدنية', type:'تنفيذي', status:'معلقة', date:'22/07/2026', notes:'جاري المراجعة من فريق السلامة' },
+    { id:'SUB-2026-006', title:'مواصفات نظام الإطفاء الآلي', project:'مشروع النور', contractor:'شركة السلامة للإطفاء', type:'تصميمي', status:'معتمدة', date:'25/07/2026', notes:'مطابق لمعايير Civil Defense' }
+  ];
+
+  const badgeClass = { 'معتمدة':'badge-success', 'معلقة':'badge-warning', 'مرفوضة':'badge-danger', 'تحت المراجعة':'badge-info' };
+  const typeBadgeClass = { 'تصميمي':'badge-primary', 'تنفيذي':'badge-info', 'إداري':'badge-warning' };
+
+  function renderTable(){
+    const search = document.getElementById('searchInput').value.trim().toLowerCase();
+    const fStatus = document.getElementById('filterStatus').value;
+    const fProject = document.getElementById('filterProject').value;
+
+    let filtered = submittals.filter(r => {
+      if(fStatus && r.status !== fStatus) return false;
+      if(fProject && r.project !== fProject) return false;
+      if(search && !(r.id.toLowerCase().includes(search)||r.title.toLowerCase().includes(search)||r.contractor.toLowerCase().includes(search))) return false;
+      return true;
+    });
+
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total/ROWS_PER_PAGE));
+    if(currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage-1)*ROWS_PER_PAGE;
+    const pageData = filtered.slice(start, start+ROWS_PER_PAGE);
+
+    const tbody = document.getElementById('tableBody');
+    tbody.innerHTML = '';
+    if(pageData.length === 0){
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2rem;color:#999;">لا توجد نتائج</td></tr>';
+    } else {
+      pageData.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${r.id}</strong></td>
+          <td>${r.title}</td>
+          <td>${r.project}</td>
+          <td>${r.contractor}</td>
+          <td><span class="badge ${typeBadgeClass[r.type]||'badge-info'}">${r.type}</span></td>
+          <td>${r.date}</td>
+          <td><span class="badge ${badgeClass[r.status]||'badge-secondary'}">${r.status}</span></td>
+          <td>
+            <div class="table-actions">
+              <button class="action-btn action-view" title="عرض" data-action="view" data-id="${r.id}"><i class="fas fa-eye"></i></button>
+              <button class="action-btn action-edit" title="تعديل" data-action="edit" data-id="${r.id}"><i class="fas fa-pen"></i></button>
+              <button class="action-btn action-delete" title="حذف" data-action="delete" data-id="${r.id}"><i class="fas fa-trash"></i></button>
+              ${r.status==='معلقة'||r.status==='تحت المراجعة'?`
+              <button class="action-btn action-view" title="اعتماد" data-action="approve" data-id="${r.id}" style="color:#22c55e"><i class="fas fa-check"></i></button>
+              <button class="action-btn action-delete" title="رفض" data-action="reject" data-id="${r.id}" style="color:#ef4444"><i class="fas fa-times"></i></button>`:''}
+            </div>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('tableInfo').textContent = total > 0
+      ? `عرض ${start+1}-${Math.min(start+ROWS_PER_PAGE,total)} من ${total} تقديم`
+      : 'لا توجد نتائج';
+
+    updateStats(filtered);
+    renderPagination(totalPages);
+  }
+
+  function updateStats(all){
+    const total = all.length;
+    document.getElementById('statTotal').textContent = total;
+    document.getElementById('statApproved').textContent = all.filter(r=>r.status==='معتمدة').length;
+    document.getElementById('statPending').textContent = all.filter(r=>r.status==='معلقة').length;
+    document.getElementById('statRejected').textContent = all.filter(r=>r.status==='مرفوضة').length;
+  }
+
+  function renderPagination(totalPages){
+    const pg = document.getElementById('pagination');
+    pg.innerHTML = '';
+    const mkBtn = (label, page, disabled, active) => {
+      const b = document.createElement('button');
+      b.className = 'pagination-btn' + (active?' active':'');
+      b.innerHTML = label;
+      if(disabled) b.disabled = true;
+      if(!disabled && page !== undefined) b.addEventListener('click', ()=>{ currentPage=page; renderTable(); });
+      pg.appendChild(b);
+    };
+    mkBtn('<i class="fas fa-chevron-right"></i>', currentPage-1, currentPage<=1);
+    for(let i=1;i<=totalPages;i++){
+      if(totalPages>7 && i>3 && i<totalPages-1 && Math.abs(i-currentPage)>1){ if(pg.lastChild.textContent!=='...') mkBtn('...', undefined, true); continue; }
+      mkBtn(i, i, false, i===currentPage);
+    }
+    mkBtn('<i class="fas fa-chevron-left"></i>', currentPage+1, currentPage>=totalPages);
+  }
+
+  function findById(id){ return submittals.find(r=>r.id===id); }
+
+  function getFormHTML(val){
+    return `
+    <div style="text-align:right">
+      <label style="display:block;margin-bottom:4px;font-weight:600">رقم التقديم</label>
+      <input id="swal-id" class="swal2-input" placeholder="رقم التقديم" value="${val?id:''}" style="direction:rtl;width:100%;box-sizing:border-box" ${val?'readonly':''}>
+      <label style="display:block;margin:8px 0 4px;font-weight:600">العنوان</label>
+      <input id="swal-title" class="swal2-input" placeholder="العنوان" value="${val?val.title:''}" style="direction:rtl;width:100%;box-sizing:border-box">
+      <label style="display:block;margin:8px 0 4px;font-weight:600">المشروع</label>
+      <select id="swal-project" class="swal2-select">
+        <option value="برج المملكة" ${val&&val.project==='برج المملكة'?'selected':''}>برج المملكة</option>
+        <option value="مجمع الواحة" ${val&&val.project==='مجمع الواحة'?'selected':''}>مجمع الواحة</option>
+        <option value="مشروع النور" ${val&&val.project==='مشروع النور'?'selected':''}>مشروع النور</option>
+      </select>
+      <label style="display:block;margin:8px 0 4px;font-weight:600">المقاول</label>
+      <input id="swal-contractor" class="swal2-input" placeholder="اسم المقاول" value="${val?val.contractor:''}" style="direction:rtl;width:100%;box-sizing:border-box">
+      <label style="display:block;margin:8px 0 4px;font-weight:600">نوع التقديم</label>
+      <select id="swal-type" class="swal2-select">
+        <option value="تصميمي" ${val&&val.type==='تصميمي'?'selected':''}>تصميمي</option>
+        <option value="تنفيذي" ${val&&val.type==='تنفيذي'?'selected':''}>تنفيذي</option>
+        <option value="إداري" ${val&&val.type==='إداري'?'selected':''}>إداري</option>
+      </select>
+      <label style="display:block;margin:8px 0 4px;font-weight:600">حالة المراجعة</label>
+      <select id="swal-status" class="swal2-select">
+        <option value="معلقة" ${val&&val.status==='معلقة'?'selected':''}>معلقة</option>
+        <option value="معتمدة" ${val&&val.status==='معتمدة'?'selected':''}>معتمدة</option>
+        <option value="مرفوضة" ${val&&val.status==='مرفوضة'?'selected':''}>مرفوضة</option>
+        <option value="تحت المراجعة" ${val&&val.status==='تحت المراجعة'?'selected':''}>تحت المراجعة</option>
+      </select>
+      <label style="display:block;margin:8px 0 4px;font-weight:600">التاريخ</label>
+      <input id="swal-date" class="swal2-input" type="text" placeholder="DD/MM/YYYY" value="${val?val.date:''}" style="direction:rtl;width:100%;box-sizing:border-box">
+      <label style="display:block;margin:8px 0 4px;font-weight:600">ملاحظات</label>
+      <textarea id="swal-notes" class="swal2-textarea" placeholder="ملاحظات إضافية" style="direction:rtl">${val?val.notes:''}</textarea>
+    </div>`;
+  }
+
+  function getFormValues(){
+    return {
+      id: document.getElementById('swal-id').value.trim(),
+      title: document.getElementById('swal-title').value.trim(),
+      project: document.getElementById('swal-project').value,
+      contractor: document.getElementById('swal-contractor').value.trim(),
+      type: document.getElementById('swal-type').value,
+      status: document.getElementById('swal-status').value,
+      date: document.getElementById('swal-date').value.trim(),
+      notes: document.getElementById('swal-notes').value.trim()
+    };
+  }
+
+  // Add
+  document.getElementById('btnAdd').addEventListener('click', function(){
+    const nextNum = submittals.length > 0
+      ? String(Math.max(...submittals.map(r=>parseInt(r.id.split('-')[2])))+1).padStart(3,'0')
+      : '001';
+    const genId = 'SUB-2026-' + nextNum;
+    Swal.fire({
+      title: 'إضافة تقديم جديد',
+      html: getFormHTML(),
+      showCancelButton: true,
+      confirmButtonText: 'حفظ',
+      cancelButtonText: 'إلغاء',
+      confirmButtonColor: SWAL_CONFIRM,
+      customClass: { popup: 'swal2-rtl' },
+      width: '600px',
+      preConfirm: () => {
+        const v = getFormValues();
+        if(!v.id||!v.title||!v.contractor||!v.date){ Swal.showValidationMessage('جميع الحقول مطلوبة'); return false; }
+        return v;
+      }
+    }).then(result => {
+      if(result.isConfirmed){
+        submittals.unshift(result.value);
+        currentPage = 1;
+        renderTable();
+        Swal.fire({ title:'تمت الإضافة', text:'تم إضافة التقديم بنجاح', icon:'success', confirmButtonColor: SWAL_CONFIRM });
+      }
+    });
+    setTimeout(()=>{ const el=document.getElementById('swal-id'); if(el) el.value=genId; },100);
+  });
+
+  // Export
+  const doExport = () => {
+    Swal.fire({ title:'جاري التصدير', text:'سيتم تصدير البيانات إلى ملف Excel', icon:'info', timer:1500, showConfirmButton:false, confirmButtonColor: SWAL_CONFIRM });
+  };
+  document.getElementById('btnExport').addEventListener('click', doExport);
+  document.getElementById('btnExport2').addEventListener('click', doExport);
+
+  // Table actions delegation
+  document.getElementById('tableBody').addEventListener('click', function(e){
+    const btn = e.target.closest('[data-action]');
+    if(!btn) return;
+    const action = btn.dataset.action;
+    const id = btn.dataset.id;
+    const row = findById(id);
+    if(!row) return;
+
+    if(action === 'view'){
+      Swal.fire({
+        title: 'تفاصيل التقديم',
+        html: `<div style="text-align:right;font-size:14px;line-height:2">
+          <strong>رقم التقديم:</strong> ${row.id}<br>
+          <strong>العنوان:</strong> ${row.title}<br>
+          <strong>المشروع:</strong> ${row.project}<br>
+          <strong>المقاول:</strong> ${row.contractor}<br>
+          <strong>نوع التقديم:</strong> <span class="badge ${typeBadgeClass[row.type]||'badge-info'}">${row.type}</span><br>
+          <strong>حالة المراجعة:</strong> <span class="badge ${badgeClass[row.status]||'badge-secondary'}">${row.status}</span><br>
+          <strong>التاريخ:</strong> ${row.date}<br>
+          <strong>ملاحظات:</strong> ${row.notes||'-'}</div>`,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: SWAL_CONFIRM,
+        customClass: { popup: 'swal2-rtl' }
+      });
+    }
+
+    if(action === 'edit'){
+      Swal.fire({
+        title: 'تعديل التقديم',
+        html: getFormHTML(row),
+        showCancelButton: true,
+        confirmButtonText: 'تحديث',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: SWAL_CONFIRM,
+        customClass: { popup: 'swal2-rtl' },
+        width: '600px',
+        preConfirm: () => {
+          const v = getFormValues();
+          if(!v.title||!v.contractor||!v.date){ Swal.showValidationMessage('جميع الحقول مطلوبة'); return false; }
+          return v;
+        }
+      }).then(result => {
+        if(result.isConfirmed){
+          Object.assign(row, result.value);
+          renderTable();
+          Swal.fire({ title:'تم التحديث', text:'تم تعديل التقديم بنجاح', icon:'success', confirmButtonColor: SWAL_CONFIRM });
+        }
+      });
+    }
+
+    if(action === 'delete'){
+      Swal.fire({
+        title: 'حذف التقديم',
+        html: `هل أنت متأكد من حذف التقديم <strong>${row.id}</strong>؟<br><small style="color:#999">${row.title}</small>`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، احذف',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#dc3545',
+        customClass: { popup: 'swal2-rtl' }
+      }).then(result => {
+        if(result.isConfirmed){
+          submittals = submittals.filter(r=>r.id!==id);
+          renderTable();
+          Swal.fire({ title:'تم الحذف', text:'تم حذف التقديم بنجاح', icon:'success', confirmButtonColor: SWAL_CONFIRM });
+        }
+      });
+    }
+
+    if(action === 'approve'){
+      Swal.fire({
+        title: 'اعتماد التقديم',
+        html: `هل تريد اعتماد التقديم <strong>${row.id}</strong>؟`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، اعتمد',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: SWAL_CONFIRM,
+        customClass: { popup: 'swal2-rtl' }
+      }).then(result => {
+        if(result.isConfirmed){
+          row.status = 'معتمدة';
+          renderTable();
+          Swal.fire({ title:'تم الاعتماد', text:'تم اعتماد التقديم بنجاح', icon:'success', confirmButtonColor: SWAL_CONFIRM });
+        }
+      });
+    }
+
+    if(action === 'reject'){
+      Swal.fire({
+        title: 'رفض التقديم',
+        html: `هل تريد رفض التقديم <strong>${row.id}</strong>؟`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، ارفض',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#dc3545',
+        customClass: { popup: 'swal2-rtl' }
+      }).then(result => {
+        if(result.isConfirmed){
+          row.status = 'مرفوضة';
+          renderTable();
+          Swal.fire({ title:'تم الرفض', text:'تم رفض التقديم', icon:'success', confirmButtonColor: SWAL_CONFIRM });
+        }
+      });
+    }
+  });
+
+  // Search & Filters
+  document.getElementById('searchInput').addEventListener('input', ()=>{ currentPage=1; renderTable(); });
+  document.getElementById('filterStatus').addEventListener('change', ()=>{ currentPage=1; renderTable(); });
+  document.getElementById('filterProject').addEventListener('change', ()=>{ currentPage=1; renderTable(); });
+
+  // Initial render
+  renderTable();
+})();
+  </script>
+</body>
+</html>

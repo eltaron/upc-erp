@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المعدات | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>إدارة المعدات</h1>
+            <p>تتبع المعدات وحالتها ومواعيد الصيانة</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-outline"><i class="fas fa-download"></i> تصدير</button>
+            <button class="btn btn-primary"><i class="fas fa-plus"></i> معدة جديدة</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4" style="margin-bottom: var(--sp-6);">
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">إجمالي المعدات</div>
+              <div class="stat-card-value">85</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-hard-hat"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">نشطة</div>
+              <div class="stat-card-value">62</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">تحت الصيانة</div>
+              <div class="stat-card-value">15</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-wrench"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">خارج الخدمة</div>
+              <div class="stat-card-value">8</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-power-off"></i></div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="table-search"><i class="fas fa-search"></i><input type="text" placeholder="بحث..."></div>
+            </div>
+            <div class="table-toolbar-right">
+              <button class="btn btn-outline btn-sm"><i class="fas fa-download"></i> تصدير</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>اسم المعدة</th>
+                  <th>النوع</th>
+                  <th>رقم التسلسلي</th>
+                  <th>الموقع الحالي</th>
+                  <th>المشروع المخصص</th>
+                  <th>تاريخ الصيانة القادمة</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>رافعة برجية TC-6015</strong></td>
+                  <td>رافعة برجية</td>
+                  <td><code>EQP-001</code></td>
+                  <td>مشروع أبراج الرياض</td>
+                  <td>أبراج الرياض السكنية</td>
+                  <td>15/08/2026</td>
+                  <td><span class="badge badge-success">نشطة</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" style="color:var(--color-danger)"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>حفارة كاتربيلر 320F</strong></td>
+                  <td>حفارة</td>
+                  <td><code>EQP-002</code></td>
+                  <td>مشروع طريق الملك فهد</td>
+                  <td>توسعة طريق الملك فهد</td>
+                  <td>01/09/2026</td>
+                  <td><span class="badge badge-success">نشطة</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" style="color:var(--color-danger)"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>خلاطة خرسانة 7.5 م3</strong></td>
+                  <td>خلاطة</td>
+                  <td><code>EQP-003</code></td>
+                  <td>مشروع مول الواحة</td>
+                  <td>مول الواحة التجاري</td>
+                  <td>20/07/2026</td>
+                  <td><span class="badge badge-warning">صيانة</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" style="color:var(--color-danger)"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>لودر فرونتير 966</strong></td>
+                  <td>لودر</td>
+                  <td><code>EQP-004</code></td>
+                  <td>مشروع مستشفى الملك فهد</td>
+                  <td>مستشفى الملك فهد التخصصي</td>
+                  <td>10/10/2026</td>
+                  <td><span class="badge badge-success">نشطة</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" style="color:var(--color-danger)"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>رافعة هيدروليكية 50T</strong></td>
+                  <td>رافعة هيدروليكية</td>
+                  <td><code>EQP-005</code></td>
+                  <td>المخزن الرئيسي</td>
+                  <td>--</td>
+                  <td>05/07/2026</td>
+                  <td><span class="badge badge-warning">صيانة</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" style="color:var(--color-danger)"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>كمبروسر متنقل</strong></td>
+                  <td>كمبروسر</td>
+                  <td><code>EQP-006</code></td>
+                  <td>مشروع حي الملقا</td>
+                  <td>مجمع حي الملقا السكني</td>
+                  <td>01/11/2026</td>
+                  <td><span class="badge badge-danger">خارج الخدمة</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" style="color:var(--color-danger)"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info">عرض 1-6 من 85</span>
+            <div class="pagination">
+              <button class="pagination-btn" disabled><i class="fas fa-chevron-right"></i></button>
+              <button class="pagination-btn active">1</button>
+              <button class="pagination-btn">2</button>
+              <button class="pagination-btn"><i class="fas fa-chevron-left"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+initLayout('equipment', 'المعدات');
+
+(function() {
+  const PER_PAGE = 6;
+  let currentPage = 1;
+  let searchQuery = '';
+  let statusFilter = '';
+
+  let data = [
+    { id:1, name:'رافعة برجية TC-6015', type:'رافعة', serial:'EQP-001', year:2022, location:'مشروع أبراج الرياض', project:'أبراج الرياض السكنية', status:'متاحة', assignee:'محمد العلي', nextMaintenance:'15/08/2026' },
+    { id:2, name:'حفارة كاتربيلر 320F', type:'حفارة', serial:'EQP-002', year:2021, location:'مشروع طريق الملك فهد', project:'توسعة طريق الملك فهد', status:'مستخدمة', assignee:'خالد الشمري', nextMaintenance:'01/09/2026' },
+    { id:3, name:'خلطة خرسانة 7.5 م3', type:'خلاطة', serial:'EQP-003', year:2020, location:'مشروع مول الواحة', project:'مول الواحة التجاري', status:'صيانة', assignee:'عبدالله الحربي', nextMaintenance:'20/07/2026' },
+    { id:4, name:'لودر فرونتير 966', type:'لودر', serial:'EQP-004', year:2023, location:'مشروع مستشفى الملك فهد', project:'مستشفى الملك فهد التخصصي', status:'متاحة', assignee:'سعد القحطاني', nextMaintenance:'10/10/2026' },
+    { id:5, name:'رافعة هيدروليكية 50T', type:'رافعة', serial:'EQP-005', year:2019, location:'المخزن الرئيسي', project:'--', status:'صيانة', assignee:'فهد الدوسري', nextMaintenance:'05/07/2026' },
+    { id:6, name:'كمبروسر متنقل', type:'كمبروسر', serial:'EQP-006', year:2020, location:'مشروع حي الملقا', project:'مجمع حي الملقا السكني', status:'مستخدمة', assignee:'عمر السبيعي', nextMaintenance:'01/11/2026' },
+    { id:7, name:'شاحنة نقل 10 طن', type:'شاحنة', serial:'EQP-007', year:2022, location:'مشروع أبراج الرياض', project:'أبراج الرياض السكنية', status:'متاحة', assignee:'ياسر المطيري', nextMaintenance:'20/12/2026' },
+    { id:8, name:'باص نقل عمال 25 مقعد', type:'باص', serial:'EQP-008', year:2021, location:'المخزن الرئيسي', project:'--', status:'مستخدمة', assignee:'ناصر الغامدي', nextMaintenance:'15/01/2027' }
+  ];
+
+  let nextId = 9;
+
+  function statusBadge(s) {
+    const m = { 'متاحة':'badge-success', 'مستخدمة':'badge-info', 'صيانة':'badge-warning' };
+    return '<span class="badge '+(m[s]||'badge-secondary')+'">'+s+'</span>';
+  }
+
+  function filtered() {
+    return data.filter(function(i) {
+      var ms = !searchQuery || (i.name+i.type+i.serial+i.location+i.project).includes(searchQuery);
+      var mf = !statusFilter || i.status === statusFilter;
+      return ms && mf;
+    });
+  }
+
+  function updateStats() {
+    var t = data.length, a = 0, u = 0, m = 0;
+    data.forEach(function(d) {
+      if (d.status === 'متاحة') a++;
+      else if (d.status === 'مستخدمة') u++;
+      else if (d.status === 'صيانة') m++;
+    });
+    var cards = document.querySelectorAll('.stat-card');
+    var vals = [t, a, m, u];
+    cards.forEach(function(c, i) {
+      var v = c.querySelector('.stat-card-value');
+      if (v && vals[i] !== undefined) v.textContent = vals[i];
+    });
+  }
+
+  function renderTable() {
+    var f = filtered();
+    var tp = Math.ceil(f.length / PER_PAGE) || 1;
+    if (currentPage > tp) currentPage = tp;
+    var s = (currentPage - 1) * PER_PAGE;
+    var page = f.slice(s, s + PER_PAGE);
+
+    var tbody = document.querySelector('.data-table tbody');
+    tbody.innerHTML = page.map(function(item) {
+      return '<tr>'+
+        '<td><strong>'+item.name+'</strong></td>'+
+        '<td>'+item.type+'</td>'+
+        '<td><code>'+item.serial+'</code></td>'+
+        '<td>'+item.location+'</td>'+
+        '<td>'+item.project+'</td>'+
+        '<td>'+item.nextMaintenance+'</td>'+
+        '<td>'+statusBadge(item.status)+'</td>'+
+        '<td><div class="dropdown">'+
+          '<button class="btn btn-ghost btn-sm" data-bs-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>'+
+          '<div class="dropdown-menu">'+
+            '<a class="dropdown-item view-btn" data-id="'+item.id+'"><i class="fas fa-eye"></i> عرض</a>'+
+            '<a class="dropdown-item edit-btn" data-id="'+item.id+'"><i class="fas fa-edit"></i> تعديل</a>'+
+            '<div class="dropdown-divider"></div>'+
+            '<a class="dropdown-item delete-btn" data-id="'+item.id+'" style="color:var(--color-danger)"><i class="fas fa-trash"></i> حذف</a>'+
+          '</div>'+
+        '</div></td>'+
+      '</tr>';
+    }).join('');
+
+    tbody.querySelectorAll('.view-btn').forEach(function(b) {
+      b.addEventListener('click', function() { viewItem(+this.dataset.id); });
+    });
+    tbody.querySelectorAll('.edit-btn').forEach(function(b) {
+      b.addEventListener('click', function() { editItem(+this.dataset.id); });
+    });
+    tbody.querySelectorAll('.delete-btn').forEach(function(b) {
+      b.addEventListener('click', function() { deleteItem(+this.dataset.id); });
+    });
+
+    renderPagination(f.length, tp);
+    updateStats();
+    var from = f.length ? s + 1 : 0;
+    var to = Math.min(s + PER_PAGE, f.length);
+    var info = document.querySelector('.table-info');
+    if (info) info.textContent = 'عرض ' + from + '-' + to + ' من ' + f.length;
+  }
+
+  function renderPagination(total, tp) {
+    var c = document.querySelector('.pagination');
+    var html = '<button class="pagination-btn" '+(currentPage<=1?'disabled':'')+' id="pg-prev"><i class="fas fa-chevron-right"></i></button>';
+    for (var i = 1; i <= tp; i++) {
+      html += '<button class="pagination-btn '+(currentPage===i?'active':'')+'" data-page="'+i+'">'+i+'</button>';
+    }
+    html += '<button class="pagination-btn" '+(currentPage>=tp?'disabled':'')+' id="pg-next"><i class="fas fa-chevron-left"></i></button>';
+    c.innerHTML = html;
+
+    c.querySelectorAll('[data-page]').forEach(function(b) {
+      b.addEventListener('click', function() { currentPage = +this.dataset.page; renderTable(); });
+    });
+    var prev = c.querySelector('#pg-prev');
+    var next = c.querySelector('#pg-next');
+    if (prev) prev.addEventListener('click', function() { if (currentPage > 1) { currentPage--; renderTable(); } });
+    if (next) next.addEventListener('click', function() { if (currentPage < tp) { currentPage++; renderTable(); } });
+  }
+
+  function showFormModal(title, item) {
+    var isEdit = !!item;
+    var types = ['شاحنة','سيارة','باص','رافعة','حفارة','لودر','خلاطة','كمبروسر','رافعة هيدروليكية'];
+    var statuses = ['متاحة','مستخدمة','صيانة'];
+
+    return Swal.fire({
+      title: title,
+      html: '<div style="text-align:right;direction:rtl">'+
+        '<div style="margin-bottom:12px"><label style="display:block;margin-bottom:4px;font-weight:600">اسم المعدة</label>'+
+          '<input id="eq-name" class="swal2-input" style="text-align:right;width:100%;margin:0" placeholder="اسم المعدة" value="'+(isEdit?item.name:'')+'"></div>'+
+        '<div style="margin-bottom:12px"><label style="display:block;margin-bottom:4px;font-weight:600">النوع</label>'+
+          '<select id="eq-type" class="swal2-select" style="text-align:right;width:100%;margin:0">'+
+          types.map(function(t){return '<option value="'+t+'" '+(isEdit&&item.type===t?'selected':'')+'>'+t+'</option>';}).join('')+'</select></div>'+
+        '<div style="margin-bottom:12px"><label style="display:block;margin-bottom:4px;font-weight:600">رقم التسلسلي</label>'+
+          '<input id="eq-serial" class="swal2-input" style="text-align:right;width:100%;margin:0" placeholder="EQP-XXX" value="'+(isEdit?item.serial:'')+'"></div>'+
+        '<div style="margin-bottom:12px"><label style="display:block;margin-bottom:4px;font-weight:600">سنة الصنع</label>'+
+          '<input id="eq-year" type="number" class="swal2-input" style="text-align:right;width:100%;margin:0" placeholder="2024" value="'+(isEdit?item.year:'')+'"></div>'+
+        '<div style="margin-bottom:12px"><label style="display:block;margin-bottom:4px;font-weight:600">الموقع الحالي</label>'+
+          '<input id="eq-location" class="swal2-input" style="text-align:right;width:100%;margin:0" placeholder="الموقع" value="'+(isEdit?item.location:'')+'"></div>'+
+        '<div style="margin-bottom:12px"><label style="display:block;margin-bottom:4px;font-weight:600">المشروع المخصص</label>'+
+          '<input id="eq-project" class="swal2-input" style="text-align:right;width:100%;margin:0" placeholder="المشروع" value="'+(isEdit&&item.project!=='--'?item.project:'')+'"></div>'+
+        '<div style="margin-bottom:12px"><label style="display:block;margin-bottom:4px;font-weight:600">الحالة</label>'+
+          '<select id="eq-status" class="swal2-select" style="text-align:right;width:100%;margin:0">'+
+          statuses.map(function(s){return '<option value="'+s+'" '+(isEdit&&item.status===s?'selected':'')+'>'+s+'</option>';}).join('')+'</select></div>'+
+        '<div style="margin-bottom:12px"><label style="display:block;margin-bottom:4px;font-weight:600">المسؤول</label>'+
+          '<input id="eq-assignee" class="swal2-input" style="text-align:right;width:100%;margin:0" placeholder="اسم المسؤول" value="'+(isEdit?item.assignee:'')+'"></div>'+
+        '<div style="margin-bottom:12px"><label style="display:block;margin-bottom:4px;font-weight:600">تاريخ الصيانة القادم</label>'+
+          '<input id="eq-maintenance" class="swal2-input" style="text-align:right;width:100%;margin:0" placeholder="DD/MM/YYYY" value="'+(isEdit?item.nextMaintenance:'')+'"></div>'+
+      '</div>',
+      showCancelButton: true,
+      confirmButtonText: isEdit ? 'حفظ التعديلات' : 'إضافة',
+      cancelButtonText: 'إلغاء',
+      confirmButtonColor: '#F7941D',
+      width: '600px',
+      preConfirm: function() {
+        var name = document.getElementById('eq-name').value.trim();
+        var serial = document.getElementById('eq-serial').value.trim();
+        if (!name) { Swal.showValidationMessage('اسم المعدة مطلوب'); return false; }
+        if (!serial) { Swal.showValidationMessage('رقم التسلسلي مطلوب'); return false; }
+        return {
+          name: name,
+          type: document.getElementById('eq-type').value,
+          serial: serial,
+          year: document.getElementById('eq-year').value || '--',
+          location: document.getElementById('eq-location').value || '--',
+          project: document.getElementById('eq-project').value || '--',
+          status: document.getElementById('eq-status').value,
+          assignee: document.getElementById('eq-assignee').value || '--',
+          nextMaintenance: document.getElementById('eq-maintenance').value || '--'
+        };
+      }
+    }).then(function(r) { return (r.isConfirmed && r.value) ? r.value : null; });
+  }
+
+  function addItem() {
+    showFormModal('إضافة معدة جديدة').then(function(v) {
+      if (v) {
+        data.push(Object.assign({ id: nextId++ }, v));
+        currentPage = Math.ceil(data.length / PER_PAGE);
+        renderTable();
+        Swal.fire({ icon:'success', title:'تمت الإضافة', text:'تمت إضافة المعدة بنجاح', confirmButtonColor:'#F7941D' });
+      }
+    });
+  }
+
+  function editItem(id) {
+    var item = data.find(function(d) { return d.id === id; });
+    if (!item) return;
+    showFormModal('تعديل المعدة', item).then(function(v) {
+      if (v) {
+        Object.assign(item, v);
+        renderTable();
+        Swal.fire({ icon:'success', title:'تم التعديل', text:'تم تعديل المعدة بنجاح', confirmButtonColor:'#F7941D' });
+      }
+    });
+  }
+
+  function viewItem(id) {
+    var item = data.find(function(d) { return d.id === id; });
+    if (!item) return;
+    Swal.fire({
+      title: item.name,
+      html: '<div style="text-align:right;direction:rtl"><table style="width:100%;border-collapse:collapse">'+
+        '<tr><td style="padding:8px;font-weight:600;border-bottom:1px solid #eee">النوع</td><td style="padding:8px;border-bottom:1px solid #eee">'+item.type+'</td></tr>'+
+        '<tr><td style="padding:8px;font-weight:600;border-bottom:1px solid #eee">رقم التسلسلي</td><td style="padding:8px;border-bottom:1px solid #eee">'+item.serial+'</td></tr>'+
+        '<tr><td style="padding:8px;font-weight:600;border-bottom:1px solid #eee">سنة الصنع</td><td style="padding:8px;border-bottom:1px solid #eee">'+item.year+'</td></tr>'+
+        '<tr><td style="padding:8px;font-weight:600;border-bottom:1px solid #eee">الموقع الحالي</td><td style="padding:8px;border-bottom:1px solid #eee">'+item.location+'</td></tr>'+
+        '<tr><td style="padding:8px;font-weight:600;border-bottom:1px solid #eee">المشروع المخصص</td><td style="padding:8px;border-bottom:1px solid #eee">'+item.project+'</td></tr>'+
+        '<tr><td style="padding:8px;font-weight:600;border-bottom:1px solid #eee">الحالة</td><td style="padding:8px;border-bottom:1px solid #eee">'+statusBadge(item.status)+'</td></tr>'+
+        '<tr><td style="padding:8px;font-weight:600;border-bottom:1px solid #eee">المسؤول</td><td style="padding:8px;border-bottom:1px solid #eee">'+item.assignee+'</td></tr>'+
+        '<tr><td style="padding:8px;font-weight:600">تاريخ الصيانة القادم</td><td style="padding:8px">'+item.nextMaintenance+'</td></tr>'+
+      '</table></div>',
+      confirmButtonText: 'إغلاق',
+      confirmButtonColor: '#F7941D',
+      width: '550px'
+    });
+  }
+
+  function deleteItem(id) {
+    var item = data.find(function(d) { return d.id === id; });
+    if (!item) return;
+    Swal.fire({
+      title: 'هل أنت متأكد؟',
+      text: 'سيتم حذف المعدة "' + item.name + '"',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#F7941D',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'نعم، احذف',
+      cancelButtonText: 'إلغاء'
+    }).then(function(r) {
+      if (r.isConfirmed) {
+        data = data.filter(function(d) { return d.id !== id; });
+        renderTable();
+        Swal.fire({ icon:'success', title:'تم الحذف', text:'تم حذف المعدة بنجاح', confirmButtonColor:'#F7941D' });
+      }
+    });
+  }
+
+  var toolbarLeft = document.querySelector('.table-toolbar-left');
+  if (toolbarLeft) {
+    toolbarLeft.insertAdjacentHTML('beforeend',
+      '<select id="statusFilter" class="btn btn-outline btn-sm" style="margin-left:8px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);cursor:pointer">'+
+        '<option value="">جميع الحالات</option>'+
+        '<option value="متاحة">متاحة</option>'+
+        '<option value="مستخدمة">مستخدمة</option>'+
+        '<option value="صيانة">صيانة</option>'+
+      '</select>'
+    );
+  }
+
+  var searchInput = document.querySelector('.table-search input');
+  if (searchInput) {
+    searchInput.addEventListener('input', function(e) {
+      searchQuery = e.target.value.trim();
+      currentPage = 1;
+      renderTable();
+    });
+  }
+
+  var statusFilterEl = document.getElementById('statusFilter');
+  if (statusFilterEl) {
+    statusFilterEl.addEventListener('change', function(e) {
+      statusFilter = e.target.value;
+      currentPage = 1;
+      renderTable();
+    });
+  }
+
+  var addBtn = document.querySelector('.page-header-actions .btn-primary');
+  if (addBtn) {
+    addBtn.addEventListener('click', addItem);
+  }
+
+  renderTable();
+})();
+  </script>
+</body>
+</html>

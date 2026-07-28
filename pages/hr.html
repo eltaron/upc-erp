@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الموارد البشرية | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>الموارد البشرية</h1>
+            <p>إدارة بيانات الموظفين والتعيينات والensions</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-outline"><i class="fas fa-download"></i> تصدير</button>
+            <button class="btn btn-primary"><i class="fas fa-plus"></i> إضافة موظف</button>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon orange">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-card-content">
+                <span class="stat-card-label">إجمالي الموظفين</span>
+                <span class="stat-card-value">186</span>
+                <span class="stat-card-change up"><i class="fas fa-arrow-up"></i> +8 جدد</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon green">
+                <i class="fas fa-user-check"></i>
+              </div>
+              <div class="stat-card-content">
+                <span class="stat-card-label">نشطين</span>
+                <span class="stat-card-value">172</span>
+                <span class="stat-card-change up"><i class="fas fa-arrow-up"></i> 92.5%</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon red">
+                <i class="fas fa-calendar-xmark"></i>
+              </div>
+              <div class="stat-card-content">
+                <span class="stat-card-label">إجازات</span>
+                <span class="stat-card-value">8</span>
+                <span class="stat-card-change down"><i class="fas fa-arrow-down"></i> -2 عن الأمس</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon navy">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div class="stat-card-content">
+                <span class="stat-card-label">طلبات معلقة</span>
+                <span class="stat-card-value">5</span>
+                <span class="stat-card-change up"><i class="fas fa-arrow-up"></i> تحتاج مراجعة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-toolbar">
+            <div class="d-flex gap-2 align-items-center">
+              <input type="text" class="form-control form-control-sm" placeholder="بحث عن موظف..." style="width: 220px;">
+              <select class="form-select form-select-sm" style="width: 150px;">
+                <option>جميع الأقسام</option>
+                <option>الهندسة</option>
+                <option>المالية</option>
+                <option>المشتريات</option>
+                <option>الموقع</option>
+                <option>الإدارة</option>
+              </select>
+              <select class="form-select form-select-sm" style="width: 150px;">
+                <option>جميع الحالات</option>
+                <option>نشط</option>
+                <option>إجازة</option>
+                <option>منتهي</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>المسمى</th>
+                  <th>القسم</th>
+                  <th>المشروع الحالي</th>
+                  <th>تاريخ التعيين</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="avatar-circle">خ</div>
+                      <div>
+                        <div class="fw-semibold">أ. خالد الشمري</div>
+                        <small class="text-muted">emp-001</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>مدير المشاريع</td>
+                  <td>الهندسة</td>
+                  <td>مشروع الواحة</td>
+                  <td>15/03/2019</td>
+                  <td><span class="status-chip active"><span class="dot"></span>نشط</span></td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" title="عرض"><i class="fas fa-eye"></i></button>
+                      <button class="btn btn-outline-secondary" title="تعديل"><i class="fas fa-pen"></i></button>
+                      <button class="btn btn-outline-danger" title="حذف"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="avatar-circle">س</div>
+                      <div>
+                        <div class="fw-semibold">أ. سعد العمري</div>
+                        <small class="text-muted">emp-002</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>مهندس موقع أول</td>
+                  <td>الهندسة</td>
+                  <td>مشروع النخيل</td>
+                  <td>01/08/2020</td>
+                  <td><span class="status-chip active"><span class="dot"></span>نشط</span></td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" title="عرض"><i class="fas fa-eye"></i></button>
+                      <button class="btn btn-outline-secondary" title="تعديل"><i class="fas fa-pen"></i></button>
+                      <button class="btn btn-outline-danger" title="حذف"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="avatar-circle">ف</div>
+                      <div>
+                        <div class="fw-semibold">أ. فهد الدوسري</div>
+                        <small class="text-muted">emp-003</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>مدير مالي</td>
+                  <td>المالية</td>
+                  <td>-</td>
+                  <td>20/11/2018</td>
+                  <td><span class="status-chip active"><span class="dot"></span>نشط</span></td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" title="عرض"><i class="fas fa-eye"></i></button>
+                      <button class="btn btn-outline-secondary" title="تعديل"><i class="fas fa-pen"></i></button>
+                      <button class="btn btn-outline-danger" title="حذف"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="avatar-circle">م</div>
+                      <div>
+                        <div class="fw-semibold">أ. محمد القحطاني</div>
+                        <small class="text-muted">emp-004</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>مسؤول المشتريات</td>
+                  <td>المشتريات</td>
+                  <td>مشروع الرياض الجديد</td>
+                  <td>05/01/2021</td>
+                  <td><span class="status-chip pending"><span class="dot"></span>إجازة</span></td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" title="عرض"><i class="fas fa-eye"></i></button>
+                      <button class="btn btn-outline-secondary" title="تعديل"><i class="fas fa-pen"></i></button>
+                      <button class="btn btn-outline-danger" title="حذف"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="avatar-circle">ع</div>
+                      <div>
+                        <div class="fw-semibold">أ. عبدالله العنزي</div>
+                        <small class="text-muted">emp-005</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>مهندس جودة</td>
+                  <td>الموقع</td>
+                  <td>مشروع الواحة</td>
+                  <td>12/06/2022</td>
+                  <td><span class="status-chip active"><span class="dot"></span>نشط</span></td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" title="عرض"><i class="fas fa-eye"></i></button>
+                      <button class="btn btn-outline-secondary" title="تعديل"><i class="fas fa-pen"></i></button>
+                      <button class="btn btn-outline-danger" title="حذف"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="avatar-circle">ن</div>
+                      <div>
+                        <div class="fw-semibold">أ. ناصر المطيري</div>
+                        <small class="text-muted">emp-006</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>محاسب أول</td>
+                  <td>المالية</td>
+                  <td>-</td>
+                  <td>03/09/2019</td>
+                  <td><span class="status-chip inactive"><span class="dot"></span>منتهي</span></td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" title="عرض"><i class="fas fa-eye"></i></button>
+                      <button class="btn btn-outline-secondary" title="تعديل"><i class="fas fa-pen"></i></button>
+                      <button class="btn btn-outline-danger" title="حذف"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+initLayout('hr', 'الموارد البشرية');
+
+let employees = [
+  { id: 'emp-001', name: 'أ. خالد الشمري', job: 'مدير المشاريع', dept: 'الهندسة', project: 'مشروع الواحة', joinDate: '15/03/2019', email: 'khalid@upc.com', phone: '0551234567', salary: '28000', status: 'نشط' },
+  { id: 'emp-002', name: 'أ. سعد العمري', job: 'مهندس موقع أول', dept: 'الهندسة', project: 'مشروع النخيل', joinDate: '01/08/2020', email: 'saad@upc.com', phone: '0557654321', salary: '22000', status: 'نشط' },
+  { id: 'emp-003', name: 'أ. فهد الدوسري', job: 'مدير مالي', dept: 'المالية', project: '-', joinDate: '20/11/2018', email: 'fahd@upc.com', phone: '0559876543', salary: '30000', status: 'نشط' },
+  { id: 'emp-004', name: 'أ. محمد القحطاني', job: 'مسؤول المشتريات', dept: 'المشتريات', project: 'مشروع الرياض الجديد', joinDate: '05/01/2021', email: 'mohammed@upc.com', phone: '0553456789', salary: '18000', status: 'إجازة' },
+  { id: 'emp-005', name: 'أ. عبدالله العنزي', job: 'مهندس جودة', dept: 'الموقع', project: 'مشروع الواحة', joinDate: '12/06/2022', email: 'abdullah@upc.com', phone: '0552345678', salary: '20000', status: 'نشط' },
+  { id: 'emp-006', name: 'أ. ناصر المطيري', job: 'محاسب أول', dept: 'المالية', project: '-', joinDate: '03/09/2019', email: 'nasser@upc.com', phone: '0558765432', salary: '19000', status: 'منتهي' },
+  { id: 'emp-007', name: 'أ. رائد الحربي', job: 'مشرف ميداني', dept: 'الموقع', project: 'مشروع النخيل', joinDate: '20/02/2023', email: 'raed@upc.com', phone: '0554567890', salary: '16000', status: 'نشط' },
+  { id: 'emp-008', name: 'أ. ساره القرني', job: 'مديرة موارد بشرية', dept: 'الإدارة', project: '-', joinDate: '10/07/2020', email: 'sarah@upc.com', phone: '0556789012', salary: '25000', status: 'نشط' }
+];
+
+let currentPage = 1;
+const perPage = 6;
+
+function getStatusChip(s) {
+  if (s === 'نشط') return '<span class="status-chip active"><span class="dot"></span>' + s + '</span>';
+  if (s === 'إجازة') return '<span class="status-chip pending"><span class="dot"></span>' + s + '</span>';
+  return '<span class="status-chip inactive"><span class="dot"></span>' + s + '</span>';
+}
+
+function getFiltered() {
+  const searchVal = document.querySelector('.table-toolbar input[type="text"]').value.trim().toLowerCase();
+  const deptVal = document.querySelectorAll('.table-toolbar select')[0].value;
+  const statusVal = document.querySelectorAll('.table-toolbar select')[1].value;
+  return employees.filter(e => {
+    if (searchVal && !e.name.toLowerCase().includes(searchVal) && !e.job.toLowerCase().includes(searchVal) && !e.id.toLowerCase().includes(searchVal)) return false;
+    if (deptVal !== 'جميع الأقسام' && e.dept !== deptVal) return false;
+    if (statusVal !== 'جميع الحالات' && e.status !== statusVal) return false;
+    return true;
+  });
+}
+
+function updateStats() {
+  const total = employees.length;
+  const active = employees.filter(e => e.status === 'نشط').length;
+  const leave = employees.filter(e => e.status === 'إجازة').length;
+  const terminated = employees.filter(e => e.status === 'منتهي').length;
+  const cards = document.querySelectorAll('.stat-card-value');
+  if (cards[0]) cards[0].textContent = total;
+  if (cards[1]) cards[1].textContent = active;
+  if (cards[2]) cards[2].textContent = leave;
+  if (cards[3]) cards[3].textContent = employees.filter(e => e.status === 'انتظار').length || 0;
+}
+
+function renderTable() {
+  const filtered = getFiltered();
+  const totalPages = Math.ceil(filtered.length / perPage) || 1;
+  if (currentPage > totalPages) currentPage = totalPages;
+  const start = (currentPage - 1) * perPage;
+  const page = filtered.slice(start, start + perPage);
+  const tbody = document.querySelector('.data-table tbody');
+  if (!page.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">لا توجد نتائج</td></tr>';
+  } else {
+    tbody.innerHTML = page.map(e => {
+      const initial = e.name.replace(/^أ\.\s*/, '').charAt(0);
+      return '<tr>' +
+        '<td><div class="d-flex align-items-center gap-2"><div class="avatar-circle">' + initial + '</div><div><div class="fw-semibold">' + e.name + '</div><small class="text-muted">' + e.id + '</small></div></div></td>' +
+        '<td>' + e.job + '</td>' +
+        '<td>' + e.dept + '</td>' +
+        '<td>' + e.project + '</td>' +
+        '<td>' + e.joinDate + '</td>' +
+        '<td>' + getStatusChip(e.status) + '</td>' +
+        '<td><div class="btn-group btn-group-sm">' +
+        '<button class="btn btn-outline-primary" title="عرض" onclick="viewEmployee(\'' + e.id + '\')"><i class="fas fa-eye"></i></button>' +
+        '<button class="btn btn-outline-secondary" title="تعديل" onclick="editEmployee(\'' + e.id + '\')"><i class="fas fa-pen"></i></button>' +
+        '<button class="btn btn-outline-danger" title="حذف" onclick="deleteEmployee(\'' + e.id + '\')"><i class="fas fa-trash"></i></button>' +
+        '</div></td></tr>';
+    }).join('');
+  }
+  renderPagination(filtered.length, totalPages);
+  updateStats();
+}
+
+function renderPagination(total, pages) {
+  let existing = document.querySelector('.table-pagination');
+  if (existing) existing.remove();
+  if (pages <= 1) return;
+  const wrapper = document.querySelector('.table-wrapper');
+  const div = document.createElement('div');
+  div.className = 'table-pagination d-flex justify-content-between align-items-center mt-3 px-3';
+  let html = '<small class="text-muted">عرض ' + ((currentPage - 1) * perPage + 1) + '-' + Math.min(currentPage * perPage, total) + ' من ' + total + '</small><div class="d-flex gap-1">';
+  html += '<button class="btn btn-outline-secondary btn-sm" onclick="goPage(' + (currentPage - 1) + ')" ' + (currentPage === 1 ? 'disabled' : '') + '><i class="fas fa-chevron-right"></i></button>';
+  for (let i = 1; i <= pages; i++) {
+    html += '<button class="btn btn-sm ' + (i === currentPage ? 'btn-primary' : 'btn-outline-secondary') + '" onclick="goPage(' + i + ')">' + i + '</button>';
+  }
+  html += '<button class="btn btn-outline-secondary btn-sm" onclick="goPage(' + (currentPage + 1) + ')" ' + (currentPage === pages ? 'disabled' : '') + '><i class="fas fa-chevron-left"></i></button></div>';
+  div.innerHTML = html;
+  wrapper.appendChild(div);
+}
+
+function goPage(p) {
+  currentPage = p;
+  renderTable();
+}
+
+function buildFormHTML(vals) {
+  vals = vals || {};
+  const options = ['نشط', 'إجازة', 'منتهي'].map(s => '<option value="' + s + '"' + (vals.status === s ? ' selected' : '') + '>' + s + '</option>').join('');
+  const deptOptions = ['الهندسة', 'المالية', 'المشتريات', 'الموقع', 'الإدارة'].map(d => '<option value="' + d + '"' + (vals.dept === d ? ' selected' : '') + '>' + d + '</option>').join('');
+  return '<div style="text-align:right">' +
+    '<label class="swal2-input-label">الاسم الكامل</label><input id="empName" class="swal2-input" value="' + (vals.name || '') + '" placeholder="الاسم الكامل">' +
+    '<label class="swal2-input-label">الوظيفة</label><input id="empJob" class="swal2-input" value="' + (vals.job || '') + '" placeholder="الوظيفة">' +
+    '<label class="swal2-input-label">القسم</label><select id="empDept" class="swal2-select">' + deptOptions + '</select>' +
+    '<label class="swal2-input-label">البريد الإلكتروني</label><input id="empEmail" class="swal2-input" value="' + (vals.email || '') + '" placeholder="البريد الإلكتروني">' +
+    '<label class="swal2-input-label">الجوال</label><input id="empPhone" class="swal2-input" value="' + (vals.phone || '') + '" placeholder="الجوال">' +
+    '<label class="swal2-input-label">تاريخ التعيين</label><input id="empDate" class="swal2-input" value="' + (vals.joinDate || '') + '" placeholder="DD/MM/YYYY">' +
+    '<label class="swal2-input-label">الراتب</label><input id="empSalary" class="swal2-input" value="' + (vals.salary || '') + '" placeholder="الراتب">' +
+    '<label class="swal2-input-label">الحالة</label><select id="empStatus" class="swal2-select">' + options + '</select>' +
+    '</div>';
+}
+
+function collectFormData() {
+  return {
+    name: document.getElementById('empName').value.trim(),
+    job: document.getElementById('empJob').value.trim(),
+    dept: document.getElementById('empDept').value,
+    email: document.getElementById('empEmail').value.trim(),
+    phone: document.getElementById('empPhone').value.trim(),
+    joinDate: document.getElementById('empDate').value.trim(),
+    salary: document.getElementById('empSalary').value.trim(),
+    status: document.getElementById('empStatus').value
+  };
+}
+
+function validateForm(data) {
+  if (!data.name || !data.job || !data.email || !data.phone || !data.joinDate || !data.salary) {
+    Swal.showValidationMessage('يرجى ملء جميع الحقول المطلوبة');
+    return false;
+  }
+  return true;
+}
+
+document.querySelector('.page-header-actions .btn-primary').addEventListener('click', function() {
+  Swal.fire({
+    title: 'إضافة موظف جديد',
+    html: buildFormHTML(),
+    showCancelButton: true,
+    confirmButtonText: 'إضافة',
+    cancelButtonText: 'إلغاء',
+    confirmButtonColor: '#F7941D',
+    width: 600,
+    customClass: { popup: 'swal-rtl' },
+    preConfirm: function() { return validateForm(collectFormData()); }
+  }).then(function(result) {
+    if (result.isConfirmed) {
+      const data = collectFormData();
+      const newId = 'emp-' + String(employees.length + 1).padStart(3, '0');
+      data.id = newId;
+      data.project = '-';
+      employees.push(data);
+      renderTable();
+      Swal.fire({ title: 'تمت الإضافة!', text: 'تم إضافة "' + data.name + '" بنجاح', icon: 'success', confirmButtonColor: '#F7941D' });
+    }
+  });
+});
+
+function viewEmployee(id) {
+  const e = employees.find(x => x.id === id);
+  if (!e) return;
+  Swal.fire({
+    title: 'بيانات الموظف',
+    html: '<div style="text-align:right;direction:rtl;line-height:2.2;font-size:14px">' +
+      '<b>الاسم:</b> ' + e.name + '<br>' +
+      '<b>الرقم الوظيفي:</b> ' + e.id + '<br>' +
+      '<b>الوظيفة:</b> ' + e.job + '<br>' +
+      '<b>القسم:</b> ' + e.dept + '<br>' +
+      '<b>المشروع الحالي:</b> ' + e.project + '<br>' +
+      '<b>البريد:</b> ' + e.email + '<br>' +
+      '<b>الجوال:</b> ' + e.phone + '<br>' +
+      '<b>تاريخ التعيين:</b> ' + e.joinDate + '<br>' +
+      '<b>الراتب:</b> ' + Number(e.salary).toLocaleString() + ' ر.س<br>' +
+      '<b>الحالة:</b> ' + e.status +
+      '</div>',
+    confirmButtonText: 'إغلاق',
+    confirmButtonColor: '#F7941D',
+    width: 500
+  });
+}
+
+function editEmployee(id) {
+  const e = employees.find(x => x.id === id);
+  if (!e) return;
+  Swal.fire({
+    title: 'تعديل بيانات الموظف',
+    html: buildFormHTML(e),
+    showCancelButton: true,
+    confirmButtonText: 'حفظ التعديلات',
+    cancelButtonText: 'إلغاء',
+    confirmButtonColor: '#F7941D',
+    width: 600,
+    customClass: { popup: 'swal-rtl' },
+    preConfirm: function() { return validateForm(collectFormData()); }
+  }).then(function(result) {
+    if (result.isConfirmed) {
+      const data = collectFormData();
+      Object.assign(e, data);
+      renderTable();
+      Swal.fire({ title: 'تم التعديل!', text: 'تم تعديل بيانات "' + data.name + '" بنجاح', icon: 'success', confirmButtonColor: '#F7941D' });
+    }
+  });
+}
+
+function deleteEmployee(id) {
+  const e = employees.find(x => x.id === id);
+  if (!e) return;
+  Swal.fire({
+    title: 'حذف الموظف',
+    text: 'هل أنت متأكد من حذف "' + e.name + '"؟ لا يمكن التراجع عن هذا الإجراء.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#F7941D',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'نعم، احذف',
+    cancelButtonText: 'إلغاء'
+  }).then(function(result) {
+    if (result.isConfirmed) {
+      employees = employees.filter(x => x.id !== id);
+      renderTable();
+      Swal.fire({ title: 'تم الحذف!', text: 'تم حذف الموظف بنجاح', icon: 'success', confirmButtonColor: '#F7941D' });
+    }
+  });
+}
+
+document.querySelector('.table-toolbar input[type="text"]').addEventListener('input', function() { currentPage = 1; renderTable(); });
+document.querySelectorAll('.table-toolbar select').forEach(function(sel) {
+  sel.addEventListener('change', function() { currentPage = 1; renderTable(); });
+});
+
+renderTable();
+  </script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العملاء | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>العملاء</h1>
+            <p>إدارة قاعدة بيانات العملاء</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-outline" id="btnExport"><i class="fas fa-download"></i> تصدير</button>
+            <button class="btn btn-primary" id="btnAddClient"><i class="fas fa-plus"></i> عميل جديد</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4" style="margin-bottom: var(--sp-6);">
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">إجمالي العملاء</div>
+              <div class="stat-card-value">156</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-users"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">عملاء نشطين</div>
+              <div class="stat-card-value">128</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-user-check"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">عملاء جدد هذا الشهر</div>
+              <div class="stat-card-value">12</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-user-plus"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">إجمالي العقود</div>
+              <div class="stat-card-value">89</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-file-contract"></i></div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="table-search"><i class="fas fa-search"></i><input type="text" placeholder="بحث بالاسم أو الشركة..." id="searchInput"></div>
+              <button class="btn btn-outline btn-sm" id="btnAddNote"><i class="fas fa-sticky-note"></i> إضافة ملاحظة</button>
+              <button class="btn btn-outline btn-sm" id="btnAddActivity"><i class="fas fa-bolt"></i> إضافة نشاط</button>
+              <button class="btn btn-outline btn-sm" id="btnAttachments"><i class="fas fa-paperclip"></i> المرفقات</button>
+              <button class="btn btn-outline btn-sm" id="btnChangeLog"><i class="fas fa-history"></i> سجل التغييرات</button>
+            </div>
+            <div class="table-toolbar-right">
+              <button class="btn btn-outline btn-sm" id="btnExportTable"><i class="fas fa-download"></i> تصدير</button>
+              <button class="btn btn-outline btn-sm" id="btnPrint"><i class="fas fa-print"></i> طباعة</button>
+              <button class="btn btn-outline btn-sm" id="btnRefresh"><i class="fas fa-sync-alt"></i> إعادة تعيين</button>
+              <button class="btn btn-danger btn-sm" id="btnBulkDelete"><i class="fas fa-trash"></i> حذف المحدد</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="clientsTable">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="selectAll"></th>
+                  <th>الاسم</th>
+                  <th>الشركة</th>
+                  <th>البريد</th>
+                  <th>الهاتف</th>
+                  <th>المدينة</th>
+                  <th>عدد المشاريع</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" class="row-check"></td>
+                  <td><strong>أ. محمد العلي</strong></td>
+                  <td>شركة الأفق للتطوير</td>
+                  <td>mohammed@alufuq.sa</td>
+                  <td dir="ltr">+966 55 123 4567</td>
+                  <td>الرياض</td>
+                  <td><span class="badge badge-success">5</span></td>
+                  <td><span class="status-chip active"><span class="dot"></span> نشط</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item btn-view" data-name="أ. محمد العلي" data-company="شركة الأفق للتطوير" data-email="mohammed@alufuq.sa" data-phone="+966 55 123 4567" data-city="الرياض" data-address="حي العليا، الرياض" data-notes="عميل دائم منذ 2020" data-status="نشط" data-projects="5"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item btn-edit" data-name="أ. محمد العلي" data-company="شركة الأفق للتطوير" data-email="mohammed@alufuq.sa" data-phone="+966 55 123 4567" data-city="الرياض" data-address="حي العليا، الرياض" data-notes="عميل دائم منذ 2020" data-status="نشط"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item btn-delete" style="color:var(--color-danger)" data-name="أ. محمد العلي"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="row-check"></td>
+                  <td><strong>أ. خالد الراشد</strong></td>
+                  <td>مؤسسة الراشد للمقاولات</td>
+                  <td>khalid@alrashid-contracting.sa</td>
+                  <td dir="ltr">+966 50 987 6543</td>
+                  <td>جدة</td>
+                  <td><span class="badge badge-success">8</span></td>
+                  <td><span class="status-chip active"><span class="dot"></span> نشط</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item btn-view" data-name="أ. خالد الراشد" data-company="مؤسسة الراشد للمقاولات" data-email="khalid@alrashid-contracting.sa" data-phone="+966 50 987 6543" data-city="جدة" data-address="حي الروضة، جدة" data-notes="مقاول رئيسي" data-status="نشط" data-projects="8"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item btn-edit" data-name="أ. خالد الراشد" data-company="مؤسسة الراشد للمقاولات" data-email="khalid@alrashid-contracting.sa" data-phone="+966 50 987 6543" data-city="جدة" data-address="حي الروضة، جدة" data-notes="مقاول رئيسي" data-status="نشط"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item btn-delete" style="color:var(--color-danger)" data-name="أ. خالد الراشد"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="row-check"></td>
+                  <td><strong>أ. سعيد الحربي</strong></td>
+                  <td>شركة المشرق العقارية</td>
+                  <td>saeed@almashreq-re.sa</td>
+                  <td dir="ltr">+966 53 456 7890</td>
+                  <td>الدمام</td>
+                  <td><span class="badge badge-success">3</span></td>
+                  <td><span class="status-chip active"><span class="dot"></span> نشط</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item btn-view" data-name="أ. سعيد الحربي" data-company="شركة المشرق العقارية" data-email="saeed@almashreq-re.sa" data-phone="+966 53 456 7890" data-city="الدمام" data-address="حي الفيصلية، الدمام" data-notes="شريك استراتيجي" data-status="نشط" data-projects="3"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item btn-edit" data-name="أ. سعيد الحربي" data-company="شركة المشرق العقارية" data-email="saeed@almashreq-re.sa" data-phone="+966 53 456 7890" data-city="الدمام" data-address="حي الفيصلية، الدمام" data-notes="شريك استراتيجي" data-status="نشط"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item btn-delete" style="color:var(--color-danger)" data-name="أ. سعيد الحربي"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="row-check"></td>
+                  <td><strong>أ. عبدالرحمن السبيعي</strong></td>
+                  <td>مجموعة السبيعي للتطوير</td>
+                  <td>abdulrahman@alsubeai-dev.sa</td>
+                  <td dir="ltr">+966 54 321 0987</td>
+                  <td>الرياض</td>
+                  <td><span class="badge badge-success">12</span></td>
+                  <td><span class="status-chip active"><span class="dot"></span> نشط</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item btn-view" data-name="أ. عبدالرحمن السبيعي" data-company="مجموعة السبيعي للتطوير" data-email="abdulrahman@alsubeai-dev.sa" data-phone="+966 54 321 0987" data-city="الرياض" data-address="حي الملقا، الرياض" data-notes="عميل VIP" data-status="نشط" data-projects="12"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item btn-edit" data-name="أ. عبدالرحمن السبيعي" data-company="مجموعة السبيعي للتطوير" data-email="abdulrahman@alsubeai-dev.sa" data-phone="+966 54 321 0987" data-city="الرياض" data-address="حي الملقا، الرياض" data-notes="عميل VIP" data-status="نشط"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item btn-delete" style="color:var(--color-danger)" data-name="أ. عبدالرحمن السبيعي"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="row-check"></td>
+                  <td><strong>أ. فهد القحطاني</strong></td>
+                  <td>شركة نقاء للتجهيزات</td>
+                  <td>fahd@naqaa-equip.sa</td>
+                  <td dir="ltr">+966 56 789 0123</td>
+                  <td>مكة المكرمة</td>
+                  <td><span class="badge badge-success">2</span></td>
+                  <td><span class="badge badge-warning">قيد الانتظار</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item btn-view" data-name="أ. فهد القحطاني" data-company="شركة نقاء للتجهيزات" data-email="fahd@naqaa-equip.sa" data-phone="+966 56 789 0123" data-city="مكة المكرمة" data-address="حي العزيزية، مكة" data-notes="قيد المراجعة" data-status="قيد الانتظار" data-projects="2"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item btn-edit" data-name="أ. فهد القحطاني" data-company="شركة نقاء للتجهيزات" data-email="fahd@naqaa-equip.sa" data-phone="+966 56 789 0123" data-city="مكة المكرمة" data-address="حي العزيزية، مكة" data-notes="قيد المراجعة" data-status="قيد الانتظار"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item btn-delete" style="color:var(--color-danger)" data-name="أ. فهد القحطاني"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="row-check"></td>
+                  <td><strong>أ. نورة الشمري</strong></td>
+                  <td>مؤسسة الإنشاءات الحديثة</td>
+                  <td>noura@modern-construction.sa</td>
+                  <td dir="ltr">+966 57 654 3210</td>
+                  <td>جدة</td>
+                  <td><span class="badge badge-success">7</span></td>
+                  <td><span class="status-chip active"><span class="dot"></span> نشط</span></td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item btn-view" data-name="أ. نورة الشمري" data-company="مؤسسة الإنشاءات الحديثة" data-email="noura@modern-construction.sa" data-phone="+966 57 654 3210" data-city="جدة" data-address="حي النعيم، جدة" data-notes="عميلة نشطة" data-status="نشط" data-projects="7"><i class="fas fa-eye"></i> عرض</a>
+                        <a class="dropdown-item btn-edit" data-name="أ. نورة الشمري" data-company="مؤسسة الإنشاءات الحديثة" data-email="noura@modern-construction.sa" data-phone="+966 57 654 3210" data-city="جدة" data-address="حي النعيم، جدة" data-notes="عميلة نشطة" data-status="نشط"><i class="fas fa-edit"></i> تعديل</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item btn-delete" style="color:var(--color-danger)" data-name="أ. نورة الشمري"><i class="fas fa-trash"></i> حذف</a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info">عرض 1-6 من 156</span>
+            <div class="pagination">
+              <button class="pagination-btn" data-page="prev"><i class="fas fa-chevron-right"></i></button>
+              <button class="pagination-btn active" data-page="1">1</button>
+              <button class="pagination-btn" data-page="2">2</button>
+              <button class="pagination-btn" data-page="3">3</button>
+              <button class="pagination-btn" data-page="next"><i class="fas fa-chevron-left"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>initLayout('clients', 'العملاء');</script>
+  <script>
+    const swConfirm = { confirmButtonColor: '#F7941D' };
+    const swRTL = { customClass: { popup: 'swal2-rtl-popup' } };
+    const swOpts = { ...swConfirm, ...swRTL };
+
+    function clientFormHTML(name, company, email, phone, city, address, notes, status) {
+      const s = status || 'نشط';
+      return `
+        <div style="text-align:right; direction:rtl;">
+          <label style="display:block; margin-bottom:4px; font-weight:600;">اسم العميل</label>
+          <input id="sw-name" class="swal2-input" placeholder="اسم العميل" value="${name || ''}" style="text-align:right; direction:rtl; width:100%;">
+          <label style="display:block; margin-bottom:4px; margin-top:12px; font-weight:600;">البريد الإلكتروني</label>
+          <input id="sw-email" class="swal2-input" type="email" placeholder="example@email.com" value="${email || ''}" style="text-align:right; direction:rtl; width:100%;">
+          <label style="display:block; margin-bottom:4px; margin-top:12px; font-weight:600;">الجوال</label>
+          <input id="sw-phone" class="swal2-input" placeholder="+966 5X XXX XXXX" value="${phone || ''}" style="text-align:right; direction:rtl; width:100%;">
+          <label style="display:block; margin-bottom:4px; margin-top:12px; font-weight:600;">المدينة</label>
+          <input id="sw-city" class="swal2-input" placeholder="المدينة" value="${city || ''}" style="text-align:right; direction:rtl; width:100%;">
+          <label style="display:block; margin-bottom:4px; margin-top:12px; font-weight:600;">العنوان</label>
+          <input id="sw-address" class="swal2-input" placeholder="العنوان التفصيلي" value="${address || ''}" style="text-align:right; direction:rtl; width:100%;">
+          <label style="display:block; margin-bottom:4px; margin-top:12px; font-weight:600;">الشركة</label>
+          <input id="sw-company" class="swal2-input" placeholder="اسم الشركة" value="${company || ''}" style="text-align:right; direction:rtl; width:100%;">
+          <label style="display:block; margin-bottom:4px; margin-top:12px; font-weight:600;">ملاحظات</label>
+          <textarea id="sw-notes" class="swal2-textarea" placeholder="ملاحظات إضافية" style="text-align:right; direction:rtl; width:100%;">${notes || ''}</textarea>
+          <label style="display:block; margin-bottom:4px; margin-top:12px; font-weight:600;">الحالة</label>
+          <select id="sw-status" class="swal2-select" style="text-align:right; direction:rtl; width:100%;">
+            <option value="نشط" ${s === 'نشط' ? 'selected' : ''}>نشط</option>
+            <option value="غير نشط" ${s === 'غير نشط' ? 'selected' : ''}>غير نشط</option>
+            <option value="قيد الانتظار" ${s === 'قيد الانتظار' ? 'selected' : ''}>قيد الانتظار</option>
+          </select>
+        </div>
+      `;
+    }
+
+    function getFormData() {
+      return {
+        name: document.getElementById('sw-name')?.value || '',
+        email: document.getElementById('sw-email')?.value || '',
+        phone: document.getElementById('sw-phone')?.value || '',
+        city: document.getElementById('sw-city')?.value || '',
+        address: document.getElementById('sw-address')?.value || '',
+        company: document.getElementById('sw-company')?.value || '',
+        notes: document.getElementById('sw-notes')?.value || '',
+        status: document.getElementById('sw-status')?.value || 'نشط'
+      };
+    }
+
+    document.getElementById('btnAddClient').addEventListener('click', function () {
+      Swal.fire({
+        title: 'إضافة عميل جديد',
+        html: clientFormHTML(),
+        showCancelButton: true,
+        confirmButtonText: 'إضافة',
+        cancelButtonText: 'إلغاء',
+        ...swOpts,
+        preConfirm: () => {
+          const d = getFormData();
+          if (!d.name) { Swal.showValidationMessage('اسم العميل مطلوب'); return false; }
+          return d;
+        }
+      }).then(r => {
+        if (r.isConfirmed) {
+          Swal.fire({ icon: 'success', title: 'تمت الإضافة', text: 'تم إضافة العميل بنجاح', ...swOpts });
+        }
+      });
+    });
+
+    document.querySelectorAll('.btn-edit').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const d = this.dataset;
+        Swal.fire({
+          title: 'تعديل بيانات العميل',
+          html: clientFormHTML(d.name, d.company, d.email, d.phone, d.city, d.address, d.notes, d.status),
+          showCancelButton: true,
+          confirmButtonText: 'حفظ التعديلات',
+          cancelButtonText: 'إلغاء',
+          ...swOpts,
+          preConfirm: () => {
+            const fd = getFormData();
+            if (!fd.name) { Swal.showValidationMessage('اسم العميل مطلوب'); return false; }
+            return fd;
+          }
+        }).then(r => {
+          if (r.isConfirmed) {
+            Swal.fire({ icon: 'success', title: 'تم التعديل', text: 'تم تعديل بيانات العميل بنجاح', ...swOpts });
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.btn-view').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const d = this.dataset;
+        Swal.fire({
+          title: 'تفاصيل العميل',
+          html: `
+            <div style="text-align:right; direction:rtl; padding:10px;">
+              <div style="background:#f9f9f9; border-radius:12px; padding:20px; border:1px solid #eee;">
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px; border-bottom:1px solid #eee; padding-bottom:12px;">
+                  <div style="width:50px; height:50px; border-radius:50%; background:#F7941D; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:bold;">${d.name ? d.name.charAt(0) : '?'}</div>
+                  <div>
+                    <div style="font-size:16px; font-weight:700;">${d.name}</div>
+                    <div style="color:#888; font-size:13px;">${d.company}</div>
+                  </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                  <div><i class="fas fa-envelope" style="color:#F7941D;"></i> <strong>البريد:</strong><br>${d.email}</div>
+                  <div><i class="fas fa-phone" style="color:#F7941D;"></i> <strong>الجوال:</strong><br>${d.phone}</div>
+                  <div><i class="fas fa-city" style="color:#F7941D;"></i> <strong>المدينة:</strong><br>${d.city}</div>
+                  <div><i class="fas fa-map-marker-alt" style="color:#F7941D;"></i> <strong>العنوان:</strong><br>${d.address}</div>
+                  <div><i class="fas fa-project-diagram" style="color:#F7941D;"></i> <strong>المشاريع:</strong><br>${d.projects}</div>
+                  <div><i class="fas fa-info-circle" style="color:#F7941D;"></i> <strong>الحالة:</strong><br>${d.status}</div>
+                </div>
+                ${d.notes ? `<div style="margin-top:12px; border-top:1px solid #eee; padding-top:12px;"><i class="fas fa-sticky-note" style="color:#F7941D;"></i> <strong>ملاحظات:</strong><br>${d.notes}</div>` : ''}
+              </div>
+            </div>
+          `,
+          confirmButtonText: 'إغلاق',
+          ...swOpts,
+          customClass: { popup: 'swal2-wide-popup' }
+        });
+      });
+    });
+
+    document.querySelectorAll('.btn-delete').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const name = this.dataset.name;
+        Swal.fire({
+          title: 'هل أنت متأكد؟',
+          text: `سيتم حذف العميل "${name}" نهائياً`,
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: 'نعم، احذف',
+          cancelButtonText: 'إلغاء',
+          ...swOpts
+        }).then(r => {
+          if (r.isConfirmed) {
+            Swal.fire({ icon: 'success', title: 'تم الحذف', text: `تم حذف العميل "${name}" بنجاح`, ...swOpts });
+          }
+        });
+      });
+    });
+
+    document.getElementById('btnExport').addEventListener('click', function () {
+      Swal.fire({ icon: 'success', title: 'تم التصدير بنجاح', text: 'تم تصدير بيانات العملاء بنجاح', ...swOpts });
+    });
+
+    document.getElementById('btnExportTable').addEventListener('click', function () {
+      Swal.fire({ icon: 'success', title: 'تم التصدير بنجاح', text: 'تم تصدير بيانات العملاء بنجاح', ...swOpts });
+    });
+
+    document.getElementById('btnPrint').addEventListener('click', function () {
+      window.print();
+    });
+
+    document.getElementById('btnRefresh').addEventListener('click', function () {
+      Swal.fire({ icon: 'info', title: 'جاري إعادة التحميل', text: 'تم إعادة تحميل البيانات', ...swOpts }).then(() => {
+        location.reload();
+      });
+    });
+
+    document.getElementById('btnBulkDelete').addEventListener('click', function () {
+      const checked = document.querySelectorAll('.row-check:checked').length;
+      if (checked === 0) {
+        Swal.fire({ icon: 'info', title: 'لا يوجد تحديد', text: 'يرجى تحديد عميل واحد على الأقل', ...swOpts });
+        return;
+      }
+      Swal.fire({
+        title: 'حذف المحدد',
+        text: `سيتم حذف ${checked} عميل/عملاء محدد/ين`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، احذف الكل',
+        cancelButtonText: 'إلغاء',
+        ...swOpts
+      }).then(r => {
+        if (r.isConfirmed) {
+          Swal.fire({ icon: 'success', title: 'تم الحذف', text: `تم حذف ${checked} عميل بنجاح`, ...swOpts });
+        }
+      });
+    });
+
+    document.getElementById('selectAll').addEventListener('change', function () {
+      document.querySelectorAll('.row-check').forEach(cb => {
+        cb.checked = document.getElementById('selectAll').checked;
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      document.querySelectorAll('#clientsTable tbody tr').forEach(tr => {
+        const text = tr.textContent.toLowerCase();
+        tr.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+
+    document.getElementById('btnAddNote').addEventListener('click', function () {
+      Swal.fire({
+        title: 'إضافة ملاحظة',
+        html: `
+          <div style="text-align:right; direction:rtl;">
+            <label style="display:block; margin-bottom:4px; font-weight:600;">العميل</label>
+            <select id="sw-client-note" class="swal2-select" style="text-align:right; direction:rtl; width:100%;">
+              <option>أ. محمد العلي</option>
+              <option>أ. خالد الراشد</option>
+              <option>أ. سعيد الحربي</option>
+              <option>أ. عبدالرحمن السبيعي</option>
+              <option>أ. فهد القحطاني</option>
+              <option>أ. نورة الشمري</option>
+            </select>
+            <label style="display:block; margin-bottom:4px; margin-top:12px; font-weight:600;">الملاحظة</label>
+            <textarea id="sw-note-text" class="swal2-textarea" placeholder="اكتب الملاحظة هنا..." style="text-align:right; direction:rtl; width:100%;"></textarea>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'حفظ الملاحظة',
+        cancelButtonText: 'إلغاء',
+        ...swOpts,
+        preConfirm: () => {
+          const t = document.getElementById('sw-note-text')?.value;
+          if (!t) { Swal.showValidationMessage('يرجى كتابة الملاحظة'); return false; }
+          return t;
+        }
+      }).then(r => {
+        if (r.isConfirmed) {
+          Swal.fire({ icon: 'success', title: 'تم الحفظ', text: 'تم إضافة الملاحظة بنجاح', ...swOpts });
+        }
+      });
+    });
+
+    document.getElementById('btnAddActivity').addEventListener('click', function () {
+      Swal.fire({
+        title: 'إضافة نشاط',
+        html: `
+          <div style="text-align:right; direction:rtl;">
+            <label style="display:block; margin-bottom:4px; font-weight:600;">العميل</label>
+            <select id="sw-client-activity" class="swal2-select" style="text-align:right; direction:rtl; width:100%;">
+              <option>أ. محمد العلي</option>
+              <option>أ. خالد الراشد</option>
+              <option>أ. سعيد الحربي</option>
+              <option>أ. عبدالرحمن السبيعي</option>
+              <option>أ. فهد القحطاني</option>
+              <option>أ. نورة الشمري</option>
+            </select>
+            <label style="display:block; margin-bottom:4px; margin-top:12px; font-weight:600;">نوع النشاط</label>
+            <select id="sw-activity-type" class="swal2-select" style="text-align:right; direction:rtl; width:100%;">
+              <option>مكالمة هاتفية</option>
+              <option>اجتماع</option>
+              <option>إرسال بريد</option>
+              <option>زيارة ميدانية</option>
+              <option>متابعة</option>
+            </select>
+            <label style="display:block; margin-bottom:4px; margin-top:12px; font-weight:600;">التفاصيل</label>
+            <textarea id="sw-activity-details" class="swal2-textarea" placeholder="تفاصيل النشاط..." style="text-align:right; direction:rtl; width:100%;"></textarea>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'حفظ النشاط',
+        cancelButtonText: 'إلغاء',
+        ...swOpts,
+        preConfirm: () => {
+          const t = document.getElementById('sw-activity-details')?.value;
+          if (!t) { Swal.showValidationMessage('يرجى إدخال تفاصيل النشاط'); return false; }
+          return t;
+        }
+      }).then(r => {
+        if (r.isConfirmed) {
+          Swal.fire({ icon: 'success', title: 'تم الحفظ', text: 'تم إضافة النشاط بنجاح', ...swOpts });
+        }
+      });
+    });
+
+    document.getElementById('btnAttachments').addEventListener('click', function () {
+      Swal.fire({
+        title: 'المرفقات',
+        html: `<div style="text-align:right; direction:rtl; color:#666; padding:10px;">
+          <div style="background:#f5f5f5; border-radius:8px; padding:16px; margin-bottom:8px;"><i class="fas fa-file-pdf" style="color:#F7941D;"></i> عقد_شركة_الأفق_2024.pdf</div>
+          <div style="background:#f5f5f5; border-radius:8px; padding:16px; margin-bottom:8px;"><i class="fas fa-file-image" style="color:#F7941D;"></i> صورة_السجل_التجاري.jpg</div>
+          <div style="background:#f5f5f5; border-radius:8px; padding:16px;"><i class="fas fa-file-word" style="color:#F7941D;"></i> اتفاقية_التعاون.docx</div>
+        </div>`,
+        confirmButtonText: 'إغلاق',
+        ...swOpts
+      });
+    });
+
+    document.getElementById('btnChangeLog').addEventListener('click', function () {
+      Swal.fire({
+        title: 'سجل التغييرات',
+        html: `<div style="text-align:right; direction:rtl; color:#666; padding:10px;">
+          <div style="border-right:3px solid #F7941D; padding:8px 12px; margin-bottom:10px;">
+            <strong>إضافة عميل</strong> - أ. محمد العلي<br><small style="color:#999;">2025-07-15 10:30 ص</small>
+          </div>
+          <div style="border-right:3px solid #F7941D; padding:8px 12px; margin-bottom:10px;">
+            <strong>تعديل بيانات</strong> - أ. خالد الراشد<br><small style="color:#999;">2025-07-14 02:15 م</small>
+          </div>
+          <div style="border-right:3px solid #F7941D; padding:8px 12px; margin-bottom:10px;">
+            <strong>إضافة ملاحظة</strong> - أ. سعيد الحربي<br><small style="color:#999;">2025-07-13 09:00 ص</small>
+          </div>
+          <div style="border-right:3px solid #F7941D; padding:8px 12px;">
+            <strong>حذف عميل</strong> - شركة التكنولوجيا المتقدمة<br><small style="color:#999;">2025-07-12 11:45 ص</small>
+          </div>
+        </div>`,
+        confirmButtonText: 'إغلاق',
+        ...swOpts
+      });
+    });
+
+    document.querySelectorAll('.pagination-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const page = this.dataset.page;
+        if (page === 'prev') {
+          Swal.fire({ icon: 'info', title: 'الصفحة السابقة', text: 'جاري الانتقال للصفحة السابقة', ...swOpts });
+        } else if (page === 'next') {
+          Swal.fire({ icon: 'info', title: 'الصفحة التالية', text: 'جاري الانتقال للصفحة التالية', ...swOpts });
+        } else {
+          document.querySelectorAll('.pagination-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          Swal.fire({ icon: 'info', title: `صفحة ${page}`, text: `جاري عرض محتوى الصفحة ${page}`, ...swOpts });
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-toggle="dropdown"]').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const menu = this.nextElementSibling;
+        document.querySelectorAll('.dropdown-menu.show').forEach(m => { if (m !== menu) m.classList.remove('show'); });
+        menu.classList.toggle('show');
+      });
+    });
+
+    document.addEventListener('click', function () {
+      document.querySelectorAll('.dropdown-menu.show').forEach(m => m.classList.remove('show'));
+    });
+  </script>
+</body>
+</html>

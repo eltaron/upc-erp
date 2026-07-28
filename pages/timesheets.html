@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ساعات العمل | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>ساعات العمل</h1>
+            <p>تتبع ساعات عمل العاملين في الموقع</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-outline" onclick="document.getElementById('dateRangeModal').classList.add('show')">
+              <i class="fas fa-calendar-days"></i> نطاق التاريخ
+            </button>
+            <button class="btn btn-primary" onclick="openAddModal()">
+              <i class="fas fa-plus"></i> إضافة سجل
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon blue"><i class="fas fa-clock"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-label">ساعات هذا الأسبوع</span>
+                <span class="stat-card-value">864</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon orange"><i class="fas fa-hourglass-half"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-label">ساعات إضافية</span>
+                <span class="stat-card-value">24</span>
+                <span class="stat-card-change up"><i class="fas fa-arrow-up"></i> +4.2%</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon green"><i class="fas fa-chart-simple"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-label">متوسط يومي</span>
+                <span class="stat-card-value">144</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon navy"><i class="fas fa-briefcase"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-label">أيام العمل</span>
+                <span class="stat-card-value">6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <h3 style="font-size:var(--fs-base);font-weight:var(--fw-600)">سجلات ساعات العمل</h3>
+            </div>
+            <div class="table-toolbar-right">
+              <div class="table-search" style="position:relative;margin-inline-end:8px">
+                <input type="text" id="searchInput" class="form-control" placeholder="بحث..." style="padding-inline-start:36px;min-width:220px" oninput="applyFilters()">
+                <i class="fas fa-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--color-gray-400)"></i>
+              </div>
+              <button class="btn btn-outline btn-sm week-filter active" data-range="thisWeek" onclick="setWeekFilter(this)">هذا الأسبوع</button>
+              <button class="btn btn-outline btn-sm week-filter" data-range="lastWeek" onclick="setWeekFilter(this)">الأسبوع الماضي</button>
+              <button class="btn btn-outline btn-sm week-filter" data-range="thisMonth" onclick="setWeekFilter(this)">هذا الشهر</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>الدخول</th>
+                  <th>الخروج</th>
+                  <th>ساعات العمل</th>
+                  <th>ساعات إضافية</th>
+                  <th>المشروع</th>
+                  <th>ملاحظات</th>
+                  <th>الحالة</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="timesheetBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info">عرض 1-6 من أصل 864 سجل</span>
+            <div class="pagination">
+              <button class="pagination-btn" disabled><i class="fas fa-chevron-right"></i></button>
+              <button class="pagination-btn active">1</button>
+              <button class="pagination-btn">2</button>
+              <button class="pagination-btn">3</button>
+              <button class="pagination-btn">...</button>
+              <button class="pagination-btn">144</button>
+              <button class="pagination-btn"><i class="fas fa-chevron-left"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="dateRangeModal">
+    <div class="modal-content" style="max-width:480px">
+      <div class="modal-header">
+        <h3>اختيار نطاق التاريخ</h3>
+        <button class="modal-close" onclick="this.closest('.modal-backdrop').classList.remove('show')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">من تاريخ</label>
+            <input type="date" class="form-control" value="2026-07-21">
+          </div>
+          <div class="form-group">
+            <label class="form-label">إلى تاريخ</label>
+            <input type="date" class="form-control" value="2026-07-27">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">المشروع</label>
+          <select class="form-control">
+            <option value="">جميع المشاريع</option>
+            <option>مبنى الإدارة الرئيسية</option>
+            <option>مشروع فندق الملك</option>
+            <option>مشروع أبراج الواحة</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="this.closest('.modal-backdrop').classList.remove('show')">إلغاء</button>
+        <button class="btn btn-primary" onclick="this.closest('.modal-backdrop').classList.remove('show')">تطبيق</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    initLayout('timesheets', 'ساعات العمل');
+
+    let timesheets = [
+      { id:1,  employee:'أحمد محمد العلي',   date:'2026-07-27', start:'06:30', end:'17:00', hours:10.5, overtime:2.5, project:'مبنى الإدارة الرئيسية',  notes:'إشراف على أعمال التشطيبات',        status:'معتمد' },
+      { id:2,  employee:'خالد عبدالله السالم', date:'2026-07-26', start:'07:00', end:'15:30', hours:8.5,  overtime:0.5, project:'مشروع فندق الملك',       notes:'عمل خارج الموقع - توريد مواد',     status:'معتمد' },
+      { id:3,  employee:'سعيد يوسف الحربي',   date:'2026-07-25', start:'06:00', end:'18:00', hours:12,   overtime:4,   project:'مشروع أبراج الواحة',      notes:'عمل إضافي - إنهاء أعمال الهيكلية',  status:'قيد المراجعة' },
+      { id:4,  employee:'أحمد محمد العلي',   date:'2026-07-24', start:'06:30', end:'15:30', hours:7,    overtime:0,   project:'مبنى الإدارة الرئيسية',  notes:'اجتماع مراجعة مع العميل',          status:'معتمد' },
+      { id:5,  employee:'عمر فهد المطيري',    date:'2026-07-23', start:'07:00', end:'17:30', hours:10.5, overtime:2.5, project:'مشروع فندق الملك',       notes:'إشراف على أعمال الأساسات',         status:'معتمد' },
+      { id:6,  employee:'خالد عبدالله السالم', date:'2026-07-22', start:'06:00', end:'17:00', hours:11,   overtime:3,   project:'مشروع أبراج الواحة',      notes:'اختبار خرسانة وتفتيت',             status:'قيد المراجعة' },
+      { id:7,  employee:'سعيد يوسف الحربي',   date:'2026-07-21', start:'07:30', end:'16:00', hours:8.5,  overtime:0.5, project:'مبنى الإدارة الرئيسية',  notes:'متابعة توريدات الموقع',             status:'معتمد' },
+      { id:8,  employee:'عمر فهد المطيري',    date:'2026-07-20', start:'06:00', end:'18:30', hours:12.5, overtime:4.5, project:'مشروع فندق الملك',       notes:'عمل ليلي - تركيب الكهرباء',        status:'قيد المراجعة' }
+    ];
+
+    let nextId = 9;
+    let currentPage = 1;
+    const perPage = 6;
+    let activeWeekRange = 'thisWeek';
+    let dateFrom = '';
+    let dateTo   = '';
+
+    const projects = ['مبنى الإدارة الرئيسية','مشروع فندق الملك','مشروع أبراج الواحة'];
+
+    const dayNames = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+    function formatArabicDate(d){
+      const dt = new Date(d+'T00:00:00');
+      const day = dayNames[dt.getDay()];
+      const dd = String(dt.getDate()).padStart(2,'0');
+      const mm = String(dt.getMonth()+1).padStart(2,'0');
+      const yyyy = dt.getFullYear();
+      return day+' '+dd+'/'+mm+'/'+yyyy;
+    }
+
+    function formatTime12(t){
+      const [h,m] = t.split(':').map(Number);
+      const suffix = h >= 12 ? 'م' : 'ص';
+      const h12 = h > 12 ? h-12 : (h === 0 ? 12 : h);
+      return String(h12).padStart(2,'0')+':'+String(m).padStart(2,'0')+' '+suffix;
+    }
+
+    function calcHours(start,end){
+      const [sh,sm] = start.split(':').map(Number);
+      const [eh,em] = end.split(':').map(Number);
+      let diff = (eh*60+em)-(sh*60+sm);
+      if(diff < 0) diff += 24*60;
+      return Math.round((diff/60)*10)/10;
+    }
+
+    function statusBadge(s){
+      if(s==='معتمد') return '<span class="badge badge-success">'+s+'</span>';
+      if(s==='قيد المراجعة') return '<span class="badge badge-warning">'+s+'</span>';
+      return '<span class="badge badge-danger">'+s+'</span>';
+    }
+
+    function overtimeHtml(ot){
+      if(ot > 0) return '<span style="color:var(--color-success);font-weight:var(--fw-600)">'+ot+'</span>';
+      return '<span>0</span>';
+    }
+
+    function getWeekRange(type){
+      const now = new Date();
+      const day = now.getDay();
+      const startOfWeek = new Date(now);
+      startOfWeek.setDate(now.getDate()-((day+1)%7));
+      startOfWeek.setHours(0,0,0,0);
+      const endOfWeek = new Date(startOfWeek);
+      endOfWeek.setDate(startOfWeek.getDate()+6);
+
+      if(type==='lastWeek'){
+        const ls = new Date(startOfWeek); ls.setDate(startOfWeek.getDate()-7);
+        const le = new Date(endOfWeek);   le.setDate(endOfWeek.getDate()-7);
+        return {from:fmtISO(ls), to:fmtISO(le)};
+      }
+      if(type==='thisMonth'){
+        return {from:fmtISO(new Date(now.getFullYear(),now.getMonth(),1)), to:fmtISO(now)};
+      }
+      return {from:fmtISO(startOfWeek), to:fmtISO(endOfWeek)};
+    }
+
+    function fmtISO(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+    function getFilteredData(){
+      let data = [...timesheets];
+
+      if(activeWeekRange && activeWeekRange!=='custom'){
+        const r = getWeekRange(activeWeekRange);
+        dateFrom = r.from; dateTo = r.to;
+      }
+
+      if(dateFrom) data = data.filter(r => r.date >= dateFrom);
+      if(dateTo)   data = data.filter(r => r.date <= dateTo);
+
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if(q){
+        data = data.filter(r =>
+          r.employee.toLowerCase().includes(q) ||
+          r.project.toLowerCase().includes(q) ||
+          r.notes.toLowerCase().includes(q) ||
+          r.status.toLowerCase().includes(q)
+        );
+      }
+
+      data.sort((a,b) => b.date.localeCompare(a.date) || b.start.localeCompare(a.start));
+      return data;
+    }
+
+    function render(){
+      const data = getFilteredData();
+      const total = data.length;
+      const totalPages = Math.max(1, Math.ceil(total/perPage));
+      if(currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage-1)*perPage;
+      const page = data.slice(start, start+perPage);
+
+      const tbody = document.getElementById('timesheetBody');
+      if(page.length === 0){
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:32px;color:var(--color-gray-400)">لا توجد سجلات مطابقة</td></tr>';
+      } else {
+        tbody.innerHTML = page.map(r => `
+          <tr>
+            <td>${formatArabicDate(r.date)}</td>
+            <td>${formatTime12(r.start)}</td>
+            <td>${formatTime12(r.end)}</td>
+            <td style="font-weight:var(--fw-600)">${r.hours}</td>
+            <td>${overtimeHtml(r.overtime)}</td>
+            <td>${r.project}</td>
+            <td>${r.notes}</td>
+            <td>${statusBadge(r.status)}</td>
+            <td>
+              <button class="btn btn-sm btn-outline" title="عرض" onclick="viewRecord(${r.id})" style="margin-inline-end:4px"><i class="fas fa-eye"></i></button>
+              <button class="btn btn-sm btn-outline" title="تعديل" onclick="editRecord(${r.id})" style="margin-inline-end:4px"><i class="fas fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline" title="حذف" onclick="deleteRecord(${r.id})" style="color:var(--color-danger);border-color:var(--color-danger)"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const info = document.querySelector('.table-info');
+      if(total === 0){ info.textContent = 'لا توجد سجلات'; }
+      else { info.textContent = 'عرض '+Math.min(start+1,total)+'-'+Math.min(start+perPage,total)+' من أصل '+total+' سجل'; }
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages){
+      const wrap = document.querySelector('.pagination');
+      let html = '<button class="pagination-btn" '+(currentPage<=1?'disabled':'')+' onclick="goPage('+(currentPage-1)+')"><i class="fas fa-chevron-right"></i></button>';
+
+      const pages = [];
+      if(totalPages<=7){
+        for(let i=1;i<=totalPages;i++) pages.push(i);
+      } else {
+        pages.push(1);
+        if(currentPage>3) pages.push('...');
+        for(let i=Math.max(2,currentPage-1); i<=Math.min(totalPages-1,currentPage+1); i++) pages.push(i);
+        if(currentPage<totalPages-2) pages.push('...');
+        pages.push(totalPages);
+      }
+
+      pages.forEach(p => {
+        if(p==='...') html += '<button class="pagination-btn" disabled>...</button>';
+        else html += '<button class="pagination-btn '+(p===currentPage?'active':'')+'" onclick="goPage('+p+')">'+p+'</button>';
+      });
+
+      html += '<button class="pagination-btn" '+(currentPage>=totalPages?'disabled':'')+' onclick="goPage('+(currentPage+1)+')"><i class="fas fa-chevron-left"></i></button>';
+      wrap.innerHTML = html;
+    }
+
+    function goPage(p){ currentPage=p; render(); }
+
+    function setWeekFilter(btn){
+      document.querySelectorAll('.week-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeWeekRange = btn.dataset.range;
+      currentPage = 1;
+      render();
+    }
+
+    function applyFilters(){ currentPage=1; render(); }
+
+    // ---- Date range modal ----
+    document.querySelector('#dateRangeModal .btn-primary').addEventListener('click', function(){
+      const inputs = document.querySelectorAll('#dateRangeModal input[type="date"]');
+      dateFrom = inputs[0].value || '';
+      dateTo   = inputs[1].value || '';
+      activeWeekRange = 'custom';
+      document.querySelectorAll('.week-filter').forEach(b => b.classList.remove('active'));
+      currentPage = 1;
+      render();
+      document.getElementById('dateRangeModal').classList.remove('show');
+    });
+
+    // ---- Add Record ----
+    function openAddModal(){
+      const html = `
+        <form id="tsForm">
+          <div class="form-group" style="text-align:right;margin-bottom:12px">
+            <label class="form-label">الموظف</label>
+            <input class="swal2-input" id="swal-employee" placeholder="اسم الموظف" style="width:100%;margin:0">
+          </div>
+          <div class="form-group" style="text-align:right;margin-bottom:12px">
+            <label class="form-label">التاريخ</label>
+            <input type="date" class="swal2-input" id="swal-date" style="width:100%;margin:0">
+          </div>
+          <div style="display:flex;gap:12px;margin-bottom:12px">
+            <div class="form-group" style="text-align:right;flex:1">
+              <label class="form-label">وقت البداية</label>
+              <input type="time" class="swal2-input" id="swal-start" style="width:100%;margin:0">
+            </div>
+            <div class="form-group" style="text-align:right;flex:1">
+              <label class="form-label">وقت النهاية</label>
+              <input type="time" class="swal2-input" id="swal-end" style="width:100%;margin:0" oninput="autoCalcHours()">
+            </div>
+          </div>
+          <div class="form-group" style="text-align:right;margin-bottom:12px">
+            <label class="form-label">ساعات العمل</label>
+            <input class="swal2-input" id="swal-hours" readonly style="width:100%;margin:0;background:#f5f5f5">
+          </div>
+          <div class="form-group" style="text-align:right;margin-bottom:12px">
+            <label class="form-label">المشروع</label>
+            <select class="swal2-input" id="swal-project" style="width:100%;margin:0">
+              ${projects.map(p=>'<option value="'+p+'">'+p+'</option>').join('')}
+            </select>
+          </div>
+          <div class="form-group" style="text-align:right;margin-bottom:12px">
+            <label class="form-label">ملاحظات</label>
+            <input class="swal2-input" id="swal-notes" placeholder="ملاحظات إضافية" style="width:100%;margin:0">
+          </div>
+        </form>
+      `;
+
+      Swal.fire({
+        title: 'إضافة سجل دوام',
+        html: html,
+        showCancelButton: true,
+        confirmButtonText: 'إضافة',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        width: '600px',
+        focusConfirm: false,
+        preConfirm: () => {
+          const employee = document.getElementById('swal-employee').value.trim();
+          const date     = document.getElementById('swal-date').value;
+          const start    = document.getElementById('swal-start').value;
+          const end      = document.getElementById('swal-end').value;
+          const project  = document.getElementById('swal-project').value;
+          const notes    = document.getElementById('swal-notes').value.trim();
+          if(!employee){ Swal.showValidationMessage('أدخل اسم الموظف'); return false; }
+          if(!date){ Swal.showValidationMessage('اختر التاريخ'); return false; }
+          if(!start){ Swal.showValidationMessage('أدخل وقت البداية'); return false; }
+          if(!end){ Swal.showValidationMessage('أدخل وقت النهاية'); return false; }
+          const hours = calcHours(start,end);
+          return { employee, date, start, end, hours, project, notes };
+        }
+      }).then(result => {
+        if(result.isConfirmed){
+          const d = result.value;
+          timesheets.push({
+            id: nextId++,
+            employee: d.employee,
+            date: d.date,
+            start: d.start,
+            end: d.end,
+            hours: d.hours,
+            overtime: Math.max(0, Math.round((d.hours - 8)*10)/10),
+            project: d.project,
+            notes: d.notes,
+            status: 'قيد المراجعة'
+          });
+          render();
+          Swal.fire({ icon:'success', title:'تمت الإضافة', text:'تم إضافة سجل الدوام بنجاح', confirmButtonColor:'#F7941D' });
+        }
+      });
+
+      document.getElementById('swal-start').addEventListener('input', autoCalcHours);
+    }
+
+    function autoCalcHours(){
+      const s = document.getElementById('swal-start');
+      const e = document.getElementById('swal-end');
+      const h = document.getElementById('swal-hours');
+      if(s && e && h && s.value && e.value){
+        h.value = calcHours(s.value, e.value);
+      }
+    }
+
+    // ---- Edit Record ----
+    function editRecord(id){
+      const rec = timesheets.find(r => r.id === id);
+      if(!rec) return;
+
+      const html = `
+        <form id="tsFormEdit">
+          <div class="form-group" style="text-align:right;margin-bottom:12px">
+            <label class="form-label">الموظف</label>
+            <input class="swal2-input" id="swal-employee" value="${rec.employee}" style="width:100%;margin:0">
+          </div>
+          <div class="form-group" style="text-align:right;margin-bottom:12px">
+            <label class="form-label">التاريخ</label>
+            <input type="date" class="swal2-input" id="swal-date" value="${rec.date}" style="width:100%;margin:0">
+          </div>
+          <div style="display:flex;gap:12px;margin-bottom:12px">
+            <div class="form-group" style="text-align:right;flex:1">
+              <label class="form-label">وقت البداية</label>
+              <input type="time" class="swal2-input" id="swal-start" value="${rec.start}" style="width:100%;margin:0">
+            </div>
+            <div class="form-group" style="text-align:right;flex:1">
+              <label class="form-label">وقت النهاية</label>
+              <input type="time" class="swal2-input" id="swal-end" value="${rec.end}" style="width:100%;margin:0">
+            </div>
+          </div>
+          <div class="form-group" style="text-align:right;margin-bottom:12px">
+            <label class="form-label">ساعات العمل</label>
+            <input class="swal2-input" id="swal-hours" value="${rec.hours}" readonly style="width:100%;margin:0;background:#f5f5f5">
+          </div>
+          <div class="form-group" style="text-align:right;margin-bottom:12px">
+            <label class="form-label">المشروع</label>
+            <select class="swal2-input" id="swal-project" style="width:100%;margin:0">
+              ${projects.map(p=>'<option value="'+p+'" '+(p===rec.project?'selected':'')+'>'+p+'</option>').join('')}
+            </select>
+          </div>
+          <div class="form-group" style="text-align:right;margin-bottom:12px">
+            <label class="form-label">ملاحظات</label>
+            <input class="swal2-input" id="swal-notes" value="${rec.notes}" style="width:100%;margin:0">
+          </div>
+          <div class="form-group" style="text-align:right;margin-bottom:0">
+            <label class="form-label">الحالة</label>
+            <select class="swal2-input" id="swal-status" style="width:100%;margin:0">
+              <option value="معتمد" ${rec.status==='معتمد'?'selected':''}>معتمد</option>
+              <option value="قيد المراجعة" ${rec.status==='قيد المراجعة'?'selected':''}>قيد المراجعة</option>
+              <option value="مرفوض" ${rec.status==='مرفوض'?'selected':''}>مرفوض</option>
+            </select>
+          </div>
+        </form>
+      `;
+
+      Swal.fire({
+        title: 'تعديل سجل الدوام',
+        html: html,
+        showCancelButton: true,
+        confirmButtonText: 'حفظ التعديلات',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        width: '600px',
+        focusConfirm: false,
+        preConfirm: () => {
+          const employee = document.getElementById('swal-employee').value.trim();
+          const date     = document.getElementById('swal-date').value;
+          const start    = document.getElementById('swal-start').value;
+          const end      = document.getElementById('swal-end').value;
+          const project  = document.getElementById('swal-project').value;
+          const notes    = document.getElementById('swal-notes').value.trim();
+          const status   = document.getElementById('swal-status').value;
+          if(!employee){ Swal.showValidationMessage('أدخل اسم الموظف'); return false; }
+          if(!date){ Swal.showValidationMessage('اختر التاريخ'); return false; }
+          if(!start){ Swal.showValidationMessage('أدخل وقت البداية'); return false; }
+          if(!end){ Swal.showValidationMessage('أدخل وقت النهاية'); return false; }
+          const hours = calcHours(start,end);
+          return { employee, date, start, end, hours, project, notes, status };
+        }
+      }).then(result => {
+        if(result.isConfirmed){
+          const d = result.value;
+          rec.employee = d.employee;
+          rec.date     = d.date;
+          rec.start    = d.start;
+          rec.end      = d.end;
+          rec.hours    = d.hours;
+          rec.overtime = Math.max(0, Math.round((d.hours - 8)*10)/10);
+          rec.project  = d.project;
+          rec.notes    = d.notes;
+          rec.status   = d.status;
+          render();
+          Swal.fire({ icon:'success', title:'تم التعديل', text:'تم تعديل سجل الدوام بنجاح', confirmButtonColor:'#F7941D' });
+        }
+      });
+
+      document.getElementById('swal-end').addEventListener('input', function(){
+        const s = document.getElementById('swal-start').value;
+        const e = document.getElementById('swal-end').value;
+        if(s && e) document.getElementById('swal-hours').value = calcHours(s,e);
+      });
+    }
+
+    // ---- Delete Record ----
+    function deleteRecord(id){
+      const rec = timesheets.find(r => r.id === id);
+      if(!rec) return;
+      Swal.fire({
+        title: 'تأكيد الحذف',
+        text: 'هل أنت متأكد من حذف سجل دوام '+rec.employee+' بتاريخ '+formatArabicDate(rec.date)+'؟',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، حذف',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        confirmButtonColor: '#F7941D'
+      }).then(result => {
+        if(result.isConfirmed){
+          timesheets = timesheets.filter(r => r.id !== id);
+          render();
+          Swal.fire({ icon:'success', title:'تم الحذف', text:'تم حذف السجل بنجاح', confirmButtonColor:'#F7941D' });
+        }
+      });
+    }
+
+    // ---- View Record ----
+    function viewRecord(id){
+      const rec = timesheets.find(r => r.id === id);
+      if(!rec) return;
+      Swal.fire({
+        title: 'تفاصيل سجل الدوام',
+        html: `
+          <div style="text-align:right;direction:rtl;line-height:2.2;font-size:14px">
+            <p><strong>الموظف:</strong> ${rec.employee}</p>
+            <p><strong>التاريخ:</strong> ${formatArabicDate(rec.date)}</p>
+            <p><strong>وقت الدخول:</strong> ${formatTime12(rec.start)}</p>
+            <p><strong>وقت الخروج:</strong> ${formatTime12(rec.end)}</p>
+            <p><strong>ساعات العمل:</strong> ${rec.hours} ساعة</p>
+            <p><strong>ساعات إضافية:</strong> ${rec.overtime} ساعة</p>
+            <p><strong>المشروع:</strong> ${rec.project}</p>
+            <p><strong>ملاحظات:</strong> ${rec.notes}</p>
+            <p><strong>الحالة:</strong> ${rec.status}</p>
+          </div>
+        `,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#F7941D',
+        width: '520px'
+      });
+    }
+
+    // ---- Initial render ----
+    render();
+  </script>
+</body>
+</html>

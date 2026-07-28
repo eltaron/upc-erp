@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المستندات | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+  <style>
+    .swal2-popup.swal2-popup-custom .swal2-html-container{margin:0 auto!important;}
+    .swal2-popup.swal2-popup-custom .swal2-actions{direction:rtl!important;}
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>إدارة المستندات</h1>
+            <p>管理中心的所有项目文件和文档</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-outline" id="btnExport" onclick="exportCSV()"><i class="fas fa-download"></i> تصدير</button>
+            <button class="btn btn-primary" onclick="openAddModal()"><i class="fas fa-plus"></i> إضافة مستند</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4" style="margin-bottom: var(--sp-6);">
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">إجمالي المستندات</div>
+              <div class="stat-card-value" id="statTotal">6</div>
+            </div>
+            <div class="stat-card-icon navy"><i class="fas fa-folder-open"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">مستندات نشطة</div>
+              <div class="stat-card-value" id="statActive">4</div>
+              <div class="stat-card-change up"><i class="fas fa-arrow-up"></i> 78%</div>
+            </div>
+            <div class="stat-card-icon green"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">قيد المراجعة</div>
+              <div class="stat-card-value" id="statReview">1</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">أرشيف</div>
+              <div class="stat-card-value" id="statArchive">1</div>
+            </div>
+            <div class="stat-card-icon blue"><i class="fas fa-archive"></i></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: var(--sp-6);">
+          <div class="card-body">
+            <div class="file-upload" id="dropZone">
+              <div class="file-upload-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+              <h4>اسحب الملفات هنا أو اضغط للرفع</h4>
+              <p>يدعم PDF, DWG, XLSX, DOCX, JPG, PNG - الحد الأقصى 50 ميجا</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="table-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="بحث في المستندات..." oninput="renderTable()">
+              </div>
+              <select class="table-filter" id="filterType" onchange="renderTable()">
+                <option value="">جميع الأنواع</option>
+                <option value="PDF">PDF</option>
+                <option value="DWG">DWG</option>
+                <option value="XLSX">XLSX</option>
+                <option value="DOCX">DOCX</option>
+                <option value="صور">صور</option>
+              </select>
+              <select class="table-filter" id="filterProject" onchange="renderTable()">
+                <option value="">جميع المشاريع</option>
+                <option value="برج المملكة">برج المملكة</option>
+                <option value="مجمع الأعمال">مجمع الأعمال</option>
+                <option value="مستشفى الملك">مستشفى الملك</option>
+              </select>
+            </div>
+            <div class="table-toolbar-right">
+              <button class="btn btn-outline btn-sm" onclick="exportCSV()"><i class="fas fa-download"></i> تصدير</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" class="select-all" id="selectAll" onchange="toggleSelectAll()"></th>
+                  <th>اسم المستند</th>
+                  <th>النوع</th>
+                  <th>المشروع</th>
+                  <th>تاريخ الرفع</th>
+                  <th>الرفع بواسطة</th>
+                  <th>الحجم</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="docsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info" id="tableInfo">عرض 1-6 من 6 مستند</span>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>initLayout('documents', 'المستندات');</script>
+  <script>
+    const iconMap = {
+      'PDF': '<i class="fas fa-file-pdf" style="color:#EF4444;margin-left:8px;"></i>',
+      'DWG': '<i class="fas fa-file-image" style="color:#3B82F6;margin-left:8px;"></i>',
+      'XLSX': '<i class="fas fa-file-excel" style="color:#22C55E;margin-left:8px;"></i>',
+      'DOCX': '<i class="fas fa-file-word" style="color:#3B82F6;margin-left:8px;"></i>'
+    };
+    const badgeClass = { 'PDF': 'badge-danger', 'DWG': 'badge-info', 'XLSX': 'badge-success', 'DOCX': 'badge-info' };
+
+    let docs = [
+      { id: 1, name: 'العقد الأصلي - برج المملكة', type: 'PDF', project: 'برج المملكة', date: '2026/01/15', uploader: 'محمد الأحمد', size: '2.4 MB', desc: 'العقد الأصلي للمشروع', notes: 'نسخة موقعة' },
+      { id: 2, name: 'مخططات الطابق الأول', type: 'DWG', project: 'مجمع الأعمال', date: '2026/02/10', uploader: 'أحمد الشمري', size: '15.8 MB', desc: 'مخططات معمارية', notes: '' },
+      { id: 3, name: 'جدول كميات مشروع المستشفى', type: 'XLSX', project: 'مستشفى الملك', date: '2026/03/05', uploader: 'خالد العتيبي', size: '856 KB', desc: 'جدول الكميات التفصيلي', notes: 'يحتاج مراجعة' },
+      { id: 4, name: 'تقرير تقييم المخاطر', type: 'DOCX', project: 'برج المملكة', date: '2026/03/12', uploader: 'سالم الحربي', size: '1.2 MB', desc: 'تقرير شامل لتقييم المخاطر', notes: '' },
+      { id: 5, name: 'شهادة الجودة ISO 9001', type: 'PDF', project: '-', date: '2026/01/20', uploader: 'محمد الأحمد', size: '3.1 MB', desc: 'شهادة الجودة الدولية', notes: 'صالحة حتى 2027' },
+      { id: 6, name: 'مخططات MEP - الطابق الثاني', type: 'DWG', project: 'مستشفى الملك', date: '2026/04/01', uploader: 'عبدالله السبيعي', size: '22.5 MB', desc: 'مخططات كهرباء وميكانيكا', notes: '' }
+    ];
+
+    let nextId = 7;
+    let currentPage = 1;
+    const perPage = 6;
+
+    function getFilteredDocs() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const ft = document.getElementById('filterType').value;
+      const fp = document.getElementById('filterProject').value;
+      return docs.filter(d => {
+        if (q && !d.name.toLowerCase().includes(q) && !d.uploader.toLowerCase().includes(q) && !d.project.toLowerCase().includes(q)) return false;
+        if (ft && d.type !== ft) return false;
+        if (fp && d.project !== fp) return false;
+        return true;
+      });
+    }
+
+    function renderTable() {
+      const filtered = getFilteredDocs();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * perPage;
+      const pageData = filtered.slice(start, start + perPage);
+
+      const tbody = document.getElementById('docsTableBody');
+      tbody.innerHTML = '';
+      if (pageData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--color-text-muted);">لا توجد مستندات</td></tr>';
+      } else {
+        pageData.forEach(d => {
+          const icon = iconMap[d.type] || '<i class="fas fa-file" style="color:#888;margin-left:8px;"></i>';
+          const bc = badgeClass[d.type] || 'badge-info';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><input type="checkbox" class="row-select" data-id="${d.id}"></td>
+            <td>${icon} ${d.name}</td>
+            <td><span class="badge ${bc}">${d.type}</span></td>
+            <td>${d.project}</td>
+            <td>${d.date}</td>
+            <td>${d.uploader}</td>
+            <td>${d.size}</td>
+            <td>
+              <button class="btn btn-ghost btn-sm" onclick="viewDoc(${d.id})"><i class="fas fa-eye"></i></button>
+              <button class="btn btn-ghost btn-sm" onclick="editDoc(${d.id})"><i class="fas fa-edit"></i></button>
+              <button class="btn btn-ghost btn-sm" onclick="deleteDoc(${d.id})"><i class="fas fa-trash" style="color:var(--color-danger)"></i></button>
+            </td>`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('tableInfo').textContent = filtered.length > 0
+        ? `عرض ${start + 1}-${Math.min(start + perPage, filtered.length)} من ${filtered.length} مستند`
+        : 'لا توجد نتائج';
+
+      document.getElementById('selectAll').checked = false;
+
+      renderPagination(totalPages);
+      updateStats();
+    }
+
+    function renderPagination(totalPages) {
+      const div = document.getElementById('pagination');
+      div.innerHTML = '';
+      if (totalPages <= 1) return;
+      const prev = document.createElement('button');
+      prev.className = 'pagination-btn';
+      prev.innerHTML = '<i class="fas fa-chevron-right"></i>';
+      prev.disabled = currentPage === 1;
+      prev.onclick = () => { currentPage--; renderTable(); };
+      div.appendChild(prev);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const b = document.createElement('button');
+        b.className = 'pagination-btn' + (i === currentPage ? ' active' : '');
+        b.textContent = i;
+        b.onclick = () => { currentPage = i; renderTable(); };
+        div.appendChild(b);
+      }
+
+      const next = document.createElement('button');
+      next.className = 'pagination-btn';
+      next.innerHTML = '<i class="fas fa-chevron-left"></i>';
+      next.disabled = currentPage === totalPages;
+      next.onclick = () => { currentPage++; renderTable(); };
+      div.appendChild(next);
+    }
+
+    function updateStats() {
+      document.getElementById('statTotal').textContent = docs.length;
+      document.getElementById('statActive').textContent = docs.length - 1;
+      document.getElementById('statReview').textContent = 1;
+      document.getElementById('statArchive').textContent = 1;
+    }
+
+    function toggleSelectAll() {
+      const checked = document.getElementById('selectAll').checked;
+      document.querySelectorAll('.row-select').forEach(cb => cb.checked = checked);
+    }
+
+    function getFieldHtml(label, id, value, type, options) {
+      if (type === 'select') {
+        let opts = options.map(o => `<option value="${o}" ${o === value ? 'selected' : ''}>${o}</option>`).join('');
+        return `<div style="margin-bottom:12px;text-align:right;"><label style="display:block;margin-bottom:4px;font-weight:600;color:#555;">${label}</label><select id="${id}" style="width:100%;padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-family:inherit;">${opts}</select></div>`;
+      }
+      if (type === 'textarea') {
+        return `<div style="margin-bottom:12px;text-align:right;"><label style="display:block;margin-bottom:4px;font-weight:600;color:#555;">${label}</label><textarea id="${id}" rows="2" style="width:100%;padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-family:inherit;resize:vertical;">${value||''}</textarea></div>`;
+      }
+      return `<div style="margin-bottom:12px;text-align:right;"><label style="display:block;margin-bottom:4px;font-weight:600;color:#555;">${label}</label><input id="${id}" type="${type||'text'}" value="${(value||'').replace(/"/g,'&quot;')}" style="width:100%;padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-family:inherit;" /></div>`;
+    }
+
+    function openAddModal() {
+      const html = [
+        getFieldHtml('عنوان المستند', 'swal-title', '', 'text'),
+        getFieldHtml('النوع', 'swal-type', 'PDF', 'select', ['PDF', 'DWG', 'XLSX', 'DOCX']),
+        getFieldHtml('المشروع', 'swal-project', 'برج المملكة', 'select', ['برج المملكة', 'مجمع الأعمال', 'مستشفى الملك', '-']),
+        getFieldHtml('الرافع', 'swal-uploader', '', 'text'),
+        getFieldHtml('التاريخ', 'swal-date', new Date().toLocaleDateString('en-CA'), 'date'),
+        getFieldHtml('الوصف', 'swal-desc', '', 'text'),
+        getFieldHtml('ملاحظات', 'swal-notes', '', 'textarea')
+      ].join('');
+
+      Swal.fire({
+        title: 'إضافة مستند جديد',
+        html: html,
+        showCancelButton: true,
+        confirmButtonText: 'إضافة',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        customClass: { popup: 'swal2-popup-custom' },
+        width: 550,
+        preConfirm: () => {
+          const t = document.getElementById('swal-title').value.trim();
+          if (!t) { Swal.showValidationMessage('عنوان المستند مطلوب'); return false; }
+          return {
+            name: t,
+            type: document.getElementById('swal-type').value,
+            project: document.getElementById('swal-project').value,
+            uploader: document.getElementById('swal-uploader').value.trim() || 'غير محدد',
+            date: document.getElementById('swal-date').value || new Date().toLocaleDateString('en-CA'),
+            desc: document.getElementById('swal-desc').value.trim(),
+            notes: document.getElementById('swal-notes').value.trim()
+          };
+        }
+      }).then(result => {
+        if (result.isConfirmed && result.value) {
+          const d = result.value;
+          docs.unshift({ id: nextId++, name: d.name, type: d.type, project: d.project, date: d.date, uploader: d.uploader, size: '0 KB', desc: d.desc, notes: d.notes });
+          currentPage = 1;
+          renderTable();
+          Swal.fire({ icon: 'success', title: 'تمت الإضافة', text: 'تم إضافة المستند بنجاح', confirmButtonColor: '#F7941D', customClass: { popup: 'swal2-popup-custom' } });
+        }
+      });
+    }
+
+    function editDoc(id) {
+      const d = docs.find(x => x.id === id);
+      if (!d) return;
+      const html = [
+        getFieldHtml('عنوان المستند', 'swal-title', d.name, 'text'),
+        getFieldHtml('النوع', 'swal-type', d.type, 'select', ['PDF', 'DWG', 'XLSX', 'DOCX']),
+        getFieldHtml('المشروع', 'swal-project', d.project, 'select', ['برج المملكة', 'مجمع الأعمال', 'مستشفى الملك', '-']),
+        getFieldHtml('الرافع', 'swal-uploader', d.uploader, 'text'),
+        getFieldHtml('التاريخ', 'swal-date', d.date, 'date'),
+        getFieldHtml('الوصف', 'swal-desc', d.desc, 'text'),
+        getFieldHtml('ملاحظات', 'swal-notes', d.notes, 'textarea')
+      ].join('');
+
+      Swal.fire({
+        title: 'تعديل المستند',
+        html: html,
+        showCancelButton: true,
+        confirmButtonText: 'حفظ التعديلات',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        customClass: { popup: 'swal2-popup-custom' },
+        width: 550,
+        preConfirm: () => {
+          const t = document.getElementById('swal-title').value.trim();
+          if (!t) { Swal.showValidationMessage('عنوان المستند مطلوب'); return false; }
+          return {
+            name: t,
+            type: document.getElementById('swal-type').value,
+            project: document.getElementById('swal-project').value,
+            uploader: document.getElementById('swal-uploader').value.trim(),
+            date: document.getElementById('swal-date').value,
+            desc: document.getElementById('swal-desc').value.trim(),
+            notes: document.getElementById('swal-notes').value.trim()
+          };
+        }
+      }).then(result => {
+        if (result.isConfirmed && result.value) {
+          const v = result.value;
+          Object.assign(d, { name: v.name, type: v.type, project: v.project, uploader: v.uploader, date: v.date, desc: v.desc, notes: v.notes });
+          renderTable();
+          Swal.fire({ icon: 'success', title: 'تم التعديل', text: 'تم حفظ التعديلات بنجاح', confirmButtonColor: '#F7941D', customClass: { popup: 'swal2-popup-custom' } });
+        }
+      });
+    }
+
+    function viewDoc(id) {
+      const d = docs.find(x => x.id === id);
+      if (!d) return;
+      const icon = iconMap[d.type] || '<i class="fas fa-file" style="font-size:2rem;color:#888;"></i>';
+      Swal.fire({
+        title: d.name,
+        html: `
+          <div style="text-align:right;line-height:2.2;">
+            <div style="text-align:center;margin-bottom:12px;">${icon}<br><span class="badge ${badgeClass[d.type]||'badge-info'}" style="font-size:0.85rem;">${d.type}</span></div>
+            <table style="width:100%;font-size:0.95rem;">
+              <tr><td style="font-weight:600;color:#888;">المشروع</td><td>${d.project}</td></tr>
+              <tr><td style="font-weight:600;color:#888;">الرافع</td><td>${d.uploader}</td></tr>
+              <tr><td style="font-weight:600;color:#888;">التاريخ</td><td>${d.date}</td></tr>
+              <tr><td style="font-weight:600;color:#888;">الحجم</td><td>${d.size}</td></tr>
+              <tr><td style="font-weight:600;color:#888;">الوصف</td><td>${d.desc || '-'}</td></tr>
+              <tr><td style="font-weight:600;color:#888;">ملاحظات</td><td>${d.notes || '-'}</td></tr>
+            </table>
+          </div>`,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#F7941D',
+        customClass: { popup: 'swal2-popup-custom' },
+        width: 500
+      });
+    }
+
+    function deleteDoc(id) {
+      const d = docs.find(x => x.id === id);
+      if (!d) return;
+      Swal.fire({
+        title: 'تأكيد الحذف',
+        html: `<p style="font-size:1.05rem;">هل أنت متأكد من حذف المستند<br><strong style="color:#F7941D;">"${d.name}"</strong> ؟</p><p style="color:#888;font-size:0.9rem;">لا يمكن التراجع عن هذا الإجراء</p>`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، احذف',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        customClass: { popup: 'swal2-popup-custom' }
+      }).then(result => {
+        if (result.isConfirmed) {
+          docs = docs.filter(x => x.id !== id);
+          renderTable();
+          Swal.fire({ icon: 'success', title: 'تم الحذف', text: 'تم حذف المستند بنجاح', confirmButtonColor: '#F7941D', customClass: { popup: 'swal2-popup-custom' } });
+        }
+      });
+    }
+
+    function exportCSV() {
+      const filtered = getFilteredDocs();
+      if (filtered.length === 0) {
+        Swal.fire({ icon: 'info', title: 'لا توجد بيانات', text: 'لا توجد مستندات للتصدير', confirmButtonColor: '#F7941D', customClass: { popup: 'swal2-popup-custom' } });
+        return;
+      }
+      const header = ['اسم المستند', 'النوع', 'المشروع', 'تاريخ الرفع', 'الرفع بواسطة', 'الحجم', 'الوصف', 'ملاحظات'];
+      const rows = filtered.map(d => [d.name, d.type, d.project, d.date, d.uploader, d.size, d.desc, d.notes]);
+      const csvContent = '\uFEFF' + [header, ...rows].map(r => r.map(c => `"${(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'المستندات_' + new Date().toISOString().slice(0,10) + '.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      Swal.fire({ icon: 'success', title: 'تم التصدير', text: `تم تصدير ${filtered.length} مستند بنجاح`, confirmButtonColor: '#F7941D', customClass: { popup: 'swal2-popup-custom' } });
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

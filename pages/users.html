@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المستخدمين | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <h1 class="page-title">إدارة المستخدمين</h1>
+          <p class="page-subtitle">إدارة حسابات المستخدمين والصلاحيات</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">32</span>
+              <span class="stat-label">إجمالي المستخدمين</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-success bg-opacity-10 text-success">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">28</span>
+              <span class="stat-label">نشطين</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+              <i class="fa-solid fa-user-xmark"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">4</span>
+              <span class="stat-label">معطلين</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">قائمة المستخدمين</h5>
+            <div class="d-flex gap-2">
+              <input type="text" class="form-control form-control-sm" placeholder="بحث..." style="width: 200px;">
+              <select class="form-select form-select-sm" style="width: 150px;">
+                <option>جميع الأدوار</option>
+                <option>مدير عام</option>
+                <option>مدير مشروع</option>
+                <option>محاسب</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>الاسم</th>
+                    <th>البريد</th>
+                    <th>الدور</th>
+                    <th>القسم</th>
+                    <th>آخر دخول</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">عبدالرحمن</div>
+                        <div class="fw-semibold">عبدالرحمن السبيعي</div>
+                      </div>
+                    </td>
+                    <td dir="ltr" class="text-end">abdulrahman@upc.sa</td>
+                    <td><span class="badge bg-primary">مدير عام</span></td>
+                    <td>الإدارة العامة</td>
+                    <td>27/07/2026 - 09:15</td>
+                    <td><span class="badge bg-success">نشط</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" title="عرض"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn btn-outline-secondary" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-outline-danger" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">نورة</div>
+                        <div class="fw-semibold">نورة الحربي</div>
+                      </div>
+                    </td>
+                    <td dir="ltr" class="text-end">noura@upc.sa</td>
+                    <td><span class="badge bg-info">مدير مشروع</span></td>
+                    <td>المشاريع</td>
+                    <td>27/07/2026 - 08:30</td>
+                    <td><span class="badge bg-success">نشط</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" title="عرض"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn btn-outline-secondary" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-outline-danger" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">سلطان</div>
+                        <div class="fw-semibold">سلطان القحطاني</div>
+                      </div>
+                    </td>
+                    <td dir="ltr" class="text-end">sultan@upc.sa</td>
+                    <td><span class="badge bg-warning text-dark">محاسب</span></td>
+                    <td>المالية</td>
+                    <td>26/07/2026 - 17:45</td>
+                    <td><span class="badge bg-success">نشط</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" title="عرض"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn btn-outline-secondary" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-outline-danger" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">منال</div>
+                        <div class="fw-semibold">منال الشمري</div>
+                      </div>
+                    </td>
+                    <td dir="ltr" class="text-end">manal@upc.sa</td>
+                    <td><span class="badge bg-secondary">مسؤول مخزن</span></td>
+                    <td>المخازن</td>
+                    <td>27/07/2026 - 07:00</td>
+                    <td><span class="badge bg-success">نشط</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" title="عرض"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn btn-outline-secondary" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-outline-danger" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">تركي</div>
+                        <div class="fw-semibold">تركي المطيري</div>
+                      </div>
+                    </td>
+                    <td dir="ltr" class="text-end">turki@upc.sa</td>
+                    <td><span class="badge bg-primary">مدير مشروع</span></td>
+                    <td>المشاريع</td>
+                    <td>20/07/2026 - 14:20</td>
+                    <td><span class="badge bg-danger">معطل</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" title="عرض"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn btn-outline-secondary" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-outline-danger" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">ريم</div>
+                        <div class="fw-semibold">ريم العتيبي</div>
+                      </div>
+                    </td>
+                    <td dir="ltr" class="text-end">reem@upc.sa</td>
+                    <td><span class="badge bg-info">مشتريات</span></td>
+                    <td>المشتريات</td>
+                    <td>27/07/2026 - 10:00</td>
+                    <td><span class="badge bg-success">نشط</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" title="عرض"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn btn-outline-secondary" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-outline-danger" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <nav class="d-flex justify-content-between align-items-center mt-3">
+              <span class="text-muted">عرض 1-6 من 32</span>
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled"><a class="page-link" href="#">السابق</a></li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">التالي</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>initLayout('users', 'المستخدمين');</script>
+  <script>
+    const users=[
+      {id:'USR-001',name:'أحمد الشمري',email:'ahmed@upc.sa',user:'ahmed.s',role:'مدير النظام',status:'نشط'},
+      {id:'USR-002',name:'محمد العتيبي',email:'mohammed@upc.sa',user:'mohammed.a',role:'محاسب',status:'نشط'},
+      {id:'USR-003',name:'سالم الدوسري',email:'salem@upc.sa',user:'salem.d',role:'مهندس موقع',status:'نشط'},
+      {id:'USR-004',name:'عبدالله القحطاني',email:'abdullah@upc.sa',user:'abdullah.q',role:'مسؤول مخزن',status:'نشط'},
+      {id:'USR-005',name:'فهد الحربي',email:'fahd@upc.sa',user:'fahd.h',role:'محاسب',status:'غير نشط'}
+    ];
+    function renderUsers(data){
+      const b=document.querySelector('.data-table tbody');
+      b.innerHTML=data.map(u=>`<tr><td><input type="checkbox"></td>
+        <td><div style="display:flex;align-items:center;gap:12px"><div class="avatar avatar-sm" style="background:var(--color-info-bg);color:var(--color-info)">${u.name.charAt(0)}</div><div><strong>${u.name}</strong><br><small style="color:var(--text-secondary)">${u.user}</small></div></div></td>
+        <td>${u.email}</td><td>${u.role}</td>
+        <td><span class="status-chip ${u.status==='نشط'?'active':'inactive'}"><span class="dot"></span> ${u.status}</span></td>
+        <td><div class="table-actions">
+          <button class="action-btn action-view" onclick="viewUser('${u.id}')" title="عرض"><i class="fas fa-eye"></i></button>
+          <button class="action-btn action-edit" onclick="editUser('${u.id}')" title="تعديل"><i class="fas fa-edit"></i></button>
+          <button class="action-btn action-delete" onclick="deleteUser('${u.id}')" title="حذف"><i class="fas fa-trash"></i></button>
+        </div></td></tr>`).join('');
+    }
+    renderUsers(users);
+    document.querySelector('.btn-primary').addEventListener('click',()=>addUser());
+    function addUser(){Swal.fire({title:'إضافة مستخدم',html:`<div style="text-align:right;direction:rtl"><input id="sw-name" class="swal2-input" placeholder="الاسم الكامل" style="width:100%;text-align:right"><input id="sw-email" class="swal2-input" placeholder="البريد الإلكتروني" style="width:100%;text-align:right" type="email"><input id="sw-user" class="swal2-input" placeholder="اسم المستخدم" style="width:100%;text-align:right"><input id="sw-pass" class="swal2-input" placeholder="كلمة المرور" type="password" style="width:100%;text-align:right"><select id="sw-role" class="swal2-input" style="width:100%;text-align:right"><option>مدير النظام</option><option>محاسب</option><option>مهندس موقع</option><option>مسؤول مخزن</option></select></div>`,confirmButtonText:'إضافة',confirmButtonColor:'#F7941D',showCancelButton:true}).then(r=>{if(r.isConfirmed)Swal.fire({icon:'success',title:'تمت الإضافة',confirmButtonColor:'#F7941D'})})}
+    function viewUser(id){const u=users.find(x=>x.id===id);Swal.fire({title:u.name,html:`<div style="text-align:right;direction:rtl"><p><strong>البريد:</strong> ${u.email}</p><p><strong>المستخدم:</strong> ${u.user}</p><p><strong>الدور:</strong> ${u.role}</p><p><strong>الحالة:</strong> ${u.status}</p></div>`,confirmButtonColor:'#F7941D',confirmButtonText:'إغلاق'})}
+    function editUser(id){addUser()}
+    function deleteUser(id){Swal.fire({title:'هل أنت متأكد؟',text:'سيتم حذف المستخدم',icon:'warning',showCancelButton:true,confirmButtonColor:'#F7941D',cancelButtonColor:'#d33',confirmButtonText:'نعم، احذف',cancelButtonText:'إلغاء'}).then(r=>{if(r.isConfirmed)Swal.fire({icon:'success',title:'تم الحذف',confirmButtonColor:'#F7941D'})})}
+  </script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الحضور والانصراف | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>الحضور والانصراف</h1>
+            <p>تتبع حضور الموظفين وساعات العمل اليومية</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-primary" onclick="openCheckIn()"><i class="fas fa-right-to-bracket"></i> تسجيل حضور</button>
+            <button class="btn btn-warning" onclick="openCheckOut()"><i class="fas fa-right-from-bracket"></i> تسجيل انصراف</button>
+            <button class="btn btn-outline" onclick="exportTable()"><i class="fas fa-download"></i> تصدير</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4" style="margin-bottom: var(--sp-6);">
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">حاضرون اليوم</div>
+              <div class="stat-card-value" id="statPresent">164</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-user-check"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">غياب</div>
+              <div class="stat-card-value" id="statAbsent">12</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-user-xmark"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">تأخير</div>
+              <div class="stat-card-value" id="statLate">8</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-clock"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">ساعات إضافية</div>
+              <div class="stat-card-value" id="statOvertime">24</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-hourglass-plus"></i></div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="table-search"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="بحث..." oninput="renderTable()"></div>
+              <input type="date" id="dateFilter" class="btn btn-outline btn-sm" onchange="renderTable()" style="margin-inline-start:8px;">
+            </div>
+            <div class="table-toolbar-right">
+              <button class="btn btn-outline btn-sm" onclick="exportTable()"><i class="fas fa-download"></i> تصدير</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الاسم</th>
+                  <th>القسم</th>
+                  <th>التاريخ</th>
+                  <th>وقت الدخول</th>
+                  <th>وقت الخروج</th>
+                  <th>الساعات</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info" id="tableInfo"></span>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>initLayout('attendance', 'الحضور والانصراف');</script>
+  <script>
+    const employees = [
+      { id: 1, name: 'عبدالله الشمري', dept: 'الهندسة' },
+      { id: 2, name: 'محمد القحطاني', dept: 'الهندسة' },
+      { id: 3, name: 'فهد الدوسري', dept: 'المالية' },
+      { id: 4, name: 'خالد العنزي', dept: 'المشتريات' },
+      { id: 5, name: 'سعود المطيري', dept: 'الموقع' },
+      { id: 6, name: 'ناصر الحربي', dept: 'المالية' },
+      { id: 7, name: 'حمد العتيبي', dept: 'الهندسة' },
+      { id: 8, name: 'عبدالرحمن السبيعي', dept: 'المشتريات' },
+      { id: 9, name: 'تركي الحارثي', dept: 'المالية' },
+      { id: 10, name: 'سلطان المطيري', dept: 'الموقع' },
+      { id: 11, name: 'معاذ القحطاني', dept: 'الهندسة' },
+      { id: 12, name: 'راشد البواردي', dept: 'المالية' },
+    ];
+
+    let attendanceData = [];
+    let currentPage = 1;
+    const perPage = 6;
+
+    function todayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+
+    function initSeedData() {
+      const t = todayStr();
+      const seeds = [
+        { empId:1, date:t, checkIn:'06:55', checkOut:'15:30', notes:'' },
+        { empId:2, date:t, checkIn:'06:50', checkOut:'16:15', notes:'' },
+        { empId:3, date:t, checkIn:'07:25', checkOut:'15:00', notes:'تأخير' },
+        { empId:4, date:t, checkIn:null, checkOut:null, notes:'غياب' },
+        { empId:5, date:t, checkIn:'06:45', checkOut:'17:00', notes:'' },
+        { empId:6, date:t, checkIn:'07:00', checkOut:'15:15', notes:'' },
+      ];
+      seeds.forEach(s => {
+        const emp = employees.find(e => e.id === s.empId);
+        attendanceData.push({
+          id: Date.now() + Math.random(),
+          empId: s.empId,
+          empName: emp.name,
+          dept: emp.dept,
+          date: s.date,
+          checkIn: s.checkIn,
+          checkOut: s.checkOut,
+          notes: s.notes
+        });
+      });
+    }
+
+    function calcStatus(r) {
+      if (!r.checkIn) return { label: 'غياب', cls: 'badge-danger' };
+      const mins = parseInt(r.checkIn.split(':')[0])*60 + parseInt(r.checkIn.split(':')[1]);
+      if (mins > 420) return { label: 'متأخر', cls: 'badge-warning' };
+      if (r.checkOut) {
+        const outMins = parseInt(r.checkOut.split(':')[0])*60 + parseInt(r.checkOut.split(':')[1]);
+        const hrs = (outMins - mins)/60;
+        if (hrs > 9) return { label: 'إضافي', cls: 'badge-info' };
+      }
+      return { label: 'حاضر', cls: 'badge-success' };
+    }
+
+    function calcHours(r) {
+      if (!r.checkIn || !r.checkOut) return 0;
+      const inM = parseInt(r.checkIn.split(':')[0])*60 + parseInt(r.checkIn.split(':')[1]);
+      const outM = parseInt(r.checkOut.split(':')[0])*60 + parseInt(r.checkOut.split(':')[1]);
+      return ((outM - inM)/60).toFixed(2);
+    }
+
+    function formatTime12(t) {
+      if (!t) return '-';
+      let [h, m] = t.split(':').map(Number);
+      const suffix = h >= 12 ? 'م' : 'ص';
+      if (h > 12) h -= 12;
+      if (h === 0) h = 12;
+      return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ' ' + suffix;
+    }
+
+    function getFiltered() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const df = document.getElementById('dateFilter').value;
+      return attendanceData.filter(r => {
+        if (df && r.date !== df) return false;
+        if (q && !r.empName.includes(q) && !r.dept.includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderTable() {
+      const data = getFiltered();
+      const total = data.length;
+      const pages = Math.max(1, Math.ceil(total / perPage));
+      if (currentPage > pages) currentPage = pages;
+      const start = (currentPage - 1) * perPage;
+      const slice = data.slice(start, start + perPage);
+
+      const tbody = document.getElementById('attendanceBody');
+      if (slice.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--clr-text-muted);">لا توجد سجلات</td></tr>';
+      } else {
+        tbody.innerHTML = slice.map((r, i) => {
+          const st = calcStatus(r);
+          const hrs = calcHours(r);
+          const inIcon = r.checkIn ? `<i class="fas fa-arrow-right-to-bracket text-success"></i> ${formatTime12(r.checkIn)}` : '-';
+          const outIcon = r.checkOut ? `<i class="fas fa-arrow-right-from-bracket text-danger"></i> ${formatTime12(r.checkOut)}` : '-';
+          const badgeCls = hrs >= 9 ? 'badge-info' : hrs >= 7 ? 'badge-success' : hrs > 0 ? 'badge-warning' : 'badge-secondary';
+          return `<tr data-id="${r.id}">
+            <td>${start + i + 1}</td>
+            <td><strong>${r.empName}</strong></td>
+            <td>${r.dept}</td>
+            <td>${r.date}</td>
+            <td>${inIcon}</td>
+            <td>${outIcon}</td>
+            <td><span class="badge ${badgeCls}">${hrs}</span></td>
+            <td><span class="${st.cls === 'badge-success' ? 'status-chip active' : ''}" style="${st.cls !== 'badge-success' ? '' : ''}"><span class="${st.cls === 'badge-success' ? 'dot' : ''}"></span> <span class="badge ${st.cls}">${st.label}</span></span></td>
+            <td>
+              <button class="btn btn-sm btn-outline" onclick="viewRecord('${r.id}')" title="عرض"><i class="fas fa-eye"></i></button>
+              <button class="btn btn-sm btn-outline" onclick="editRecord('${r.id}')" title="تعديل"><i class="fas fa-pen"></i></button>
+              <button class="btn btn-sm btn-outline" onclick="deleteRecord('${r.id}')" title="حذف" style="color:var(--clr-danger,#e74c3c);border-color:var(--clr-danger,#e74c3c);"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      document.getElementById('tableInfo').textContent = `عرض ${total === 0 ? 0 : start+1}-${Math.min(start+perPage, total)} من ${total}`;
+
+      const pag = document.getElementById('pagination');
+      let pagHtml = `<button class="pagination-btn" ${currentPage===1?'disabled':''} onclick="goPage(${currentPage-1})"><i class="fas fa-chevron-right"></i></button>`;
+      for (let p = 1; p <= pages; p++) {
+        pagHtml += `<button class="pagination-btn ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
+      }
+      pagHtml += `<button class="pagination-btn" ${currentPage===pages?'disabled':''} onclick="goPage(${currentPage+1})"><i class="fas fa-chevron-left"></i></button>`;
+      pag.innerHTML = pagHtml;
+
+      updateStats();
+    }
+
+    function goPage(p) {
+      currentPage = p;
+      renderTable();
+    }
+
+    function updateStats() {
+      const today = todayStr();
+      const todayRecords = attendanceData.filter(r => r.date === today);
+      const present = todayRecords.filter(r => r.checkIn).length;
+      const absent = todayRecords.filter(r => !r.checkIn).length;
+      const late = todayRecords.filter(r => {
+        if (!r.checkIn) return false;
+        const mins = parseInt(r.checkIn.split(':')[0])*60 + parseInt(r.checkIn.split(':')[1]);
+        return mins > 420;
+      }).length;
+      const ot = todayRecords.filter(r => calcHours(r) > 9).length;
+      document.getElementById('statPresent').textContent = present || 0;
+      document.getElementById('statAbsent').textContent = absent || 0;
+      document.getElementById('statLate').textContent = late || 0;
+      document.getElementById('statOvertime').textContent = ot || 0;
+    }
+
+    function getEmpOptions(selectedId) {
+      return employees.map(e => `<option value="${e.id}" ${e.id == selectedId ? 'selected' : ''}>${e.name} - ${e.dept}</option>`).join('');
+    }
+
+    function openCheckIn() {
+      Swal.fire({
+        title: 'تسجيل حضور',
+        html: `
+          <div style="text-align:right;">
+            <label style="display:block;margin-bottom:6px;font-weight:600;">الموظف</label>
+            <select id="swal-emp" class="swal2-input" style="width:100%;margin-bottom:12px;"><option value="">اختر موظف</option>${getEmpOptions()}</select>
+            <label style="display:block;margin-bottom:6px;font-weight:600;">وقت الوصول</label>
+            <input type="time" id="swal-time" class="swal2-input" value="${String(new Date().getHours()).padStart(2,'0')}:${String(new Date().getMinutes()).padStart(2,'0')}" style="width:100%;margin-bottom:12px;">
+            <label style="display:block;margin-bottom:6px;font-weight:600;">ملاحظات</label>
+            <textarea id="swal-notes" class="swal2-textarea" rows="2" placeholder="اختياري" style="width:100%;"></textarea>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'تسجيل',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        focusConfirm: false,
+        preConfirm: () => {
+          const emp = document.getElementById('swal-emp').value;
+          const time = document.getElementById('swal-time').value;
+          if (!emp) { Swal.showValidationMessage('اختر موظف'); return false; }
+          if (!time) { Swal.showValidationMessage('أدخل وقت الوصول'); return false; }
+          return { empId: parseInt(emp), time, notes: document.getElementById('swal-notes').value };
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const emp = employees.find(e => e.id === result.value.empId);
+          attendanceData.push({
+            id: Date.now(),
+            empId: emp.id,
+            empName: emp.name,
+            dept: emp.dept,
+            date: todayStr(),
+            checkIn: result.value.time,
+            checkOut: null,
+            notes: result.value.notes
+          });
+          Swal.fire({ icon:'success', title:'تم تسجيل الحضور', text:`تم تسجيل حضور ${emp.name}`, confirmButtonColor:'#F7941D' });
+          renderTable();
+        }
+      });
+    }
+
+    function openCheckOut() {
+      const presentIds = attendanceData.filter(r => r.date === todayStr() && r.checkIn && !r.checkOut);
+      if (presentIds.length === 0) {
+        Swal.fire({ icon:'info', title:'لا يوجد من حضر', text:'لم يتم تسجيل حضور بعد اليوم', confirmButtonColor:'#F7941D' });
+        return;
+      }
+      const opts = presentIds.map(r => `<option value="${r.id}">${r.empName} - حضر ${formatTime12(r.checkIn)}</option>`).join('');
+      Swal.fire({
+        title: 'تسجيل انصراف',
+        html: `
+          <div style="text-align:right;">
+            <label style="display:block;margin-bottom:6px;font-weight:600;">الموظف</label>
+            <select id="swal-emp-out" class="swal2-input" style="width:100%;margin-bottom:12px;">${opts}</select>
+            <label style="display:block;margin-bottom:6px;font-weight:600;">وقت المغادرة</label>
+            <input type="time" id="swal-time-out" class="swal2-input" value="${String(new Date().getHours()).padStart(2,'0')}:${String(new Date().getMinutes()).padStart(2,'0')}" style="width:100%;margin-bottom:12px;">
+            <label style="display:block;margin-bottom:6px;font-weight:600;">ملاحظات</label>
+            <textarea id="swal-notes-out" class="swal2-textarea" rows="2" placeholder="اختياري" style="width:100%;"></textarea>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'تسجيل',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        focusConfirm: false,
+        preConfirm: () => {
+          const time = document.getElementById('swal-time-out').value;
+          if (!time) { Swal.showValidationMessage('أدخل وقت المغادرة'); return false; }
+          return { recId: document.getElementById('swal-emp-out').value, time, notes: document.getElementById('swal-notes-out').value };
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const rec = attendanceData.find(r => String(r.id) === String(result.value.recId));
+          if (rec) {
+            rec.checkOut = result.value.time;
+            if (result.value.notes) rec.notes = result.value.notes;
+          }
+          Swal.fire({ icon:'success', title:'تم تسجيل الانصراف', confirmButtonColor:'#F7941D' });
+          renderTable();
+        }
+      });
+    }
+
+    function viewRecord(id) {
+      const r = attendanceData.find(x => String(x.id) === String(id));
+      if (!r) return;
+      const hrs = calcHours(r);
+      const st = calcStatus(r);
+      Swal.fire({
+        title: 'تفاصيل سجل الحضور',
+        html: `
+          <div style="text-align:right;font-size:14px;line-height:2;">
+            <table style="width:100%;border-collapse:collapse;">
+              <tr><td style="font-weight:600;padding:4px 8px;">الموظف</td><td style="padding:4px 8px;">${r.empName}</td></tr>
+              <tr><td style="font-weight:600;padding:4px 8px;">القسم</td><td style="padding:4px 8px;">${r.dept}</td></tr>
+              <tr><td style="font-weight:600;padding:4px 8px;">التاريخ</td><td style="padding:4px 8px;">${r.date}</td></tr>
+              <tr><td style="font-weight:600;padding:4px 8px;">وقت الدخول</td><td style="padding:4px 8px;">${formatTime12(r.checkIn)}</td></tr>
+              <tr><td style="font-weight:600;padding:4px 8px;">وقت الخروج</td><td style="padding:4px 8px;">${formatTime12(r.checkOut)}</td></tr>
+              <tr><td style="font-weight:600;padding:4px 8px;">الساعات</td><td style="padding:4px 8px;"><span class="badge ${hrs>=9?'badge-info':hrs>=7?'badge-success':hrs>0?'badge-warning':'badge-secondary'}">${hrs}</span></td></tr>
+              <tr><td style="font-weight:600;padding:4px 8px;">الحالة</td><td style="padding:4px 8px;"><span class="badge ${st.cls}">${st.label}</span></td></tr>
+              <tr><td style="font-weight:600;padding:4px 8px;">ملاحظات</td><td style="padding:4px 8px;">${r.notes || '-'}</td></tr>
+            </table>
+          </div>
+        `,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#F7941D'
+      });
+    }
+
+    function editRecord(id) {
+      const r = attendanceData.find(x => String(x.id) === String(id));
+      if (!r) return;
+      Swal.fire({
+        title: 'تعديل سجل الحضور',
+        html: `
+          <div style="text-align:right;">
+            <label style="display:block;margin-bottom:6px;font-weight:600;">الموظف</label>
+            <select id="swal-edit-emp" class="swal2-input" style="width:100%;margin-bottom:12px;" disabled>${getEmpOptions(r.empId)}</select>
+            <label style="display:block;margin-bottom:6px;font-weight:600;">التاريخ</label>
+            <input type="date" id="swal-edit-date" class="swal2-input" value="${r.date}" style="width:100%;margin-bottom:12px;">
+            <label style="display:block;margin-bottom:6px;font-weight:600;">وقت الدخول</label>
+            <input type="time" id="swal-edit-in" class="swal2-input" value="${r.checkIn || ''}" style="width:100%;margin-bottom:12px;">
+            <label style="display:block;margin-bottom:6px;font-weight:600;">وقت الخروج</label>
+            <input type="time" id="swal-edit-out" class="swal2-input" value="${r.checkOut || ''}" style="width:100%;margin-bottom:12px;">
+            <label style="display:block;margin-bottom:6px;font-weight:600;">ملاحظات</label>
+            <textarea id="swal-edit-notes" class="swal2-textarea" rows="2" style="width:100%;">${r.notes || ''}</textarea>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'حفظ التعديلات',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        focusConfirm: false,
+        preConfirm: () => {
+          return {
+            date: document.getElementById('swal-edit-date').value,
+            checkIn: document.getElementById('swal-edit-in').value || null,
+            checkOut: document.getElementById('swal-edit-out').value || null,
+            notes: document.getElementById('swal-edit-notes').value
+          };
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          r.date = result.value.date;
+          r.checkIn = result.value.checkIn;
+          r.checkOut = result.value.checkOut;
+          r.notes = result.value.notes;
+          Swal.fire({ icon:'success', title:'تم التعديل', confirmButtonColor:'#F7941D' });
+          renderTable();
+        }
+      });
+    }
+
+    function deleteRecord(id) {
+      const r = attendanceData.find(x => String(x.id) === String(id));
+      if (!r) return;
+      Swal.fire({
+        title: 'حذف سجل الحضور',
+        html: `هل أنت متأكد من حذف سجل <strong>${r.empName}</strong>؟`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، احذف',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        confirmButtonText: 'نعم، احذف',
+        cancelButtonText: 'إلغاء',
+      }).then(result => {
+        if (result.isConfirmed) {
+          attendanceData = attendanceData.filter(x => String(x.id) !== String(id));
+          Swal.fire({ icon:'success', title:'تم الحذف', confirmButtonColor:'#F7941D' });
+          renderTable();
+        }
+      });
+    }
+
+    function exportTable() {
+      const data = getFiltered();
+      let csv = 'الاسم,القسم,التاريخ,وقت الدخول,وقت الخروج,الساعات,الحالة,ملاحظات\n';
+      data.forEach(r => {
+        const st = calcStatus(r);
+        const hrs = calcHours(r);
+        csv += `${r.empName},${r.dept},${r.date},${r.checkIn||'-'},${r.checkOut||'-'},"${hrs}",${st.label},"${r.notes||'-'}"\n`;
+      });
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `attendance_${todayStr()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      Swal.fire({ icon:'success', title:'تم التصدير', text:'تم تصدير السجلات بنجاح', confirmButtonColor:'#F7941D' });
+    }
+
+    initSeedData();
+    renderTable();
+  </script>
+</body>
+</html>

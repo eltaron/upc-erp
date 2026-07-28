@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مهندسو المواقع | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>مهندسو المواقع</h1>
+            <p>إدارة مهندسي المواقع وتخصيصهم للمشاريع</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-primary" id="addEngineerBtn">
+              <i class="fas fa-plus"></i> إضافة مهندس
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon orange"><i class="fas fa-hard-hat"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-label">إجمالي المهندسين</span>
+                <span class="stat-card-value" id="statTotal">28</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon green"><i class="fas fa-user-check"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-label">نشطين</span>
+                <span class="stat-card-value" id="statActive">24</span>
+                <span class="stat-card-change up"><i class="fas fa-arrow-up"></i> 85%</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon red"><i class="fas fa-umbrella-beach"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-label">في إجازة</span>
+                <span class="stat-card-value" id="statVacation">2</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-icon blue"><i class="fas fa-user-clock"></i></div>
+              <div class="stat-card-info">
+                <span class="stat-card-label">غير مخصصين</span>
+                <span class="stat-card-value" id="statUnassigned">2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="table-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="بحث بالاسم أو التخصص...">
+              </div>
+              <select class="table-filter" id="filterSpecialty">
+                <option value="">جميع التخصصات</option>
+                <option>مدني</option>
+                <option>ميكانيكي</option>
+                <option>كهربائي</option>
+                <option>عمارة</option>
+                <option>سلامة</option>
+              </select>
+              <select class="table-filter" id="filterStatus">
+                <option value="">جميع الحالات</option>
+                <option>نشط</option>
+                <option>في إجازة</option>
+                <option>غير مخصص</option>
+              </select>
+            </div>
+            <div class="table-toolbar-right">
+              <button class="btn btn-outline btn-sm" id="exportBtn"><i class="fas fa-file-export"></i> تصدير</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>التخصص</th>
+                  <th>المشروع الحالي</th>
+                  <th>رقم الهاتف</th>
+                  <th>تاريخ البدء</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="engineersTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info" id="tableInfo"></span>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>initLayout('site-engineers', 'مهندسو المواقع');</script>
+  <script>
+  (function(){
+    const ROWS_PER_PAGE = 6;
+    let currentPage = 1;
+    let filteredData = [];
+    let editingId = null;
+
+    const SPECIALTY_COLORS = {
+      'مدني':       { bg: 'var(--color-orange-bg)',  color: 'var(--color-orange)' },
+      'ميكانيكي':   { bg: 'var(--color-success-bg)', color: 'var(--color-success)' },
+      'كهربائي':    { bg: 'var(--color-info-bg)',    color: 'var(--color-info)' },
+      'عمارة':      { bg: 'var(--color-warning-bg)', color: '#B45309' },
+      'سلامة':      { bg: 'var(--color-danger-bg)',  color: 'var(--color-danger)' }
+    };
+
+    let engineers = [
+      { id:1,  name:'م. عبدالرحمن الشهراني', email:'abdullah@company.sa', phone:'+966 55 123 4567', specialty:'مدني',     project:'برج الواحة السكني',        experience:8,  status:'نشط',        start:'01/03/2023' },
+      { id:2,  name:'م. محمد القحطاني',        email:'mohammed@company.sa', phone:'+966 50 987 6543', specialty:'ميكانيكي', project:'مستشفى الملك فهد',        experience:10, status:'نشط',        start:'15/06/2022' },
+      { id:3,  name:'م. فهد الدوسري',          email:'fahad@company.sa',    phone:'+966 53 456 7890', specialty:'كهربائي',  project:'مجمع الأعمال التجاري',      experience:5,  status:'نشط',        start:'01/09/2023' },
+      { id:4,  name:'م. سعد العتيبي',           email:'saad@company.sa',     phone:'+966 54 321 0987', specialty:'عمارة',    project:'برج الواحة السكني',        experience:3,  status:'في إجازة',   start:'01/01/2024' },
+      { id:5,  name:'م. خالد المطيري',          email:'khaled@company.sa',   phone:'+966 56 789 0123', specialty:'سلامة',    project:'-',                         experience:2,  status:'غير مخصص',  start:'15/04/2024' },
+      { id:6,  name:'م. نورة الحربي',           email:'noura@company.sa',    phone:'+966 57 654 3210', specialty:'مدني',     project:'-',                         experience:1,  status:'غير مخصص',  start:'01/06/2024' },
+      { id:7,  name:'م. فيصل السبيعي',         email:'faisal@company.sa',   phone:'+966 55 321 6540', specialty:'ميكانيكي', project:'مستشفى الملك فهد',        experience:7,  status:'نشط',        start:'01/11/2021' },
+      { id:8,  name:'م. ياسر الشمري',           email:'yasser@company.sa',   phone:'+966 50 111 2233', specialty:'كهربائي',  project:'مجمع الأعمال التجاري',      experience:4,  status:'نشط',        start:'01/02/2023' },
+      { id:9,  name:'م. أحمد الغامدي',          email:'ahmed@company.sa',    phone:'+966 53 444 5566', specialty:'عمارة',    project:'برج الواحة السكني',        experience:6,  status:'نشط',        start:'01/07/2022' },
+      { id:10, name:'م. علي العنزي',            email:'ali@company.sa',      phone:'+966 54 777 8899', specialty:'سلامة',    project:'مستشفى الملك فهد',        experience:9,  status:'نشط',        start:'01/01/2021' },
+      { id:11, name:'م. حسن الزهراني',          email:'hassan@company.sa',   phone:'+966 56 101 2020', specialty:'مدني',     project:'مجمع الأعمال التجاري',      experience:11, status:'نشط',        start:'01/03/2020' },
+      { id:12, name:'م. عادل القرني',           email:'adel@company.sa',     phone:'+966 57 303 4040', specialty:'ميكانيكي', project:'-',                         experience:2,  status:'في إجازة',   start:'01/09/2024' },
+      { id:13, name:'م. سلطان المالكي',         email:'sultan@company.sa',   phone:'+966 55 505 6060', specialty:'كهربائي',  project:'برج الواحة السكني',        experience:5,  status:'نشط',        start:'01/05/2023' },
+      { id:14, name:'م. وليد العنزي',           email:'waleed@company.sa',   phone:'+966 50 707 8080', specialty:'عمارة',    project:'مستشفى الملك فهد',        experience:3,  status:'نشط',        start:'01/04/2024' },
+      { id:15, name:'م. عمر الحربي',            email:'omar@company.sa',     phone:'+966 53 909 0101', specialty:'سلامة',    project:'مجمع الأعمال التجاري',      experience:7,  status:'نشط',        start:'01/08/2022' },
+      { id:16, name:'م. رائد الفيصل',           email:'raed@company.sa',     phone:'+966 54 212 3141', specialty:'مدني',     project:'-',                         experience:1,  status:'غير مخصص',  start:'01/10/2024' },
+      { id:17, name:'م. بدر المطيري',           email:'badr@company.sa',     phone:'+966 56 516 1718', specialty:'ميكانيكي', project:'برج الواحة السكني',        experience:12, status:'نشط',        start:'01/01/2019' },
+      { id:18, name:'م. ناصر الدوسري',          email:'nasser@company.sa',   phone:'+966 57 819 2021', specialty:'كهربائي',  project:'مستشفى الملك فهد',        experience:4,  status:'نشط',        start:'01/06/2023' },
+      { id:19, name:'م. طارق الشمري',           email:'tariq@company.sa',    phone:'+966 55 122 3242', specialty:'عمارة',    project:'-',                         experience:2,  status:'غير مخصص',  start:'01/08/2024' },
+      { id:20, name:'م. خالد العنزي',           email:'khaled2@company.sa',  phone:'+966 50 425 5262', specialty:'سلامة',    project:'مجمع الأعمال التجاري',      experience:8,  status:'نشط',        start:'01/02/2022' },
+      { id:21, name:'م. عبدالعزيز الراشد',     email:'aziz@company.sa',     phone:'+966 53 728 8292', specialty:'مدني',     project:'برج الواحة السكني',        experience:6,  status:'نشط',        start:'01/11/2022' },
+      { id:22, name:'م. منصور السبيعي',         email:'mansour@company.sa',  phone:'+966 54 031 1323', specialty:'ميكانيكي', project:'مستشفى الملك فهد',        experience:5,  status:'نشط',        start:'01/03/2023' },
+      { id:23, name:'م. عثمان القحطاني',        email:'othman@company.sa',   phone:'+966 56 334 4353', specialty:'كهربائي',  project:'-',                         experience:1,  status:'في إجازة',   start:'01/07/2024' },
+      { id:24, name:'م. ماجد الشمري',           email:'majed@company.sa',    phone:'+966 57 637 7383', specialty:'عمارة',    project:'مجمع الأعمال التجاري',      experience:4,  status:'نشط',        start:'01/09/2023' },
+      { id:25, name:'م. يحيى العتيبي',          email:'yahya@company.sa',    phone:'+966 55 940 0413', specialty:'سلامة',    project:'-',                         experience:3,  status:'غير مخصص',  start:'01/05/2024' },
+      { id:26, name:'م. سامي الزهراني',         email:'sami@company.sa',     phone:'+966 50 243 3443', specialty:'مدني',     project:'مستشفى الملك فهد',        experience:9,  status:'نشط',        start:'01/04/2021' },
+      { id:27, name:'م. هاني الغامدي',          email:'hani@company.sa',     phone:'+966 53 546 6473', specialty:'ميكانيكي', project:'-',                         experience:2,  status:'غير مخصص',  start:'01/11/2024' },
+      { id:28, name:'م. حسين المطيري',          email:'hussein@company.sa',  phone:'+966 54 849 9503', specialty:'كهربائي',  project:'برج الواحة السكني',        experience:7,  status:'نشط',        start:'01/06/2022' }
+    ];
+
+    function getInitials(name) {
+      return name.replace('م. ', '').charAt(0);
+    }
+
+    function getSpecialtyColor(specialty) {
+      return SPECIALTY_COLORS[specialty] || { bg: 'rgba(11,23,54,0.08)', color: 'var(--color-navy)' };
+    }
+
+    function getStatusClass(status) {
+      if (status === 'نشط') return 'active';
+      if (status === 'في إجازة') return 'pending';
+      return 'inactive';
+    }
+
+    function filterData() {
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const specialty = document.getElementById('filterSpecialty').value;
+      const status = document.getElementById('filterStatus').value;
+
+      filteredData = engineers.filter(function(e) {
+        const matchSearch = !search || e.name.toLowerCase().includes(search) || e.specialty.toLowerCase().includes(search) || e.email.toLowerCase().includes(search);
+        const matchSpecialty = !specialty || e.specialty === specialty;
+        const matchStatus = !status || e.status === status;
+        return matchSearch && matchSpecialty && matchStatus;
+      });
+
+      currentPage = 1;
+      renderTable();
+      renderPagination();
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById('statTotal').textContent = engineers.length;
+      document.getElementById('statActive').textContent = engineers.filter(function(e){ return e.status === 'نشط'; }).length;
+      document.getElementById('statVacation').textContent = engineers.filter(function(e){ return e.status === 'في إجازة'; }).length;
+      document.getElementById('statUnassigned').textContent = engineers.filter(function(e){ return e.status === 'غير مخصص'; }).length;
+    }
+
+    function renderTable() {
+      var tbody = document.getElementById('engineersTableBody');
+      var start = (currentPage - 1) * ROWS_PER_PAGE;
+      var pageData = filteredData.slice(start, start + ROWS_PER_PAGE);
+
+      if (pageData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:var(--sp-10);color:var(--color-muted)">لا توجد نتائج مطابقة</td></tr>';
+      } else {
+        tbody.innerHTML = pageData.map(function(e) {
+          var sc = getSpecialtyColor(e.specialty);
+          return '<tr>' +
+            '<td><div style="display:flex;align-items:center;gap:var(--sp-3)">' +
+              '<div class="avatar avatar-sm" style="background:' + sc.bg + ';color:' + sc.color + '">' + getInitials(e.name) + '</div>' +
+              '<span style="font-weight:var(--fw-600)">' + e.name + '</span>' +
+            '</div></td>' +
+            '<td>' + e.specialty + '</td>' +
+            '<td>' + e.project + '</td>' +
+            '<td dir="ltr" style="text-align:right">' + e.phone + '</td>' +
+            '<td>' + e.start + '</td>' +
+            '<td><span class="status-chip ' + getStatusClass(e.status) + '"><span class="dot"></span>' + e.status + '</span></td>' +
+            '<td><div class="dropdown">' +
+              '<button class="btn btn-sm btn-ghost" onclick="this.parentElement.classList.toggle(\'show\')"><i class="fas fa-ellipsis-v"></i></button>' +
+              '<div class="dropdown-menu">' +
+                '<div class="dropdown-item" onclick="viewEngineer(' + e.id + ')"><i class="fas fa-eye"></i> عرض</div>' +
+                '<div class="dropdown-item" onclick="editEngineer(' + e.id + ')"><i class="fas fa-pen"></i> تعديل</div>' +
+                '<div class="dropdown-divider"></div>' +
+                '<div class="dropdown-item" style="color:var(--color-danger)" onclick="deleteEngineer(' + e.id + ')"><i class="fas fa-trash"></i> حذف</div>' +
+              '</div>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      var total = filteredData.length;
+      var from = total === 0 ? 0 : start + 1;
+      var to = Math.min(start + ROWS_PER_PAGE, total);
+      document.getElementById('tableInfo').textContent = 'عرض ' + from + '-' + to + ' من أصل ' + total + ' مهندس';
+    }
+
+    function renderPagination() {
+      var totalPages = Math.ceil(filteredData.length / ROWS_PER_PAGE);
+      var container = document.getElementById('pagination');
+      if (totalPages <= 1) { container.innerHTML = ''; return; }
+
+      var html = '<button class="pagination-btn" ' + (currentPage === 1 ? 'disabled' : '') + ' onclick="window._eng.goToPage(' + (currentPage - 1) + ')"><i class="fas fa-chevron-right"></i></button>';
+
+      for (var i = 1; i <= totalPages; i++) {
+        if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+          html += '<button class="pagination-btn ' + (i === currentPage ? 'active' : '') + '" onclick="window._eng.goToPage(' + i + ')">' + i + '</button>';
+        } else if (i === currentPage - 2 || i === currentPage + 2) {
+          html += '<button class="pagination-btn" disabled>...</button>';
+        }
+      }
+
+      html += '<button class="pagination-btn" ' + (currentPage === totalPages ? 'disabled' : '') + ' onclick="window._eng.goToPage(' + (currentPage + 1) + ')"><i class="fas fa-chevron-left"></i></button>';
+      container.innerHTML = html;
+    }
+
+    function getFormHTML(name, email, phone, specialty, project, experience, status) {
+      return '<div style="display:flex;flex-direction:column;gap:16px;text-align:right">' +
+        '<div><label style="display:block;margin-bottom:4px;font-weight:600">الاسم الكامل <span style="color:red">*</span></label>' +
+          '<input id="swal-name" class="swal2-input" style="width:100%;margin:0;border:1px solid #ddd;border-radius:8px;padding:10px 12px;font-size:14px;direction:rtl" value="' + (name||'') + '" placeholder="أدخل الاسم الكامل"></div>' +
+        '<div><label style="display:block;margin-bottom:4px;font-weight:600">البريد الإلكتروني <span style="color:red">*</span></label>' +
+          '<input id="swal-email" class="swal2-input" style="width:100%;margin:0;border:1px solid #ddd;border-radius:8px;padding:10px 12px;font-size:14px;direction:ltr;text-align:left" value="' + (email||'') + '" placeholder="example@company.sa" type="email"></div>' +
+        '<div><label style="display:block;margin-bottom:4px;font-weight:600">رقم الجوال <span style="color:red">*</span></label>' +
+          '<input id="swal-phone" class="swal2-input" style="width:100%;margin:0;border:1px solid #ddd;border-radius:8px;padding:10px 12px;font-size:14px;direction:ltr;text-align:left" value="' + (phone||'') + '" placeholder="+966 5X XXX XXXX"></div>' +
+        '<div style="display:flex;gap:12px">' +
+          '<div style="flex:1"><label style="display:block;margin-bottom:4px;font-weight:600">التخصص <span style="color:red">*</span></label>' +
+            '<select id="swal-specialty" style="width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 12px;font-size:14px;direction:rtl;background:#fff">' +
+              '<option value="">اختر التخصص</option>' +
+              '<option' + (specialty==='مدني'?' selected':'') + '>مدني</option>' +
+              '<option' + (specialty==='ميكانيكي'?' selected':'') + '>ميكانيكي</option>' +
+              '<option' + (specialty==='كهربائي'?' selected':'') + '>كهربائي</option>' +
+              '<option' + (specialty==='عمارة'?' selected':'') + '>عمارة</option>' +
+              '<option' + (specialty==='سلامة'?' selected':'') + '>سلامة</option>' +
+            '</select></div>' +
+          '<div style="flex:1"><label style="display:block;margin-bottom:4px;font-weight:600">سنوات الخبرة</label>' +
+            '<input id="swal-experience" class="swal2-input" style="width:100%;margin:0;border:1px solid #ddd;border-radius:8px;padding:10px 12px;font-size:14px" value="' + (experience||'') + '" type="number" min="0"></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:12px">' +
+          '<div style="flex:1"><label style="display:block;margin-bottom:4px;font-weight:600">المشروع المعين</label>' +
+            '<select id="swal-project" style="width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 12px;font-size:14px;direction:rtl;background:#fff">' +
+              '<option value="">اختر المشروع</option>' +
+              '<option' + (project==='برج الواحة السكني'?' selected':'') + '>برج الواحة السكني</option>' +
+              '<option' + (project==='مستشفى الملك فهد'?' selected':'') + '>مستشفى الملك فهد</option>' +
+              '<option' + (project==='مجمع الأعمال التجاري'?' selected':'') + '>مجمع الأعمال التجاري</option>' +
+            '</select></div>' +
+          '<div style="flex:1"><label style="display:block;margin-bottom:4px;font-weight:600">الحالة</label>' +
+            '<select id="swal-status" style="width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 12px;font-size:14px;direction:rtl;background:#fff">' +
+              '<option' + (status==='نشط'?' selected':'') + '>نشط</option>' +
+              '<option' + (status==='في إجازة'?' selected':'') + '>في إجازة</option>' +
+              '<option' + (status==='غير مخصص'?' selected':'') + '>غير مخصص</option>' +
+            '</select></div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function collectFormData() {
+      return {
+        name: document.getElementById('swal-name').value.trim(),
+        email: document.getElementById('swal-email').value.trim(),
+        phone: document.getElementById('swal-phone').value.trim(),
+        specialty: document.getElementById('swal-specialty').value,
+        project: document.getElementById('swal-project').value || '-',
+        experience: parseInt(document.getElementById('swal-experience').value) || 0,
+        status: document.getElementById('swal-status').value
+      };
+    }
+
+    function openAddModal() {
+      editingId = null;
+      var today = new Date();
+      var dateStr = ('0' + today.getDate()).slice(-2) + '/' + ('0' + (today.getMonth()+1)).slice(-2) + '/' + today.getFullYear();
+
+      Swal.fire({
+        title: 'إضافة مهندس جديد',
+        html: getFormHTML('', '', '', '', '', '', 'نشط'),
+        showCancelButton: true,
+        confirmButtonText: '<i class="fas fa-save"></i> حفظ',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        width: 650,
+        focusConfirm: false,
+        preConfirm: function() {
+          var d = collectFormData();
+          if (!d.name || !d.email || !d.phone || !d.specialty) {
+            Swal.showValidationMessage('يرجى ملء جميع الحقول المطلوبة');
+            return false;
+          }
+          return d;
+        }
+      }).then(function(result) {
+        if (result.isConfirmed) {
+          var data = result.value;
+          var newId = engineers.length > 0 ? Math.max.apply(null, engineers.map(function(e){ return e.id; })) + 1 : 1;
+          var today2 = new Date();
+          var startStr = ('0' + today2.getDate()).slice(-2) + '/' + ('0' + (today2.getMonth()+1)).slice(-2) + '/' + today2.getFullYear();
+          engineers.push({
+            id: newId,
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            specialty: data.specialty,
+            project: data.project,
+            experience: data.experience,
+            status: data.status,
+            start: startStr
+          });
+          filteredData = engineers.slice();
+          renderTable();
+          renderPagination();
+          updateStats();
+          Swal.fire({
+            icon: 'success',
+            title: 'تم الحفظ بنجاح',
+            text: 'تم إضافة المهندس الجديد',
+            confirmButtonColor: '#F7941D'
+          });
+        }
+      });
+    }
+
+    function editEngineer(id) {
+      var e = engineers.find(function(x){ return x.id === id; });
+      if (!e) return;
+      editingId = id;
+
+      Swal.fire({
+        title: 'تعديل بيانات المهندس',
+        html: getFormHTML(e.name, e.email, e.phone, e.specialty, e.project, e.experience, e.status),
+        showCancelButton: true,
+        confirmButtonText: '<i class="fas fa-save"></i> تحديث',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        width: 650,
+        focusConfirm: false,
+        preConfirm: function() {
+          var d = collectFormData();
+          if (!d.name || !d.email || !d.phone || !d.specialty) {
+            Swal.showValidationMessage('يرجى ملء جميع الحقول المطلوبة');
+            return false;
+          }
+          return d;
+        }
+      }).then(function(result) {
+        if (result.isConfirmed) {
+          var data = result.value;
+          var idx = engineers.findIndex(function(x){ return x.id === editingId; });
+          if (idx !== -1) {
+            engineers[idx].name = data.name;
+            engineers[idx].email = data.email;
+            engineers[idx].phone = data.phone;
+            engineers[idx].specialty = data.specialty;
+            engineers[idx].project = data.project;
+            engineers[idx].experience = data.experience;
+            engineers[idx].status = data.status;
+          }
+          filteredData = engineers.slice();
+          renderTable();
+          renderPagination();
+          updateStats();
+          Swal.fire({
+            icon: 'success',
+            title: 'تم التحديث بنجاح',
+            text: 'تم تعديل بيانات المهندس',
+            confirmButtonColor: '#F7941D'
+          });
+        }
+      });
+    }
+
+    function viewEngineer(id) {
+      var e = engineers.find(function(x){ return x.id === id; });
+      if (!e) return;
+      var sc = getSpecialtyColor(e.specialty);
+      var statusCls = getStatusClass(e.status);
+
+      var html = '<div style="text-align:right;display:flex;flex-direction:column;gap:14px">' +
+        '<div style="display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid #eee">' +
+          '<div class="avatar" style="width:56px;height:56px;font-size:20px;font-weight:700;background:' + sc.bg + ';color:' + sc.color + ';display:flex;align-items:center;justify-content:center;border-radius:50%">' + getInitials(e.name) + '</div>' +
+          '<div><div style="font-size:18px;font-weight:700">' + e.name + '</div>' +
+            '<div style="color:#888;font-size:13px">' + e.specialty + '</div></div>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+          '<div><span style="color:#888;font-size:12px;display:block">البريد الإلكتروني</span><span style="font-size:14px">' + e.email + '</span></div>' +
+          '<div><span style="color:#888;font-size:12px;display:block">رقم الجوال</span><span style="font-size:14px" dir="ltr">' + e.phone + '</span></div>' +
+          '<div><span style="color:#888;font-size:12px;display:block">التخصص</span><span style="font-size:14px">' + e.specialty + '</span></div>' +
+          '<div><span style="color:#888;font-size:12px;display:block">سنوات الخبرة</span><span style="font-size:14px">' + e.experience + ' سنوات</span></div>' +
+          '<div><span style="color:#888;font-size:12px;display:block">المشروع المعين</span><span style="font-size:14px">' + e.project + '</span></div>' +
+          '<div><span style="color:#888;font-size:12px;display:block">تاريخ البدء</span><span style="font-size:14px">' + e.start + '</span></div>' +
+          '<div><span style="color:#888;font-size:12px;display:block">الحالة</span><span class="status-chip ' + statusCls + '"><span class="dot"></span>' + e.status + '</span></div>' +
+          '<div><span style="color:#888;font-size:12px;display:block">الرقم التعريفي</span><span style="font-size:14px">#' + e.id + '</span></div>' +
+        '</div></div>';
+
+      Swal.fire({
+        title: 'تفاصيل المهندس',
+        html: html,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#F7941D',
+        width: 600
+      });
+    }
+
+    function deleteEngineer(id) {
+      var e = engineers.find(function(x){ return x.id === id; });
+      if (!e) return;
+
+      Swal.fire({
+        title: 'هل أنت متأكد؟',
+        text: ' سيتم حذف "' + e.name + '" نهائياً.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، احذف',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        confirmButtonColor: '#F7941D'
+      }).then(function(result) {
+        if (result.isConfirmed) {
+          engineers = engineers.filter(function(x){ return x.id !== id; });
+          filteredData = filteredData.filter(function(x){ return x.id !== id; });
+          if (filteredData.length === 0 && currentPage > 1) currentPage--;
+          renderTable();
+          renderPagination();
+          updateStats();
+          Swal.fire({
+            icon: 'success',
+            title: 'تم الحذف',
+            text: 'تم حذف المهندس بنجاح',
+            confirmButtonColor: '#F7941D'
+          });
+        }
+      });
+    }
+
+    function exportCSV() {
+      if (filteredData.length === 0) {
+        Swal.fire({ icon:'info', title:'لا توجد بيانات', text:'لا توجد بيانات للتصدير', confirmButtonColor:'#F7941D' });
+        return;
+      }
+      var header = ['الاسم','البريد','الجوال','التخصص','المشروع','سنوات الخبرة','الحالة','تاريخ البدء'];
+      var rows = filteredData.map(function(e){
+        return [e.name, e.email, e.phone, e.specialty, e.project, e.experience, e.status, e.start];
+      });
+
+      var csv = '\uFEFF' + header.join(',') + '\n' + rows.map(function(r){
+        return r.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(',');
+      }).join('\n');
+
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'مهندسو_المواقع.csv';
+      link.click();
+      URL.revokeObjectURL(link.href);
+
+      Swal.fire({
+        icon: 'success',
+        title: 'تم التصدير بنجاح',
+        text: 'تم تصدير ' + filteredData.length + ' سجل إلى ملف CSV',
+        confirmButtonColor: '#F7941D'
+      });
+    }
+
+    window._eng = { goToPage: function(p) { currentPage = p; renderTable(); renderPagination(); } };
+
+    document.getElementById('addEngineerBtn').addEventListener('click', openAddModal);
+    document.getElementById('searchInput').addEventListener('input', filterData);
+    document.getElementById('filterSpecialty').addEventListener('change', filterData);
+    document.getElementById('filterStatus').addEventListener('change', filterData);
+    document.getElementById('exportBtn').addEventListener('click', exportCSV);
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown.show').forEach(function(d){ d.classList.remove('show'); });
+      }
+    });
+
+    window.viewEngineer = viewEngineer;
+    window.editEngineer = editEngineer;
+    window.deleteEngineer = deleteEngineer;
+
+    filteredData = engineers.slice();
+    renderTable();
+    renderPagination();
+    updateStats();
+  })();
+  </script>
+</body>
+</html>

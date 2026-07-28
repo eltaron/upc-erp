@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المشاريع | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+  <style>
+    .view-toggle .btn.active { background: var(--color-primary); color: #fff; }
+    .status-chip.planned { color: #F59E0B; background: #FEF3C7; }
+    .status-chip.in-progress { color: #3B82F6; background: #DBEAFE; }
+    .status-chip.completed { color: #10B981; background: #D1FAE5; }
+    .status-chip.hold { color: #EF4444; background: #FEE2E2; }
+    .swal2-html-container .project-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: right; }
+    .swal2-html-container .project-detail-grid .detail-item { padding: 10px; background: #F8FAFC; border-radius: 8px; }
+    .swal2-html-container .project-detail-grid .detail-label { font-size: 12px; color: #94A3B8; margin-bottom: 4px; }
+    .swal2-html-container .project-detail-grid .detail-value { font-size: 14px; font-weight: 600; color: #1E293B; }
+    .cards-view .table-responsive { display: none; }
+    .cards-view .project-cards { display: flex; flex-wrap: wrap; gap: 20px; }
+    .list-view .project-cards { display: none; }
+    .project-card {
+      background: var(--color-bg, #fff);
+      border: 1px solid var(--color-border, #E2E8F0);
+      border-radius: 12px;
+      padding: 20px;
+      flex: 1 1 calc(33.333% - 14px);
+      min-width: 300px;
+      transition: box-shadow 0.2s;
+    }
+    .project-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .project-card .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .project-card .card-title { font-weight: 600; font-size: 15px; cursor: pointer; color: var(--color-primary, #1a56db); }
+    .project-card .card-title:hover { text-decoration: underline; }
+    .project-card .card-code { font-size: 12px; color: var(--color-text-muted, #94A3B8); }
+    .project-card .card-details { font-size: 13px; color: var(--color-text-secondary, #64748B); margin-bottom: 8px; }
+    .project-card .card-details i { width: 18px; margin-left: 4px; }
+    .project-card .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-border, #E2E8F0); }
+    .project-card .card-actions { display: flex; gap: 6px; }
+    .project-card .card-actions .btn { padding: 4px 10px; font-size: 12px; }
+    .project-card .progress { margin-top: 10px; }
+    .form-label { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .form-control, .form-select { border-radius: 8px; border: 1px solid var(--color-border, #E2E8F0); padding: 10px 12px; font-size: 13px; }
+    .form-control:focus, .form-select:focus { border-color: var(--color-primary, #F7941D); box-shadow: 0 0 0 3px rgba(247,148,29,0.15); }
+    textarea.form-control { min-height: 80px; resize: vertical; }
+    @media (max-width: 768px) {
+      .project-card { flex: 1 1 100%; min-width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>المشاريع</h1>
+            <p>إدارة ومتابعة جميع مشاريع الشركة</p>
+          </div>
+          <div class="page-header-actions">
+            <div class="view-toggle btn-group" style="margin-inline-end: 8px;">
+              <button class="btn btn-outline btn-sm active" data-view="list" title="عرض القائمة"><i class="fas fa-list"></i></button>
+              <button class="btn btn-outline btn-sm" data-view="cards" title="عرض البطاقات"><i class="fas fa-th-large"></i></button>
+            </div>
+            <button class="btn btn-outline" id="btnExport">
+              <i class="fas fa-download"></i>
+              تصدير
+            </button>
+            <button class="btn btn-primary" id="btnAddProject">
+              <i class="fas fa-plus"></i>
+              مشروع جديد
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4" id="statsRow">
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-content">
+                <div class="stat-card-label">إجمالي المشاريع</div>
+                <div class="stat-card-value" id="statTotal">0</div>
+              </div>
+              <div class="stat-card-icon orange">
+                <i class="fas fa-diagram-project"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-content">
+                <div class="stat-card-label">قيد التنفيذ</div>
+                <div class="stat-card-value" id="statActive">0</div>
+              </div>
+              <div class="stat-card-icon green">
+                <i class="fas fa-play-circle"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-content">
+                <div class="stat-card-label">الميزانية</div>
+                <div class="stat-card-value" id="statBudget">0 <span style="font-size: var(--fs-sm); color: var(--color-text-secondary);">ر.س</span></div>
+              </div>
+              <div class="stat-card-icon blue">
+                <i class="fas fa-saudi-riyal"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stat-card">
+              <div class="stat-card-content">
+                <div class="stat-card-label">متوسط التقدم</div>
+                <div class="stat-card-value" id="statProgress">0%</div>
+              </div>
+              <div class="stat-card-icon navy">
+                <i class="fas fa-chart-line"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs" id="statusTabs">
+          <div class="tab-item active" data-status="all">الكل <span id="tabCountAll" style="font-weight: 700; margin-right: 4px;">(0)</span></div>
+          <div class="tab-item" data-status="قيد التنفيذ">قيد التنفيذ <span id="tabCountActive" style="font-weight: 700; margin-right: 4px;">(0)</span></div>
+          <div class="tab-item" data-status="مخطط">مخطط <span id="tabCountPlanned" style="font-weight: 700; margin-right: 4px;">(0)</span></div>
+          <div class="tab-item" data-status="معلق">معلق <span id="tabCountHold" style="font-weight: 700; margin-right: 4px;">(0)</span></div>
+          <div class="tab-item" data-status="مكتمل">مكتمل <span id="tabCountDone" style="font-weight: 700; margin-right: 4px;">(0)</span></div>
+        </div>
+
+        <div class="table-wrapper list-view" id="tableView">
+          <div class="table-toolbar">
+            <div class="table-toolbar-right">
+              <div class="table-search">
+                <input type="text" placeholder="بحث في المشاريع..." id="searchInput">
+                <i class="fas fa-search"></i>
+              </div>
+              <select class="table-filter" id="statusFilter">
+                <option value="">جميع الحالات</option>
+                <option value="مخطط">مخطط</option>
+                <option value="قيد التنفيذ">قيد التنفيذ</option>
+                <option value="معلق">معلق</option>
+                <option value="مكتمل">مكتمل</option>
+              </select>
+            </div>
+            <div class="table-toolbar-left">
+              <button class="btn btn-sm btn-outline bulk-action-btn" style="display: none;" id="bulkActions">
+                <i class="fas fa-trash"></i>
+                حذف المحدد
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 40px;"><input type="checkbox" class="select-all row-select" id="selectAll"></th>
+                  <th>اسم المشروع <i class="fas fa-sort sort-icon"></i></th>
+                  <th>العميل <i class="fas fa-sort sort-icon"></i></th>
+                  <th>الموقع <i class="fas fa-sort sort-icon"></i></th>
+                  <th>الميزانية <i class="fas fa-sort sort-icon"></i></th>
+                  <th>التقدم</th>
+                  <th>الحالة <i class="fas fa-sort sort-icon"></i></th>
+                  <th>تاريخ الانتهاء <i class="fas fa-sort sort-icon"></i></th>
+                  <th style="width: 80px;">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="projectsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <div class="table-info" id="tableInfo">عرض <strong>1</strong> إلى <strong>8</strong> من <strong>0</strong> مشروع</div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+
+        <div class="project-cards" id="cardsView" style="display: none;"></div>
+
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    initLayout('projects', 'المشاريع > إدارة المشاريع');
+
+    /* ===========================
+       DATA
+       =========================== */
+    let projects = [
+      { id: 1, name: 'مجمع الواحة السكني', code: 'PRJ-2026-001', client: 'شركة الراجحي العقارية', location: 'الرياض، حي النرجس', budget: 12500000, start: '01/01/2026', end: '15/09/2026', progress: 82, status: 'قيد التنفيذ', manager: 'أ. عبدالرحمن السبيعي', description: 'مشروع سكني فاخر يضم 120 وحدة سكنية مع مرافق ترفيهية متنوعة.' },
+      { id: 2, name: 'برج الأعمال المركزي', code: 'PRJ-2026-002', client: 'مؤسسة الأفق للتطوير', location: 'جدة، حي الروضة', budget: 18700000, start: '15/02/2026', end: '01/12/2026', progress: 45, status: 'قيد التنفيذ', manager: 'م. سعد العنزي', description: 'برج مكاتب عالي يبلغ ارتفاعه 25 طابقاً في قلب جدة التجاري.' },
+      { id: 3, name: 'منتجع الشاطئ الفاخر', code: 'PRJ-2025-015', client: 'مجموعة سميّت السعودية', location: 'الدمام، الكورنيش', budget: 6800000, start: '01/06/2025', end: '20/03/2026', progress: 100, status: 'مكتمل', manager: 'أ. نورة الشمري', description: 'منتجع سياحي فاخر على شاطئ الدمام يضم 60 غرفة وشاليهات.' },
+      { id: 4, name: 'مبنى المرافق العامة', code: 'PRJ-2026-003', client: 'هيئة تطوير منطقة الرياض', location: 'الرياض، حي العليا', budget: 3200000, start: '01/04/2026', end: '10/11/2026', progress: 30, status: 'مخطط', manager: 'م. فيصل المالكي', description: 'مبني خدمات عامة يضم مكاتب حكومية ومرافق مجتمعية.' },
+      { id: 5, name: 'حي المدارس الذكية', code: 'PRJ-2025-018', client: 'وزارة التعليم', location: 'الخبر، حي الفيصلية', budget: 8500000, start: '01/03/2025', end: '28/01/2026', progress: 100, status: 'مكتمل', manager: 'أ. محمد العلي', description: 'مجمع تعليمي ذكي يضم 8 مدارس بتقنيات التعلم الحديثة.' },
+      { id: 6, name: 'إعادة تأهيل وسط المدينة', code: 'PRJ-2026-004', client: 'أمانة جدة', location: 'جدة، البلدة القديمة', budget: 5400000, start: '01/06/2026', end: '20/08/2027', progress: 58, status: 'قيد التنفيذ', manager: 'أ. خالد الراشد', description: 'مشروع تأهيل حضري لوسط مدينة جدة يشمل تجديد البنية التحتية.' },
+      { id: 7, name: 'مجمع الصيانة والمعدات', code: 'PRJ-2026-005', client: 'شركة أرامكو السعودية', location: 'الظهران، المنطقة الصناعية', budget: 2100000, start: '01/08/2026', end: '05/01/2027', progress: 15, status: 'معلق', manager: 'م. فهد القحطاني', description: 'مجمع صيانة مخصص لصيانة المعدات الثقيلة والشاحنات.' },
+      { id: 8, name: 'مجمع الملك سلمان الطبي', code: 'PRJ-2026-006', client: 'وزارة الصحة', location: 'الرياض، حي الملز', budget: 9800000, start: '01/01/2026', end: '30/06/2027', progress: 72, status: 'قيد التنفيذ', manager: 'أ. سعيد الحربي', description: 'مجمع طبي متكامل بأحدث الأجهزة والمعدات الطبية الحديثة.' }
+    ];
+
+    let currentPage = 1;
+    const perPage = 6;
+    let currentTab = 'all';
+    let nextId = 9;
+
+    /* ===========================
+       HELPERS
+       =========================== */
+    function getStatusClass(status) {
+      const map = { 'مخطط': 'planned', 'قيد التنفيذ': 'in-progress', 'مكتمل': 'completed', 'معلق': 'hold' };
+      return map[status] || 'planned';
+    }
+
+    function getStatusChip(status) {
+      return `<span class="status-chip ${getStatusClass(status)}"><span class="dot"></span>${status}</span>`;
+    }
+
+    function formatBudget(val) {
+      return Number(val).toLocaleString('ar-SA');
+    }
+
+    function getFilteredProjects() {
+      let list = [...projects];
+      const tabStatus = currentTab;
+      if (tabStatus !== 'all') {
+        list = list.filter(p => p.status === tabStatus);
+      }
+      const filterStatus = document.getElementById('statusFilter').value;
+      if (filterStatus) {
+        list = list.filter(p => p.status === filterStatus);
+      }
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if (q) {
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.code.toLowerCase().includes(q) ||
+          p.client.toLowerCase().includes(q) ||
+          p.location.toLowerCase().includes(q) ||
+          p.manager.toLowerCase().includes(q)
+        );
+      }
+      return list;
+    }
+
+    /* ===========================
+       STATS
+       =========================== */
+    function updateStats() {
+      document.getElementById('statTotal').textContent = projects.length;
+      document.getElementById('statActive').textContent = projects.filter(p => p.status === 'قيد التنفيذ').length;
+      const totalBudget = projects.reduce((s, p) => s + p.budget, 0);
+      document.getElementById('statBudget').innerHTML = formatBudget(totalBudget) + ' <span style="font-size: var(--fs-sm); color: var(--color-text-secondary);">ر.س</span>';
+      const avgProg = projects.length ? Math.round(projects.reduce((s, p) => s + p.progress, 0) / projects.length) : 0;
+      document.getElementById('statProgress').textContent = avgProg + '%';
+
+      document.getElementById('tabCountAll').textContent = '(' + projects.length + ')';
+      document.getElementById('tabCountActive').textContent = '(' + projects.filter(p => p.status === 'قيد التنفيذ').length + ')';
+      document.getElementById('tabCountPlanned').textContent = '(' + projects.filter(p => p.status === 'مخطط').length + ')';
+      document.getElementById('tabCountHold').textContent = '(' + projects.filter(p => p.status === 'معلق').length + ')';
+      document.getElementById('tabCountDone').textContent = '(' + projects.filter(p => p.status === 'مكتمل').length + ')';
+    }
+
+    /* ===========================
+       RENDER TABLE
+       =========================== */
+    function renderTable() {
+      const filtered = getFilteredProjects();
+      const total = filtered.length;
+      const totalPages = Math.ceil(total / perPage) || 1;
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * perPage;
+      const pageData = filtered.slice(start, start + perPage);
+
+      const tbody = document.getElementById('projectsTableBody');
+      tbody.innerHTML = pageData.map(p => `
+        <tr data-id="${p.id}">
+          <td><input type="checkbox" class="row-select" data-id="${p.id}"></td>
+          <td>
+            <div class="card-title" style="font-weight: 600; cursor: pointer; color: var(--color-primary);" onclick="viewProject(${p.id})">${p.name}</div>
+            <div style="font-size: var(--fs-xs); color: var(--color-text-muted);">${p.code}</div>
+          </td>
+          <td>${p.client}</td>
+          <td>${p.location}</td>
+          <td>
+            <div style="font-weight: 600;">${formatBudget(p.budget)}</div>
+            <div style="font-size: var(--fs-xs); color: var(--color-text-muted);">ر.س</div>
+          </td>
+          <td style="min-width: 140px;">
+            <div style="display: flex; align-items: center; gap: var(--sp-2); margin-bottom: 4px;">
+              <span style="font-size: var(--fs-xs); font-weight: 600;">${p.progress}%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar ${p.progress === 100 ? 'green' : p.progress >= 50 ? 'blue' : 'orange'}" style="width: ${p.progress}%;"></div>
+            </div>
+          </td>
+          <td>${getStatusChip(p.status)}</td>
+          <td>${p.end}</td>
+          <td>
+            <div class="dropdown">
+              <button class="btn btn-ghost btn-icon btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+              <div class="dropdown-menu">
+                <a class="dropdown-item" href="#" onclick="viewProject(${p.id}); return false;"><i class="fas fa-eye"></i>عرض التفاصيل</a>
+                <a class="dropdown-item" href="#" onclick="editProject(${p.id}); return false;"><i class="fas fa-edit"></i>تعديل</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#" style="color: var(--color-danger);" onclick="deleteProject(${p.id}); return false;"><i class="fas fa-trash"></i>حذف</a>
+              </div>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      const info = document.getElementById('tableInfo');
+      if (total === 0) {
+        info.innerHTML = 'لا توجد نتائج';
+      } else {
+        info.innerHTML = `عرض <strong>${start + 1}</strong> إلى <strong>${Math.min(start + perPage, total)}</strong> من <strong>${total}</strong> مشروع`;
+      }
+
+      renderPagination(totalPages);
+      initDropdowns();
+      updateSelectAll();
+    }
+
+    /* ===========================
+       RENDER CARDS
+       =========================== */
+    function renderCards() {
+      const filtered = getFilteredProjects();
+      const container = document.getElementById('cardsView');
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-state-icon"><i class="fas fa-folder-open"></i></div><h3>لا توجد مشاريع</h3><p>لم يتم العثور على مشاريع تطابق البحث</p></div>';
+        return;
+      }
+      container.innerHTML = filtered.map(p => `
+        <div class="project-card" data-id="${p.id}">
+          <div class="card-header">
+            <div>
+              <div class="card-title" onclick="viewProject(${p.id})">${p.name}</div>
+              <div class="card-code">${p.code}</div>
+            </div>
+            ${getStatusChip(p.status)}
+          </div>
+          <div class="card-details"><i class="fas fa-user"></i>${p.client}</div>
+          <div class="card-details"><i class="fas fa-map-marker-alt"></i>${p.location}</div>
+          <div class="card-details"><i class="fas fa-user-tie"></i>${p.manager}</div>
+          <div class="card-details"><i class="fas fa-saudi-riyal"></i>${formatBudget(p.budget)} ر.س</div>
+          <div style="margin-top: 8px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="font-size: 12px; font-weight: 600;">التقدم</span>
+              <span style="font-size: 12px; font-weight: 600;">${p.progress}%</span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar ${p.progress === 100 ? 'green' : p.progress >= 50 ? 'blue' : 'orange'}" style="width: ${p.progress}%;"></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span style="font-size: 12px; color: var(--color-text-muted);">${p.end}</span>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-sm" onclick="viewProject(${p.id})" title="عرض"><i class="fas fa-eye"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="editProject(${p.id})" title="تعديل"><i class="fas fa-edit"></i></button>
+              <button class="btn btn-outline btn-sm" style="color: var(--color-danger); border-color: var(--color-danger);" onclick="deleteProject(${p.id})" title="حذف"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ===========================
+       PAGINATION
+       =========================== */
+    function renderPagination(totalPages) {
+      const pag = document.getElementById('pagination');
+      let html = `<button class="pagination-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})"><i class="fas fa-chevron-right"></i></button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button class="pagination-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+      }
+      html += `<button class="pagination-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})"><i class="fas fa-chevron-left"></i></button>`;
+      pag.innerHTML = html;
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      renderTable();
+    }
+
+    function updateSelectAll() {
+      const selectAll = document.getElementById('selectAll');
+      if (selectAll) {
+        selectAll.checked = false;
+        selectAll.addEventListener('change', function() {
+          document.querySelectorAll('.row-select').forEach(cb => { cb.checked = selectAll.checked; });
+        });
+      }
+    }
+
+    /* ===========================
+       SWEETALERT FORM
+       =========================== */
+    function getProjectFormHTML(values = {}) {
+      const v = {
+        name: '', code: '', client: '', budget: '', start: '', end: '',
+        location: '', manager: '', status: 'مخطط', description: '', ...values
+      };
+      return `
+        <div style="text-align: right;">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">اسم المشروع *</label>
+              <input type="text" class="form-control" id="swal-name" value="${v.name}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">العميل *</label>
+              <input type="text" class="form-control" id="swal-client" value="${v.client}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">الميزانية (ر.س) *</label>
+              <input type="number" class="form-control" id="swal-budget" value="${v.budget}" min="0">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">تاريخ البداية *</label>
+              <input type="date" class="form-control" id="swal-start" value="${v.startRaw || ''}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">تاريخ النهاية *</label>
+              <input type="date" class="form-control" id="swal-end" value="${v.endRaw || ''}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">الموقع</label>
+              <input type="text" class="form-control" id="swal-location" value="${v.location}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">مدير المشروع</label>
+              <input type="text" class="form-control" id="swal-manager" value="${v.manager}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">الحالة</label>
+              <select class="form-select" id="swal-status">
+                <option value="مخطط" ${v.status === 'مخطط' ? 'selected' : ''}>مخطط</option>
+                <option value="قيد التنفيذ" ${v.status === 'قيد التنفيذ' ? 'selected' : ''}>قيد التنفيذ</option>
+                <option value="معلق" ${v.status === 'معلق' ? 'selected' : ''}>معلق</option>
+                <option value="مكتمل" ${v.status === 'مكتمل' ? 'selected' : ''}>مكتمل</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">الوصف</label>
+              <textarea class="form-control" id="swal-desc" rows="3">${v.description}</textarea>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getFormData() {
+      return {
+        name: document.getElementById('swal-name').value.trim(),
+        client: document.getElementById('swal-client').value.trim(),
+        budget: Number(document.getElementById('swal-budget').value) || 0,
+        startRaw: document.getElementById('swal-start').value,
+        endRaw: document.getElementById('swal-end').value,
+        location: document.getElementById('swal-location').value.trim(),
+        manager: document.getElementById('swal-manager').value.trim(),
+        status: document.getElementById('swal-status').value,
+        description: document.getElementById('swal-desc').value.trim()
+      };
+    }
+
+    function formatDateAr(dateStr) {
+      if (!dateStr) return 'غير محدد';
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('ar-SA', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function generateCode() {
+      const year = new Date().getFullYear();
+      const num = String(nextId).padStart(3, '0');
+      return `PRJ-${year}-${num}`;
+    }
+
+    function autoProgress(status) {
+      if (status === 'مكتمل') return 100;
+      if (status === 'مخطط') return 0;
+      return Math.floor(Math.random() * 60) + 10;
+    }
+
+    /* ===========================
+       ADD PROJECT
+       =========================== */
+    document.getElementById('btnAddProject').addEventListener('click', function() {
+      Swal.fire({
+        title: 'إضافة مشروع جديد',
+        html: getProjectFormHTML(),
+        showCancelButton: true,
+        confirmButtonText: 'إضافة',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        cancelButtonColor: '#64748B',
+        width: '700px',
+        customClass: { popup: 'swal2-rtl' },
+        preConfirm: () => {
+          const data = getFormData();
+          if (!data.name) { Swal.showValidationMessage('اسم المشروع مطلوب'); return false; }
+          if (!data.client) { Swal.showValidationMessage('العميل مطلوب'); return false; }
+          if (!data.budget) { Swal.showValidationMessage('الميزانية مطلوبة'); return false; }
+          return data;
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const data = result.value;
+          projects.push({
+            id: nextId++,
+            name: data.name,
+            code: generateCode(),
+            client: data.client,
+            location: data.location,
+            budget: data.budget,
+            start: formatDateAr(data.startRaw),
+            end: formatDateAr(data.endRaw),
+            progress: autoProgress(data.status),
+            status: data.status,
+            manager: data.manager,
+            description: data.description
+          });
+          refreshAll();
+          Swal.fire({ icon: 'success', title: 'تمت الإضافة', text: 'تم إضافة المشروع بنجاح', confirmButtonColor: '#F7941D', confirmButtonText: 'حسناً' });
+        }
+      });
+    });
+
+    /* ===========================
+       EDIT PROJECT
+       =========================== */
+    function editProject(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      Swal.fire({
+        title: 'تعديل المشروع',
+        html: getProjectFormHTML(p),
+        showCancelButton: true,
+        confirmButtonText: 'حفظ التعديلات',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        cancelButtonColor: '#64748B',
+        width: '700px',
+        preConfirm: () => {
+          const data = getFormData();
+          if (!data.name) { Swal.showValidationMessage('اسم المشروع مطلوب'); return false; }
+          if (!data.client) { Swal.showValidationMessage('العميل مطلوب'); return false; }
+          if (!data.budget) { Swal.showValidationMessage('الميزانية مطلوبة'); return false; }
+          return data;
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const data = result.value;
+          p.name = data.name;
+          p.client = data.client;
+          p.budget = data.budget;
+          p.start = formatDateAr(data.startRaw);
+          p.end = formatDateAr(data.endRaw);
+          p.location = data.location;
+          p.manager = data.manager;
+          p.status = data.status;
+          p.description = data.description;
+          if (data.status === 'مكتمل') p.progress = 100;
+          else if (data.status === 'مخطط') p.progress = 0;
+          refreshAll();
+          Swal.fire({ icon: 'success', title: 'تم التعديل', text: 'تم حفظ التعديلات بنجاح', confirmButtonColor: '#F7941D', confirmButtonText: 'حسناً' });
+        }
+      });
+    }
+
+    /* ===========================
+       DELETE PROJECT
+       =========================== */
+    function deleteProject(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      Swal.fire({
+        title: 'حذف المشروع',
+        text: `هل أنت متأكد من حذف "${p.name}"؟ لا يمكن التراجع عن هذا الإجراء.`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#F7941D',
+        cancelButtonColor: '#64748B',
+        confirmButtonText: 'نعم، احذف',
+        cancelButtonText: 'إلغاء'
+      }).then(result => {
+        if (result.isConfirmed) {
+          projects = projects.filter(x => x.id !== id);
+          refreshAll();
+          Swal.fire({ icon: 'success', title: 'تم الحذف', text: 'تم حذف المشروع بنجاح', confirmButtonColor: '#F7941D', confirmButtonText: 'حسناً' });
+        }
+      });
+    }
+
+    /* ===========================
+       VIEW PROJECT
+       =========================== */
+    function viewProject(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      const html = `
+        <div class="project-detail-grid">
+          <div class="detail-item"><div class="detail-label">اسم المشروع</div><div class="detail-value">${p.name}</div></div>
+          <div class="detail-item"><div class="detail-label">الكود</div><div class="detail-value">${p.code}</div></div>
+          <div class="detail-item"><div class="detail-label">العميل</div><div class="detail-value">${p.client}</div></div>
+          <div class="detail-item"><div class="detail-label">الموقع</div><div class="detail-value">${p.location}</div></div>
+          <div class="detail-item"><div class="detail-label">الميزانية</div><div class="detail-value">${formatBudget(p.budget)} ر.س</div></div>
+          <div class="detail-item"><div class="detail-label">مدير المشروع</div><div class="detail-value">${p.manager || 'غير محدد'}</div></div>
+          <div class="detail-item"><div class="detail-label">تاريخ البداية</div><div class="detail-value">${p.start}</div></div>
+          <div class="detail-item"><div class="detail-label">تاريخ النهاية</div><div class="detail-value">${p.end}</div></div>
+          <div class="detail-item"><div class="detail-label">الحالة</div><div class="detail-value">${getStatusChip(p.status)}</div></div>
+          <div class="detail-item"><div class="detail-label">نسبة التقدم</div><div class="detail-value">
+            <div style="display:flex;align-items:center;gap:8px;"><div class="progress" style="flex:1;margin:0;"><div class="progress-bar ${p.progress === 100 ? 'green' : p.progress >= 50 ? 'blue' : 'orange'}" style="width:${p.progress}%;"></div></div><span>${p.progress}%</span></div>
+          </div></div>
+        </div>
+        ${p.description ? `<div style="margin-top:14px;padding:12px;background:#F8FAFC;border-radius:8px;text-align:right;"><div class="detail-label" style="margin-bottom:4px;">الوصف</div><div style="font-size:13px;color:#334155;">${p.description}</div></div>` : ''}
+      `;
+      Swal.fire({
+        title: p.name,
+        html: html,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#F7941D',
+        width: '700px',
+        customClass: { popup: 'swal2-rtl' }
+      });
+    }
+
+    /* ===========================
+       EXPORT
+       =========================== */
+    document.getElementById('btnExport').addEventListener('click', function() {
+      const filtered = getFilteredProjects();
+      let csv = '\uFEFFاسم المشروع,الكود,العميل,الموقع,الميزانية,التقدم,الحالة,تاريخ الانتهاء,مدير المشروع\n';
+      filtered.forEach(p => {
+        csv += `"${p.name}","${p.code}","${p.client}","${p.location}","${p.budget}","${p.progress}%","${p.status}","${p.end}","${p.manager}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'projects_export.csv';
+      link.click();
+      Swal.fire({ icon: 'success', title: 'تم التصدير', text: 'تم تصدير ' + filtered.length + ' مشروع', confirmButtonColor: '#F7941D', confirmButtonText: 'حسناً' });
+    });
+
+    /* ===========================
+       REFRESH ALL
+       =========================== */
+    function refreshAll() {
+      updateStats();
+      renderTable();
+      renderCards();
+    }
+
+    /* ===========================
+       EVENT LISTENERS
+       =========================== */
+    document.getElementById('searchInput').addEventListener('input', function() {
+      currentPage = 1;
+      refreshAll();
+    });
+
+    document.getElementById('statusFilter').addEventListener('change', function() {
+      currentPage = 1;
+      refreshAll();
+    });
+
+    document.getElementById('statusTabs').addEventListener('click', function(e) {
+      const tab = e.target.closest('.tab-item');
+      if (!tab) return;
+      document.querySelectorAll('#statusTabs .tab-item').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentTab = tab.dataset.status;
+      currentPage = 1;
+      refreshAll();
+    });
+
+    document.querySelectorAll('.view-toggle .btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.view-toggle .btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const view = this.dataset.view;
+        const tableView = document.getElementById('tableView');
+        const cardsView = document.getElementById('cardsView');
+        if (view === 'cards') {
+          tableView.style.display = 'none';
+          cardsView.style.display = 'flex';
+        } else {
+          tableView.style.display = '';
+          cardsView.style.display = 'none';
+        }
+      });
+    });
+
+    /* ===========================
+       INIT
+       =========================== */
+    refreshAll();
+  </script>
+</body>
+</html>

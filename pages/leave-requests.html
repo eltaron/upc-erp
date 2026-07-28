@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طلبات الإجازة | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <h1 class="page-title">طلبات الإجازة</h1>
+          <p class="page-subtitle">إدارة طلبات إجازات الموظفين والموافقات</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">5</span>
+              <span class="stat-label">طلبات معلقة</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-success bg-opacity-10 text-success">
+              <i class="fa-solid fa-plane-departure"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">8</span>
+              <span class="stat-label">إجازات نشطة</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">15</span>
+              <span class="stat-label">مكتملة هذا الشهر</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+              <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">2</span>
+              <span class="stat-label">مرفوضة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">طلبات الإجازة</h5>
+            <div class="d-flex gap-2">
+              <select class="form-select form-select-sm" style="width: 150px;">
+                <option>جميع الحالات</option>
+                <option>معلق</option>
+                <option>موافق عليه</option>
+                <option>مرفوض</option>
+              </select>
+              <select class="form-select form-select-sm" style="width: 150px;">
+                <option>جميع الأنواع</option>
+                <option>إجازة سنوية</option>
+                <option>إجازة مرضية</option>
+                <option>إجازة طارئة</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>الموظف</th>
+                    <th>نوع الإجازة</th>
+                    <th>من</th>
+                    <th>إلى</th>
+                    <th>عدد الأيام</th>
+                    <th>السبب</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">عبد</div>
+                        <div class="fw-semibold">عبدالله الشمري</div>
+                      </div>
+                    </td>
+                    <td><i class="fa-solid fa-sun text-warning ms-1"></i> إجازة سنوية</td>
+                    <td>28/07/2026</td>
+                    <td>05/08/2026</td>
+                    <td><span class="badge bg-primary">7 أيام</span></td>
+                    <td>سفر للخارج مع العائلة</td>
+                    <td><span class="badge bg-warning">معلق</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-success" title="موافقة"><i class="fa-solid fa-check"></i></button>
+                        <button class="btn btn-outline-danger" title="رفض"><i class="fa-solid fa-xmark"></i></button>
+                        <button class="btn btn-outline-primary" title="تفاصيل"><i class="fa-solid fa-eye"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">محمد</div>
+                        <div class="fw-semibold">محمد القحطاني</div>
+                      </div>
+                    </td>
+                    <td><i class="fa-solid fa-heart-pulse text-danger ms-1"></i> إجازة مرضية</td>
+                    <td>25/07/2026</td>
+                    <td>27/07/2026</td>
+                    <td><span class="badge bg-primary">3 أيام</span></td>
+                    <td>عملية جراحية بسيطة</td>
+                    <td><span class="badge bg-success">موافق عليه</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" title="تفاصيل"><i class="fa-solid fa-eye"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">فهد</div>
+                        <div class="fw-semibold">فهد الدوسري</div>
+                      </div>
+                    </td>
+                    <td><i class="fa-solid fa-sun text-warning ms-1"></i> إجازة سنوية</td>
+                    <td>01/08/2026</td>
+                    <td>03/08/2026</td>
+                    <td><span class="badge bg-primary">3 أيام</span></td>
+                    <td>مناسبة عائلية</td>
+                    <td><span class="badge bg-warning">معلق</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-success" title="موافقة"><i class="fa-solid fa-check"></i></button>
+                        <button class="btn btn-outline-danger" title="رفض"><i class="fa-solid fa-xmark"></i></button>
+                        <button class="btn btn-outline-primary" title="تفاصيل"><i class="fa-solid fa-eye"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">سعود</div>
+                        <div class="fw-semibold">سعود المطيري</div>
+                      </div>
+                    </td>
+                    <td><i class="fa-solid fa-bolt text-info ms-1"></i> إجازة طارئة</td>
+                    <td>26/07/2026</td>
+                    <td>26/07/2026</td>
+                    <td><span class="badge bg-primary">1 يوم</span></td>
+                    <td>حالة طارئة عائلية</td>
+                    <td><span class="badge bg-success">موافق عليه</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" title="تفاصيل"><i class="fa-solid fa-eye"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">خالد</div>
+                        <div class="fw-semibold">خالد العنزي</div>
+                      </div>
+                    </td>
+                    <td><i class="fa-solid fa-sun text-warning ms-1"></i> إجازة سنوية</td>
+                    <td>10/08/2026</td>
+                    <td>20/08/2026</td>
+                    <td><span class="badge bg-primary">10 أيام</span></td>
+                    <td>الحج مع الأهل</td>
+                    <td><span class="badge bg-warning">معلق</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-success" title="موافقة"><i class="fa-solid fa-check"></i></button>
+                        <button class="btn btn-outline-danger" title="رفض"><i class="fa-solid fa-xmark"></i></button>
+                        <button class="btn btn-outline-primary" title="تفاصيل"><i class="fa-solid fa-eye"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <div class="avatar-circle me-2">ناصر</div>
+                        <div class="fw-semibold">ناصر الحربي</div>
+                      </div>
+                    </td>
+                    <td><i class="fa-solid fa-sun text-warning ms-1"></i> إجازة سنوية</td>
+                    <td>15/07/2026</td>
+                    <td>17/07/2026</td>
+                    <td><span class="badge bg-primary">3 أيام</span></td>
+                    <td>إجازة شخصية</td>
+                    <td><span class="badge bg-danger">مرفوض</span></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-primary" title="تفاصيل"><i class="fa-solid fa-eye"></i></button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <nav class="d-flex justify-content-between align-items-center mt-3">
+              <span class="text-muted">عرض 1-6 من 30</span>
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled"><a class="page-link" href="#">السابق</a></li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">التالي</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    initLayout('leave-requests', 'طلبات الإجازة');
+
+    const employees = ['عبدالله الشمري', 'محمد القحطاني', 'فهد الدوسري', 'سعود المطيري', 'خالد العنزي', 'ناصر الحربي', 'أحمد السبيعي', 'ياسر المالكي'];
+    const leaveTypes = [
+      { value: 'سنوية', icon: 'fa-sun', color: 'text-warning' },
+      { value: 'مرضية', icon: 'fa-heart-pulse', color: 'text-danger' },
+      { value: 'طارئة', icon: 'fa-bolt', color: 'text-info' },
+      { value: 'بدون راتب', icon: 'fa-money-bill-wave', color: 'text-secondary' }
+    ];
+    const statuses = ['معلق', 'موافق عليه', 'مرفوض'];
+    const statusBadges = { 'معلق': 'bg-warning', 'موافق عليه': 'bg-success', 'مرفوض': 'bg-danger' };
+    const reasons = ['سفر للخارج مع العائلة', 'عملية جراحية بسيطة', 'مناسبة عائلية', 'حالة طارئة عائلية', 'الحج مع الأهل', 'إجازة شخصية', 'دراسة', 'ظروف شخصية'];
+
+    let requests = [
+      { id: 1, employee: 'عبدالله الشمري', type: 'سنوية', from: '2026-07-28', to: '2026-08-05', reason: 'سفر للخارج مع العائلة', notes: 'تم إرفاق حجز الطيران', status: 'معلق' },
+      { id: 2, employee: 'محمد القحطاني', type: 'مرضية', from: '2026-07-25', to: '2026-07-27', reason: 'عملية جراحية بسيطة', notes: 'مرفق تقرير طبي', status: 'موافق عليه' },
+      { id: 3, employee: 'فهد الدوسري', type: 'سنوية', from: '2026-08-01', to: '2026-08-03', reason: 'مناسبة عائلية', notes: '', status: 'معلق' },
+      { id: 4, employee: 'سعود المطيري', type: 'طارئة', from: '2026-07-26', to: '2026-07-26', reason: 'حالة طارئة عائلية', notes: '', status: 'موافق عليه' },
+      { id: 5, employee: 'خالد العنزي', type: 'سنوية', from: '2026-08-10', to: '2026-08-20', reason: 'الحج مع الأهل', notes: 'أولوية عالية', status: 'معلق' },
+      { id: 6, employee: 'ناصر الحربي', type: 'سنوية', from: '2026-07-15', to: '2026-07-17', reason: 'إجازة شخصية', notes: 'تم الرفض بسبب التوقيت', status: 'مرفوض' },
+      { id: 7, employee: 'أحمد السبيعي', type: 'بدون راتب', from: '2026-09-01', to: '2026-09-30', reason: 'دراسة', notes: 'إجازة للإكمال الأكاديمي', status: 'معلق' },
+      { id: 8, employee: 'ياسر المالكي', type: 'مرضية', from: '2026-07-20', to: '2026-07-22', reason: 'ظروف شخصية', notes: 'مرفق شهادة مرضية', status: 'موافق عليه' }
+    ];
+
+    let currentPage = 1;
+    const perPage = 5;
+    let filteredRequests = [...requests];
+
+    function getDaysCount(from, to) {
+      const d1 = new Date(from), d2 = new Date(to);
+      return Math.ceil((d2 - d1) / 86400000) + 1;
+    }
+
+    function getTypeInfo(type) {
+      return leaveTypes.find(t => t.value === type) || leaveTypes[0];
+    }
+
+    function calcStats() {
+      const pending = requests.filter(r => r.status === 'معلق').length;
+      const approved = requests.filter(r => r.status === 'موافق عليه').length;
+      const rejected = requests.filter(r => r.status === 'مرفوض').length;
+      const cards = document.querySelectorAll('.stat-value');
+      if (cards.length >= 4) {
+        cards[0].textContent = pending;
+        cards[1].textContent = approved;
+        cards[2].textContent = requests.length;
+        cards[3].textContent = rejected;
+      }
+    }
+
+    function render() {
+      const searchVal = document.getElementById('searchInput')?.value?.toLowerCase() || '';
+      const statusFilter = document.getElementById('statusFilter')?.value || '';
+      const typeFilter = document.getElementById('typeFilter')?.value || '';
+
+      filteredRequests = requests.filter(r => {
+        if (searchVal && !r.employee.toLowerCase().includes(searchVal) && !r.reason.toLowerCase().includes(searchVal)) return false;
+        if (statusFilter && r.status !== statusFilter) return false;
+        if (typeFilter && r.type !== typeFilter) return false;
+        return true;
+      });
+
+      const totalPages = Math.ceil(filteredRequests.length / perPage) || 1;
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * perPage;
+      const pageData = filteredRequests.slice(start, start + perPage);
+
+      const tbody = document.querySelector('table tbody');
+      tbody.innerHTML = '';
+
+      if (pageData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">لا توجد نتائج</td></tr>';
+      } else {
+        pageData.forEach(r => {
+          const ti = getTypeInfo(r.type);
+          const days = getDaysCount(r.from, r.to);
+          const shortName = r.employee.split(' ').pop().substring(0, 3);
+          const actionBtns = r.status === 'معلق'
+            ? `<button class="btn btn-outline-success btn-sm" onclick="approveReq(${r.id})" title="موافقة"><i class="fa-solid fa-check"></i></button>
+               <button class="btn btn-outline-danger btn-sm" onclick="rejectReq(${r.id})" title="رفض"><i class="fa-solid fa-xmark"></i></button>
+               <button class="btn btn-outline-primary btn-sm" onclick="viewReq(${r.id})" title="تفاصيل"><i class="fa-solid fa-eye"></i></button>`
+            : `<button class="btn btn-outline-primary btn-sm" onclick="viewReq(${r.id})" title="تفاصيل"><i class="fa-solid fa-eye"></i></button>`;
+          tbody.innerHTML += `
+            <tr>
+              <td><div class="d-flex align-items-center"><div class="avatar-circle me-2">${shortName}</div><div class="fw-semibold">${r.employee}</div></div></td>
+              <td><i class="fa-solid ${ti.icon} ${ti.color} ms-1"></i> إجازة ${r.type}</td>
+              <td>${r.from.split('-').reverse().join('/')}</td>
+              <td>${r.to.split('-').reverse().join('/')}</td>
+              <td><span class="badge bg-primary">${days} ${days === 1 ? 'يوم' : 'أيام'}</span></td>
+              <td>${r.reason}</td>
+              <td><span class="badge ${statusBadges[r.status]}">${r.status}</span></td>
+              <td><div class="btn-group btn-group-sm">${actionBtns}</div></td>
+            </tr>`;
+        });
+      }
+
+      const paginationInfo = document.querySelector('.pagination')?.closest('nav');
+      if (paginationInfo) {
+        const infoSpan = paginationInfo.querySelector('span');
+        const total = filteredRequests.length;
+        const to = Math.min(start + perPage, total);
+        infoSpan.textContent = `عرض ${total > 0 ? start + 1 : 0}-${to} من ${total}`;
+        renderPagination(totalPages);
+      }
+      calcStats();
+    }
+
+    function renderPagination(totalPages) {
+      const ul = document.querySelector('.pagination');
+      let html = `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}"><a class="page-link" href="#" onclick="goToPage(${currentPage - 1}); return false;">السابق</a></li>`;
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<li class="page-item ${i === currentPage ? 'active' : ''}"><a class="page-link" href="#" onclick="goToPage(${i}); return false;">${i}</a></li>`;
+      }
+      html += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}"><a class="page-link" href="#" onclick="goToPage(${currentPage + 1}); return false;">التالي</a></li>`;
+      ul.innerHTML = html;
+    }
+
+    function goToPage(p) { currentPage = p; render(); }
+
+    function buildFormHtml(vals = {}) {
+      const empOpts = employees.map(e => `<option value="${e}" ${vals.employee === e ? 'selected' : ''}>${e}</option>`).join('');
+      const typeOpts = leaveTypes.map(t => `<option value="${t.value}" ${vals.type === t.value ? 'selected' : ''}>${t.value}</option>`).join('');
+      return `
+        <div class="mb-3"><label class="form-label">الموظف</label><select id="swal-employee" class="form-select">${empOpts}</select></div>
+        <div class="mb-3"><label class="form-label">نوع الإجازة</label><select id="swal-type" class="form-select">${typeOpts}</select></div>
+        <div class="row mb-3">
+          <div class="col"><label class="form-label">من تاريخ</label><input type="date" id="swal-from" class="form-control" value="${vals.from || ''}"></div>
+          <div class="col"><label class="form-label">إلى تاريخ</label><input type="date" id="swal-to" class="form-control" value="${vals.to || ''}"></div>
+        </div>
+        <div class="mb-3"><label class="form-label">السبب</label><input type="text" id="swal-reason" class="form-control" value="${vals.reason || ''}"></div>
+        <div class="mb-3"><label class="form-label">ملاحظات</label><textarea id="swal-notes" class="form-control" rows="2">${vals.notes || ''}</textarea></div>`;
+    }
+
+    function getFormValues() {
+      return {
+        employee: document.getElementById('swal-employee').value,
+        type: document.getElementById('swal-type').value,
+        from: document.getElementById('swal-from').value,
+        to: document.getElementById('swal-to').value,
+        reason: document.getElementById('swal-reason').value,
+        notes: document.getElementById('swal-notes').value
+      };
+    }
+
+    // New Request
+    document.getElementById('addRequestBtn')?.addEventListener('click', () => {
+      Swal.fire({
+        title: 'طلب إجازة جديد',
+        html: buildFormHtml(),
+        showCancelButton: true,
+        confirmButtonText: 'إرسال الطلب',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        width: 600,
+        preConfirm: () => {
+          const v = getFormValues();
+          if (!v.employee || !v.from || !v.to || !v.reason) { Swal.showValidationMessage('يرجى ملء جميع الحقول المطلوبة'); return false; }
+          if (v.from > v.to) { Swal.showValidationMessage('تاريخ البداية يجب أن يكون قبل النهاية'); return false; }
+          return v;
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const v = result.value;
+          requests.unshift({ id: Date.now(), ...v, status: 'معلق' });
+          Swal.fire({ icon: 'success', title: 'تم الإرسال', text: 'تم إرسال طلب الإجازة بنجاح', confirmButtonColor: '#F7941D' });
+          render();
+        }
+      });
+    });
+
+    // Approve
+    window.approveReq = function(id) {
+      Swal.fire({
+        title: 'اعتماد طلب الإجازة',
+        text: 'هل أنت متأكد من اعتماد هذا الطلب؟',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، اعتمد',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D'
+      }).then(result => {
+        if (result.isConfirmed) {
+          const r = requests.find(x => x.id === id);
+          if (r) r.status = 'موافق عليه';
+          Swal.fire({ icon: 'success', title: 'تم الاعتماد', text: 'تم اعتماد طلب الإجازة بنجاح', confirmButtonColor: '#F7941D' });
+          render();
+        }
+      });
+    };
+
+    // Reject
+    window.rejectReq = function(id) {
+      Swal.fire({
+        title: 'رفض طلب الإجازة',
+        input: 'textarea',
+        inputPlaceholder: 'أدخل سبب الرفض...',
+        inputAttributes: { rows: 3 },
+        showCancelButton: true,
+        confirmButtonText: 'رفض',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        inputValidator: (val) => { if (!val) return 'يرجى إدخال سبب الرفض'; }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const r = requests.find(x => x.id === id);
+          if (r) { r.status = 'مرفوض'; r.notes = result.value; }
+          Swal.fire({ icon: 'success', title: 'تم الرفض', text: 'تم رفض طلب الإجازة', confirmButtonColor: '#F7941D' });
+          render();
+        }
+      });
+    };
+
+    // View
+    window.viewReq = function(id) {
+      const r = requests.find(x => x.id === id);
+      if (!r) return;
+      const ti = getTypeInfo(r.type);
+      const days = getDaysCount(r.from, r.to);
+      Swal.fire({
+        title: 'تفاصيل طلب الإجازة',
+        html: `
+          <div style="text-align:right;direction:rtl">
+            <p><strong>الموظف:</strong> ${r.employee}</p>
+            <p><strong>نوع الإجازة:</strong> <i class="fa-solid ${ti.icon} ${ti.color}"></i> إجازة ${r.type}</p>
+            <p><strong>من:</strong> ${r.from.split('-').reverse().join('/')} &nbsp;&nbsp; <strong>إلى:</strong> ${r.to.split('-').reverse().join('/')}</p>
+            <p><strong>عدد الأيام:</strong> ${days} ${days === 1 ? 'يوم' : 'أيام'}</p>
+            <p><strong>السبب:</strong> ${r.reason}</p>
+            <p><strong>الحالة:</strong> <span class="badge ${statusBadges[r.status]}">${r.status}</span></p>
+            ${r.notes ? `<p><strong>ملاحظات:</strong> ${r.notes}</p>` : ''}
+          </div>`,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#F7941D'
+      });
+    };
+
+    // Wire up filters
+    document.getElementById('statusFilter')?.addEventListener('change', () => { currentPage = 1; render(); });
+    document.getElementById('typeFilter')?.addEventListener('change', () => { currentPage = 1; render(); });
+    document.getElementById('searchInput')?.addEventListener('input', () => { currentPage = 1; render(); });
+
+    // Add search input & filter IDs to the header
+    (function setupControls() {
+      const header = document.querySelector('.card-header .d-flex');
+      if (!header) return;
+      const selects = header.querySelectorAll('select');
+      if (selects[0]) { selects[0].id = 'statusFilter'; }
+      if (selects[1]) { selects[1].id = 'typeFilter'; }
+      const searchHTML = '<input type="text" id="searchInput" class="form-control form-control-sm" placeholder="بحث بالاسم أو السبب..." style="width:180px;">';
+      header.insertAdjacentHTML('afterbegin', searchHTML);
+      const addBtn = '<button id="addRequestBtn" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus ms-1"></i> طلب إجازة جديد</button>';
+      header.insertAdjacentHTML('beforeend', addBtn);
+    })();
+
+    render();
+  </script>
+</body>
+</html>

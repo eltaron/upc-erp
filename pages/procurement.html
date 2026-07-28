@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المشتريات | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <div>
+            <h4 class="mb-1 fw-bold">إدارة المشتريات</h4>
+            <p class="text-muted mb-0">إدارة طلبات الشراء وعروض الأسعار وأوامر الشراء</p>
+          </div>
+          <div class="d-flex gap-2 mt-3 mt-md-0">
+            <button class="btn btn-primary">
+              <i class="fas fa-plus me-1"></i> طلب شراء جديد
+            </button>
+            <button class="btn btn-outline-secondary">
+              <i class="fas fa-file-export me-1"></i> تصدير
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <h6 class="text-muted mb-1">طلبات شراء</h6>
+                    <h3 class="fw-bold mb-0">34</h3>
+                  </div>
+                  <div class="stats-icon bg-primary bg-opacity-10 text-primary rounded-circle p-3">
+                    <i class="fas fa-file-alt fa-lg"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <h6 class="text-muted mb-1">عروض أسعار</h6>
+                    <h3 class="fw-bold mb-0">12</h3>
+                  </div>
+                  <div class="stats-icon bg-info bg-opacity-10 text-info rounded-circle p-3">
+                    <i class="fas fa-file-invoice fa-lg"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <h6 class="text-muted mb-1">أوامر شراء</h6>
+                    <h3 class="fw-bold mb-0">47</h3>
+                  </div>
+                  <div class="stats-icon bg-success bg-opacity-10 text-success rounded-circle p-3">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <h6 class="text-muted mb-1">موردين</h6>
+                    <h3 class="fw-bold mb-0">18</h3>
+                  </div>
+                  <div class="stats-icon bg-warning bg-opacity-10 text-warning rounded-circle p-3">
+                    <i class="fas fa-truck fa-lg"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="nav nav-tabs mb-4" id="procurementTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="purchase-requests-tab" data-bs-toggle="tab" data-bs-target="#purchase-requests" type="button" role="tab" aria-controls="purchase-requests" aria-selected="true">
+              <i class="fas fa-file-alt me-1"></i> طلبات الشراء
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="quotes-tab" data-bs-toggle="tab" data-bs-target="#quotes" type="button" role="tab" aria-controls="quotes" aria-selected="false">
+              <i class="fas fa-file-invoice me-1"></i> عروض الأسعار
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="purchase-orders-tab" data-bs-toggle="tab" data-bs-target="#purchase-orders" type="button" role="tab" aria-controls="purchase-orders" aria-selected="false">
+              <i class="fas fa-shopping-cart me-1"></i> أوامر الشراء
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="procurementTabContent">
+          <div class="tab-pane fade show active" id="purchase-requests" role="tabpanel" aria-labelledby="purchase-requests-tab">
+            <div class="card border-0 shadow-sm mb-4">
+              <div class="card-body">
+                <div class="row g-3 align-items-end">
+                  <div class="col-md-4">
+                    <label class="form-label fw-semibold">بحث</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                      <input type="text" class="form-control" placeholder="بحث برقم الطلب أو البند..." id="searchInput">
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label fw-semibold">الحالة</label>
+                    <select class="form-select" id="statusFilter">
+                      <option value="">جميع الحالات</option>
+                      <option value="pending">قيد الانتظار</option>
+                      <option value="approved">معتمد</option>
+                      <option value="rejected">مرفوض</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label class="form-label fw-semibold">المشروع</label>
+                    <select class="form-select" id="projectFilter">
+                      <option value="">جميع المشاريع</option>
+                      <option>برج الواحة السكني</option>
+                      <option>مستشفى الملك فهد</option>
+                      <option>مجمع الأعمال التجاري</option>
+                    </select>
+                  </div>
+                  <div class="col-md-2">
+                    <button class="btn btn-outline-primary w-100" onclick="resetFilters()">
+                      <i class="fas fa-redo me-1"></i> إعادة تعيين
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
+                <h6 class="mb-0 fw-bold">طلبات الشراء</h6>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="text-muted small">عرض</span>
+                  <select class="form-select form-select-sm" style="width: auto;">
+                    <option>10</option>
+                    <option>25</option>
+                    <option>50</option>
+                  </select>
+                  <span class="text-muted small">من أصل 34</span>
+                </div>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0" id="procurementTable">
+                    <thead class="bg-light">
+                      <tr>
+                        <th class="fw-semibold px-4 py-3">رقم الطلب</th>
+                        <th class="fw-semibold px-4 py-3">التاريخ</th>
+                        <th class="fw-semibold px-4 py-3">المشروع</th>
+                        <th class="fw-semibold px-4 py-3">البند</th>
+                        <th class="fw-semibold px-4 py-3">المورد</th>
+                        <th class="fw-semibold px-4 py-3">المبلغ التقديري</th>
+                        <th class="fw-semibold px-4 py-3">الحالة</th>
+                        <th class="fw-semibold px-4 py-3">إجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card-footer bg-white border-top d-flex flex-wrap justify-content-between align-items-center py-3">
+                <div class="text-muted small mb-2 mb-md-0 table-footer-info">
+                </div>
+                <nav aria-label="Page navigation">
+                  <ul class="pagination pagination-sm mb-0">
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="quotes" role="tabpanel" aria-labelledby="quotes-tab">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body text-center py-5">
+                <i class="fas fa-file-invoice fa-3x text-muted mb-3"></i>
+                <h5>عروض الأسعار</h5>
+                <p class="text-muted">إدارة عروض الأسعار من الموردين</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="purchase-orders" role="tabpanel" aria-labelledby="purchase-orders-tab">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body text-center py-5">
+                <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                <h5>أوامر الشراء</h5>
+                <p class="text-muted">إدارة أوامر الشراء الصادرة</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    initLayout('procurement', 'المشتريات');
+
+    let currentPage = 1;
+    const rowsPerPage = 6;
+
+    let data = [
+      { id: 'PR-2026-034', date: '25/07/2026', desc: 'أسمنت بورتلاندي', supplier: 'شركة البناء الحديثة', project: 'برج الواحة السكني', amount: '175,000 ر.س', priority: 'عالية', status: 'pending', notes: 'يحتاج تسليم عاجل خلال أسبوع' },
+      { id: 'PR-2026-033', date: '24/07/2026', desc: 'أنابيب نحاسية', supplier: 'مؤسسة الأنابيب المتخصصة', project: 'مستشفى الملك فهد', amount: '48,000 ر.س', priority: 'متوسطة', status: 'approved', notes: 'تم الاعتماد من المدير المالي' },
+      { id: 'PR-2026-032', date: '23/07/2026', desc: 'ألواح جبس', supplier: 'شركة الجبس הלאומי', project: 'مجمع الأعمال التجاري', amount: '85,000 ر.س', priority: 'عالية', status: 'approved', notes: 'لتشطيب الطابق الثالث' },
+      { id: 'PR-2026-031', date: '22/07/2026', desc: 'حديد تسليح', supplier: 'شركة الحديد والصلب', project: 'برج الواحة السكني', amount: '720,000 ر.س', priority: 'عالية', status: 'pending', notes: 'كمية كبيرة - يرجى التحقق من المخزون' },
+      { id: 'PR-2026-030', date: '21/07/2026', desc: 'مكيفات شباك', supplier: 'شركة التكييف العالمية', project: 'مستشفى الملك فهد', amount: '125,000 ر.س', priority: 'منخفضة', status: 'rejected', notes: 'تم رفض الطلب بسبب تجاوز الميزانية' },
+      { id: 'PR-2026-029', date: '20/07/2026', desc: 'سيراميك أرضيات', supplier: 'مصنع السيراميك الحديث', project: 'مجمع الأعمال التجاري', amount: '60,000 ر.س', priority: 'متوسطة', status: 'pending', notes: 'بانتظار عرض سعر نهائي' },
+      { id: 'PR-2026-028', date: '19/07/2026', desc: 'كابلات كهربائية', supplier: 'شركة الكهرباء والاتصالات', project: 'برج الواحة السكني', amount: '92,000 ر.س', priority: 'عالية', status: 'approved', notes: 'لازمة لتشطيب أعمال الكهرباء' },
+      { id: 'PR-2026-027', date: '18/07/2026', desc: 'زجاج عازل', supplier: 'شركة الزجاج المتخصص', project: 'مجمع الأعمال التجاري', amount: '210,000 ر.س', priority: 'متوسطة', status: 'pending', notes: 'للواجهة الزجاجية للمبنى' }
+    ];
+
+    function getFilteredData() {
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      const project = document.getElementById('projectFilter').value;
+      return data.filter(item => {
+        const matchSearch = !search || item.id.toLowerCase().includes(search) || item.desc.toLowerCase().includes(search) || item.supplier.toLowerCase().includes(search);
+        const matchStatus = !status || item.status === status;
+        const matchProject = !project || item.project === project;
+        return matchSearch && matchStatus && matchProject;
+      });
+    }
+
+    function statusBadge(status) {
+      const map = { pending: ['قيد الانتظار', 'bg-warning text-dark'], approved: ['معتمد', 'bg-success'], rejected: ['مرفوض', 'bg-danger'] };
+      const [label, cls] = map[status] || ['غير معروف', 'bg-secondary'];
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    function renderTable() {
+      const filtered = getFilteredData();
+      const totalPages = Math.ceil(filtered.length / rowsPerPage);
+      if (currentPage > totalPages) currentPage = totalPages || 1;
+      const start = (currentPage - 1) * rowsPerPage;
+      const pageData = filtered.slice(start, start + rowsPerPage);
+
+      const tbody = document.querySelector('#procurementTable tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      if (pageData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">لا توجد نتائج</td></tr>';
+        document.querySelector('.table-footer-info').textContent = '';
+        document.querySelector('.pagination').innerHTML = '';
+        return;
+      }
+
+      pageData.forEach(item => {
+        const actions = `
+          <div class="d-flex gap-1">
+            <button class="btn btn-sm btn-outline-primary" title="عرض" onclick="viewItem('${item.id}')"><i class="fas fa-eye"></i></button>
+            <button class="btn btn-sm btn-outline-secondary" title="تعديل" onclick="editItem('${item.id}')"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-sm btn-outline-danger" title="حذف" onclick="deleteItem('${item.id}')"><i class="fas fa-trash"></i></button>
+            ${item.status === 'pending' ? `<button class="btn btn-sm btn-outline-success" title="اعتماد" onclick="approveItem('${item.id}')"><i class="fas fa-check"></i></button>` : ''}
+          </div>`;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="px-4"><span class="fw-semibold text-primary">${item.id}</span></td>
+          <td class="px-4">${item.date}</td>
+          <td class="px-4">${item.project}</td>
+          <td class="px-4">${item.desc}</td>
+          <td class="px-4">${item.supplier}</td>
+          <td class="px-4" dir="ltr" class="text-end">${item.amount}</td>
+          <td class="px-4">${statusBadge(item.status)}</td>
+          <td class="px-4">${actions}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      document.querySelector('.table-footer-info').textContent = `عرض ${start + 1}-${Math.min(start + rowsPerPage, filtered.length)} من أصل ${filtered.length} طلب`;
+
+      const pagination = document.querySelector('.pagination');
+      pagination.innerHTML = '';
+      if (totalPages <= 1) return;
+      pagination.innerHTML += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}"><a class="page-link" href="#" onclick="goToPage(${currentPage - 1}); return false;"><i class="fas fa-chevron-right"></i></a></li>`;
+      for (let i = 1; i <= totalPages; i++) {
+        pagination.innerHTML += `<li class="page-item ${i === currentPage ? 'active' : ''}"><a class="page-link" href="#" onclick="goToPage(${i}); return false;">${i}</a></li>`;
+      }
+      pagination.innerHTML += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}"><a class="page-link" href="#" onclick="goToPage(${currentPage + 1}); return false;"><i class="fas fa-chevron-left"></i></a></li>`;
+    }
+
+    function goToPage(page) { currentPage = page; renderTable(); }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('statusFilter').value = '';
+      document.getElementById('projectFilter').value = '';
+      currentPage = 1;
+      renderTable();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', () => { currentPage = 1; renderTable(); });
+    document.getElementById('statusFilter').addEventListener('change', () => { currentPage = 1; renderTable(); });
+    document.getElementById('projectFilter').addEventListener('change', () => { currentPage = 1; renderTable(); });
+
+    document.querySelector('.btn-primary').addEventListener('click', function () {
+      Swal.fire({
+        title: 'طلب شراء جديد',
+        html: `
+          <div class="text-end" style="direction:rtl">
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">رقم الطلب</label><input id="swal-id" class="swal2-input" style="direction:rtl;width:100%;margin:0" readonly value="PR-2026-${String(data.length + 27).padStart(3, '0')}"></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">الوصف</label><input id="swal-desc" class="swal2-input" style="direction:rtl;width:100%;margin:0" placeholder="وصف طلب الشراء"></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">المورد</label><input id="swal-supplier" class="swal2-input" style="direction:rtl;width:100%;margin:0" placeholder="اسم المورد"></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">المشروع</label><select id="swal-project" class="swal2-input" style="direction:rtl;width:100%;margin:0"><option value="برج الواحة السكني">برج الواحة السكني</option><option value="مستشفى الملك فهد">مستشفى الملك فهد</option><option value="مجمع الأعمال التجاري">مجمع الأعمال التجاري</option></select></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">المبلغ</label><input id="swal-amount" class="swal2-input" style="direction:rtl;width:100%;margin:0" placeholder="المبلغ بالريال"></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">الأولوية</label><select id="swal-priority" class="swal2-input" style="direction:rtl;width:100%;margin:0"><option value="عالية">عالية</option><option value="متوسطة" selected>متوسطة</option><option value="منخفضة">منخفضة</option></select></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">ملاحظات</label><textarea id="swal-notes" class="swal2-textarea" style="direction:rtl;width:100%;margin:0" placeholder="ملاحظات إضافية"></textarea></div>
+          </div>`,
+        icon: 'info',
+        showCancelButton: true,
+        confirmButtonText: 'إضافة',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        width: '600px',
+        preConfirm: () => {
+          const desc = document.getElementById('swal-desc').value.trim();
+          const supplier = document.getElementById('swal-supplier').value.trim();
+          const amount = document.getElementById('swal-amount').value.trim();
+          if (!desc || !supplier || !amount) { Swal.showValidationMessage('يرجى ملء جميع الحقول المطلوبة'); return false; }
+          return { desc, supplier, amount };
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const d = result.value;
+          data.unshift({
+            id: document.getElementById('swal-id').value,
+            date: new Date().toLocaleDateString('ar-EG', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+            desc: d.desc,
+            supplier: d.supplier,
+            project: document.getElementById('swal-project').value,
+            amount: d.amount + ' ر.س',
+            priority: document.getElementById('swal-priority').value,
+            status: 'pending',
+            notes: document.getElementById('swal-notes').value
+          });
+          currentPage = 1;
+          renderTable();
+          Swal.fire({ title: 'تمت الإضافة', text: 'تم إضافة طلب الشراء بنجاح', icon: 'success', confirmButtonColor: '#F7941D' });
+        }
+      });
+    });
+
+    function viewItem(id) {
+      const item = data.find(d => d.id === id);
+      if (!item) return;
+      const priorityBadge = { 'عالية': 'bg-danger', 'متوسطة': 'bg-warning text-dark', 'منخفضة': 'bg-info' };
+      Swal.fire({
+        title: 'تفاصيل طلب الشراء',
+        html: `
+          <div class="text-end" style="direction:rtl;text-align:right">
+            <p><strong>رقم الطلب:</strong> <span class="text-primary fw-bold">${item.id}</span></p>
+            <p><strong>الوصف:</strong> ${item.desc}</p>
+            <p><strong>المورد:</strong> ${item.supplier}</p>
+            <p><strong>المشروع:</strong> ${item.project}</p>
+            <p><strong>المبلغ:</strong> ${item.amount}</p>
+            <p><strong>الأولوية:</strong> <span class="badge ${priorityBadge[item.priority] || 'bg-secondary'}">${item.priority}</span></p>
+            <p><strong>الحالة:</strong> ${statusBadge(item.status)}</p>
+            <p><strong>تاريخ الطلب:</strong> ${item.date}</p>
+            <p><strong>ملاحظات:</strong> ${item.notes || 'لا توجد ملاحظات'}</p>
+          </div>`,
+        icon: 'info',
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#F7941D',
+        width: '600px'
+      });
+    }
+
+    function editItem(id) {
+      const item = data.find(d => d.id === id);
+      if (!item) return;
+      Swal.fire({
+        title: 'تعديل طلب الشراء',
+        html: `
+          <div class="text-end" style="direction:rtl">
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">رقم الطلب</label><input id="swal-edit-id" class="swal2-input" style="direction:rtl;width:100%;margin:0" readonly value="${item.id}"></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">الوصف</label><input id="swal-edit-desc" class="swal2-input" style="direction:rtl;width:100%;margin:0" value="${item.desc}"></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">المورد</label><input id="swal-edit-supplier" class="swal2-input" style="direction:rtl;width:100%;margin:0" value="${item.supplier}"></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">المشروع</label><select id="swal-edit-project" class="swal2-input" style="direction:rtl;width:100%;margin:0"><option ${item.project === 'برج الواحة السكني' ? 'selected' : ''}>برج الواحة السكني</option><option ${item.project === 'مستشفى الملك فهد' ? 'selected' : ''}>مستشفى الملك فهد</option><option ${item.project === 'مجمع الأعمال التجاري' ? 'selected' : ''}>مجمع الأعمال التجاري</option></select></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">المبلغ</label><input id="swal-edit-amount" class="swal2-input" style="direction:rtl;width:100%;margin:0" value="${item.amount.replace(' ر.س', '')}"></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">الأولوية</label><select id="swal-edit-priority" class="swal2-input" style="direction:rtl;width:100%;margin:0"><option ${item.priority === 'عالية' ? 'selected' : ''}>عالية</option><option ${item.priority === 'متوسطة' ? 'selected' : ''}>متوسطة</option><option ${item.priority === 'منخفضة' ? 'selected' : ''}>منخفضة</option></select></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">الحالة</label><select id="swal-edit-status" class="swal2-input" style="direction:rtl;width:100%;margin:0"><option value="pending" ${item.status === 'pending' ? 'selected' : ''}>قيد الانتظار</option><option value="approved" ${item.status === 'approved' ? 'selected' : ''}>معتمد</option><option value="rejected" ${item.status === 'rejected' ? 'selected' : ''}>مرفوض</option></select></div>
+            <div class="mb-3 text-start"><label class="form-label fw-semibold">ملاحظات</label><textarea id="swal-edit-notes" class="swal2-textarea" style="direction:rtl;width:100%;margin:0">${item.notes || ''}</textarea></div>
+          </div>`,
+        icon: 'info',
+        showCancelButton: true,
+        confirmButtonText: 'حفظ التعديلات',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        width: '600px',
+        preConfirm: () => {
+          const desc = document.getElementById('swal-edit-desc').value.trim();
+          const supplier = document.getElementById('swal-edit-supplier').value.trim();
+          const amount = document.getElementById('swal-edit-amount').value.trim();
+          if (!desc || !supplier || !amount) { Swal.showValidationMessage('يرجى ملء جميع الحقول المطلوبة'); return false; }
+          return { desc, supplier, amount };
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const idx = data.findIndex(d => d.id === id);
+          const v = result.value;
+          data[idx].desc = v.desc;
+          data[idx].supplier = v.supplier;
+          data[idx].project = document.getElementById('swal-edit-project').value;
+          data[idx].amount = v.amount + ' ر.س';
+          data[idx].priority = document.getElementById('swal-edit-priority').value;
+          data[idx].status = document.getElementById('swal-edit-status').value;
+          data[idx].notes = document.getElementById('swal-edit-notes').value;
+          renderTable();
+          Swal.fire({ title: 'تم التعديل', text: 'تم تعديل طلب الشراء بنجاح', icon: 'success', confirmButtonColor: '#F7941D' });
+        }
+      });
+    }
+
+    function deleteItem(id) {
+      const item = data.find(d => d.id === id);
+      if (!item) return;
+      Swal.fire({
+        title: 'حذف طلب الشراء',
+        html: `<p>هل أنت متأكد من حذف طلب <strong class="text-danger">${item.id}</strong>؟</p><p class="text-muted small">لا يمكن التراجع عن هذا الإجراء</p>`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، احذف',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D'
+      }).then(result => {
+        if (result.isConfirmed) {
+          data = data.filter(d => d.id !== id);
+          renderTable();
+          Swal.fire({ title: 'تم الحذف', text: 'تم حذف طلب الشراء بنجاح', icon: 'success', confirmButtonColor: '#F7941D' });
+        }
+      });
+    }
+
+    function approveItem(id) {
+      const item = data.find(d => d.id === id);
+      if (!item) return;
+      Swal.fire({
+        title: 'اعتماد طلب الشراء',
+        html: `<p>هل تريد اعتماد طلب <strong class="text-primary">${item.id}</strong>؟</p><p class="text-muted small">${item.desc} - ${item.amount}</p>`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، اعتمد',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D'
+      }).then(result => {
+        if (result.isConfirmed) {
+          item.status = 'approved';
+          renderTable();
+          Swal.fire({ title: 'تم الاعتماد', text: 'تم اعتماد طلب الشراء بنجاح', icon: 'success', confirmButtonColor: '#F7941D' });
+        }
+      });
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

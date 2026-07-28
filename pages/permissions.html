@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصلاحيات | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <h1 class="page-title">إدارة الصلاحيات</h1>
+          <p class="page-subtitle">تحديد صلاحيات الأدوار والمستخدمين</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">مجموعات الصلاحيات</h5>
+            <div class="d-flex gap-2">
+              <input type="text" class="form-control form-control-sm" id="searchInput" placeholder="بحث عن مجموعة..." style="width: 220px;">
+              <button class="btn btn-sm btn-primary" id="btnAddGroup"><i class="fa-solid fa-plus me-1"></i> إضافة مجموعة</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th style="width:50px;">#</th>
+                    <th class="text-end">اسم المجموعة</th>
+                    <th>الوصف</th>
+                    <th>عدد الصلاحيات</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="groupsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    initLayout('permissions', 'الصلاحيات');
+
+    const MODULES = ['المشاريع','المهام','العقود','الفواتير','المشتريات','المخزون','الموارد البشرية','المالية','التقارير','الإعدادات'];
+    const PERMS = ['قراءة','إضافة','تعديل','حذف'];
+    const BADGES = ['bg-primary','bg-success','bg-warning text-dark','bg-info','bg-secondary','bg-danger','bg-primary','bg-success','bg-info','bg-secondary'];
+
+    let groups = [
+      {
+        id: 1, name: 'مدير النظام', desc: 'صلاحيات كاملة على جميع وحدات النظام',
+        permissions: Object.fromEntries(MODULES.map(m => [m, [...PERMS]]))
+      },
+      {
+        id: 2, name: 'المحاسب', desc: 'إدارة المالية والفواتير والمشتريات',
+        permissions: Object.fromEntries(MODULES.map(m => [m, m === 'الفواتير' || m === 'المالية' || m === 'التقارير' || m === 'المشتريات' ? [...PERMS] : m === 'المشاريع' ? ['قراءة'] : []]))
+      },
+      {
+        id: 3, name: 'مهندس الموقع', desc: 'متابعة المشاريع والمهام من الموقع',
+        permissions: Object.fromEntries(MODULES.map(m => [m, m === 'المشاريع' || m === 'المهام' ? [...PERMS] : m === 'التقارير' || m === 'العقود' ? ['قراءة'] : []]))
+      },
+      {
+        id: 4, name: 'مسؤول المخزن', desc: 'إدارة المخزون والمشتريات',
+        permissions: Object.fromEntries(MODULES.map(m => [m, m === 'المخزون' || m === 'المشتريات' ? [...PERMS] : m === 'التقارير' ? ['قراءة'] : []]))
+      },
+      {
+        id: 5, name: 'مشاهد فقط', desc: 'عرض البيانات فقط بدون تعديل',
+        permissions: Object.fromEntries(MODULES.map(m => [m, ['قراءة']]))
+      }
+    ];
+    let nextId = 6;
+
+    function renderGroups(list) {
+      const tbody = document.getElementById('groupsBody');
+      if (!list) list = groups;
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-4">لا توجد مجموعات صلاحيات</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map((g, i) => {
+        const count = Object.values(g.permissions).reduce((s, arr) => s + arr.length, 0);
+        return `<tr>
+          <td>${i + 1}</td>
+          <td class="text-end fw-semibold"><span class="badge ${BADGES[i % BADGES.length]} bg-opacity-10">${g.name}</span></td>
+          <td class="text-muted">${g.desc}</td>
+          <td><span class="badge bg-light text-dark">${count} صلاحية</span></td>
+          <td>
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-primary" title="عرض" onclick="viewGroup(${g.id})"><i class="fa-solid fa-eye"></i></button>
+              <button class="btn btn-outline-secondary" title="تعديل" onclick="editGroup(${g.id})"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-outline-danger" title="حذف" onclick="deleteGroup(${g.id})"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function buildPermissionsHTML(checkedPerms) {
+      let html = '<div style="max-height:400px;overflow-y:auto;" class="text-end">';
+      MODULES.forEach(mod => {
+        html += `<div class="mb-3 p-2 border rounded"><div class="fw-semibold mb-2 text-primary">${mod}</div><div class="d-flex flex-wrap gap-3">`;
+        PERMS.forEach(p => {
+          const checked = checkedPerms && checkedPerms[mod] && checkedPerms[mod].includes(p) ? 'checked' : '';
+          html += `<label class="form-check-label d-flex align-items-center gap-1"><input type="checkbox" class="form-check-input perm-cb" value="${mod}|${p}" ${checked}> ${p}</label>`;
+        });
+        html += '</div></div>';
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function collectPermissions() {
+      const perms = {};
+      MODULES.forEach(m => perms[m] = []);
+      document.querySelectorAll('.perm-cb:checked').forEach(cb => {
+        const [mod, p] = cb.value.split('|');
+        perms[mod].push(p);
+      });
+      return perms;
+    }
+
+    // ADD
+    document.getElementById('btnAddGroup').addEventListener('click', function () {
+      Swal.fire({
+        title: 'إضافة مجموعة صلاحيات',
+        html: `
+          <input id="swal-name" class="swal2-input" placeholder="اسم المجموعة" style="font-size:0.95rem;">
+          <input id="swal-desc" class="swal2-input" placeholder="الوصف" style="font-size:0.95rem;">
+          <div class="text-end fw-bold mt-3 mb-2" style="margin-right:1rem;">صلاحيات الوحدات:</div>
+          ${buildPermissionsHTML({})}`,
+        width: 680,
+        confirmButtonText: 'إضافة',
+        confirmButtonColor: '#F7941D',
+        showCancelButton: true,
+        cancelButtonText: 'إلغاء',
+        cancelButtonColor: '#64748B',
+        preConfirm: () => {
+          const name = document.getElementById('swal-name').value.trim();
+          const desc = document.getElementById('swal-desc').value.trim();
+          if (!name) { Swal.showValidationMessage('أدخل اسم المجموعة'); return false; }
+          return { name, desc, permissions: collectPermissions() };
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          groups.push({ id: nextId++, ...result.value });
+          renderGroups();
+          showSuccess('تمت إضافة المجموعة بنجاح');
+        }
+      });
+    });
+
+    // EDIT
+    function editGroup(id) {
+      const g = groups.find(x => x.id === id);
+      if (!g) return;
+      Swal.fire({
+        title: 'تعديل مجموعة الصلاحيات',
+        html: `
+          <input id="swal-name" class="swal2-input" placeholder="اسم المجموعة" value="${g.name}" style="font-size:0.95rem;">
+          <input id="swal-desc" class="swal2-input" placeholder="الوصف" value="${g.desc}" style="font-size:0.95rem;">
+          <div class="text-end fw-bold mt-3 mb-2" style="margin-right:1rem;">صلاحيات الوحدات:</div>
+          ${buildPermissionsHTML(g.permissions)}`,
+        width: 680,
+        confirmButtonText: 'حفظ التعديلات',
+        confirmButtonColor: '#F7941D',
+        showCancelButton: true,
+        cancelButtonText: 'إلغاء',
+        cancelButtonColor: '#64748B',
+        preConfirm: () => {
+          const name = document.getElementById('swal-name').value.trim();
+          const desc = document.getElementById('swal-desc').value.trim();
+          if (!name) { Swal.showValidationMessage('أدخل اسم المجموعة'); return false; }
+          return { name, desc, permissions: collectPermissions() };
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          g.name = result.value.name;
+          g.desc = result.value.desc;
+          g.permissions = result.value.permissions;
+          renderGroups();
+          showSuccess('تم تعديل المجموعة بنجاح');
+        }
+      });
+    }
+
+    // DELETE
+    function deleteGroup(id) {
+      const g = groups.find(x => x.id === id);
+      if (!g) return;
+      showConfirm('حذف مجموعة الصلاحيات', `هل أنت متأكد من حذف "${g.name}"؟`).then(result => {
+        if (result.isConfirmed) {
+          groups = groups.filter(x => x.id !== id);
+          renderGroups();
+          showSuccess('تم الحذف بنجاح');
+        }
+      });
+    }
+
+    // VIEW
+    function viewGroup(id) {
+      const g = groups.find(x => x.id === id);
+      if (!g) return;
+      let table = '<div class="text-end" style="direction:rtl;"><table class="table table-bordered table-sm text-center mb-0"><thead><tr><th class="text-end">الوحدة</th>';
+      PERMS.forEach(p => table += `<th>${p}</th>`);
+      table += '</tr></thead><tbody>';
+      MODULES.forEach(mod => {
+        table += `<tr><td class="text-end fw-semibold">${mod}</td>`;
+        PERMS.forEach(p => {
+          const has = g.permissions[mod] && g.permissions[mod].includes(p);
+          table += `<td><i class="fa-solid ${has ? 'fa-circle-check text-success' : 'fa-circle-xmark text-danger'}"></i></td>`;
+        });
+        table += '</tr>';
+      });
+      table += '</tbody></table></div>';
+
+      Swal.fire({
+        title: g.name,
+        html: `<p class="text-muted mb-3">${g.desc}</p>${table}`,
+        width: 700,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#F7941D'
+      });
+    }
+
+    // SEARCH
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const q = this.value.trim().toLowerCase();
+      if (!q) { renderGroups(); return; }
+      const filtered = groups.filter(g => g.name.includes(q) || g.desc.includes(q));
+      renderGroups(filtered);
+    });
+
+    renderGroups();
+  </script>
+</body>
+</html>

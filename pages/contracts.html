@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العقود | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>العقود</h1>
+            <p>إدارة ومتابعة جميع عقود الشركة</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-outline" id="btnExportHeader"><i class="fas fa-download"></i> تصدير</button>
+            <button class="btn btn-outline" id="btnFilterHeader"><i class="fas fa-filter"></i> فلتر</button>
+            <button class="btn btn-primary" id="btnAddContract"><i class="fas fa-plus"></i> إضافة عقد</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4" style="margin-bottom: var(--sp-6);" id="statsGrid">
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">إجمالي العقود</div>
+              <div class="stat-card-value" id="statTotal">89</div>
+            </div>
+            <div class="stat-card-icon navy"><i class="fas fa-file-contract"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">عقود نشطة</div>
+              <div class="stat-card-value" id="statActive">52</div>
+              <div class="stat-card-change up"><i class="fas fa-arrow-up"></i> 58%</div>
+            </div>
+            <div class="stat-card-icon green"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">عقود معلقة</div>
+              <div class="stat-card-value" id="statPending">15</div>
+            </div>
+            <div class="stat-card-icon orange"><i class="fas fa-clock"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-content">
+              <div class="stat-card-label">عقود منتهية</div>
+              <div class="stat-card-value" id="statExpired">22</div>
+            </div>
+            <div class="stat-card-icon red"><i class="fas fa-calendar-xmark"></i></div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-toolbar">
+            <div class="table-toolbar-left">
+              <div class="table-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="بحث في العقود..." id="searchInput">
+              </div>
+              <select class="table-filter" id="filterStatus">
+                <option value="">جميع الحالات</option>
+                <option value="نشط">نشط</option>
+                <option value="معلق">معلق</option>
+                <option value="منتهي">منتهي</option>
+                <option value="مكتمل">مكتمل</option>
+              </select>
+              <select class="table-filter" id="filterProject">
+                <option value="">جميع المشاريع</option>
+                <option value="برج المملكة">برج المملكة</option>
+                <option value="مجمع الأعمال">مجمع الأعمال</option>
+                <option value="مستشفى الملك">مستشفى الملك</option>
+              </select>
+            </div>
+            <div class="table-toolbar-right">
+              <button class="btn btn-outline btn-sm" id="btnExportToolbar"><i class="fas fa-download"></i> تصدير</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" class="select-all" id="selectAll"></th>
+                  <th>رقم العقد</th>
+                  <th>اسم المشروع</th>
+                  <th>العميل</th>
+                  <th>القيمة (ر.س)</th>
+                  <th>تاريخ البداية</th>
+                  <th>تاريخ النهاية</th>
+                  <th>الحالة</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="contractsTableBody">
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span class="table-info" id="tableInfo">عرض 1-6 من 89 عقد</span>
+            <div class="pagination" id="pagination">
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>initLayout('contracts', 'العقود');</script>
+  <script>
+(function(){
+  const ROWS_PER_PAGE = 6;
+  let currentPage = 1;
+
+  const contracts = [
+    { id:'C-2026-001', project:'برج المملكة السكني', client:'شركة الأفق للتطوير', budget:'32,500,000', start:'2026/01/01', end:'2027/06/30', status:'نشط', type:'مقاولات', desc:'عقد مقاولات سكنية شاملة' },
+    { id:'C-2026-002', project:'مجمع الأعمال التجاري', client:'مؤسسة الراشد', budget:'18,750,000', start:'2026/02/15', end:'2027/02/14', status:'نشط', type:'مقاولات', desc:'أعمال التشطيب والتجهيز' },
+    { id:'C-2025-015', project:'مستشفى الملك فهد', client:'وزارة الصحة', budget:'65,000,000', start:'2025/06/01', end:'2026/12/31', status:'نشط', type:'خدمات', desc:'خدمات الصيانة والتشغيل' },
+    { id:'C-2026-003', project:'مشروع إسكان حي الملقا', client:'شركة المشرق العقارية', budget:'12,300,000', start:'2026/03/01', end:'2026/09/30', status:'معلق', type:'توريد', desc:'توريد مواد بناء' },
+    { id:'C-2025-008', project:'مبنى إدارة شركة سابك', client:'مجموعة السبيعي', budget:'8,900,000', start:'2025/01/15', end:'2025/12/31', status:'منتهي', type:'مقاولات', desc:'إنشاء مبنى إداري' },
+    { id:'C-2026-004', project:'صيانة مجمع الحمراء', client:'شركة نقاء للخدمات', budget:'4,200,000', start:'2026/04/01', end:'2027/03/31', status:'معلق', type:'خدمات', desc:'عقد صيانة دورية' },
+    { id:'C-2026-005', project:'탓名 خليجية', client:'هيئة السياحة', budget:'27,000,000', start:'2026/05/01', end:'2027/10/31', status:'نشط', type:'مقاولات', desc:'أعمال بناء تطويرية' },
+    { id:'C-2026-006', project:'مجمع سكني حي النرجس', client:'شركة الدار العقارية', budget:'15,500,000', start:'2026/01/20', end:'2026/08/20', status:'معلق', type:'توريد', desc:'توريد معدات كهربائية' },
+    { id:'C-2025-012', project:'مدرسة ابن خلدون', client:'وزارة التربية والتعليم', budget:'22,000,000', start:'2025/03/01', end:'2026/06/30', status:'منتهي', type:'مقاولات', desc:'بناء مدرسة جديدة' },
+    { id:'C-2026-007', project:'مبنى حكومي', client:'الهيئة الملكية', budget:'95,000,000', start:'2026/06/01', end:'2028/12/31', status:'نشط', type:'مقاولات', desc:'إنشاء مبنى حكومي متكامل' },
+    { id:'C-2026-008', project:'مركز تجاري', client:'مجموعة الفايز', budget:'40,000,000', start:'2026/02/01', end:'2027/07/31', status:'نشط', type:'مقاولات', desc:'أعمال هيكل وتشطيب' },
+    { id:'C-2026-009', project:'صيانة برج السلام', client:'شركة نقاء للخدمات', budget:'6,500,000', start:'2026/07/01', end:'2027/06/30', status:'معلق', type:'خدمات', desc:'خدمات صيانة شاملة' },
+    { id:'C-2025-020', project:'مستودع صناعي', client:'شركة البتروكيماويات', budget:'35,000,000', start:'2025/04/01', end:'2026/03/31', status:'منتهي', type:'مقاولات', desc:'بناء مستودع صناعي' },
+    { id:'C-2026-010', project:'فندق الرياض', client:'مجموعة الفنادق العالمية', budget:'120,000,000', start:'2026/01/01', end:'2028/12/31', status:'نشط', type:'مقاولات', desc:'إنشاء فندق 5 نجوم' },
+    { id:'C-2026-011', project:'مجمع ترفيهي', client:'هيئة الترفيه', budget:'55,000,000', start:'2026/03/15', end:'2027/09/15', status:'نشط', type:'مقاولات', desc:'أعمال بناء وتجهيز' },
+    { id:'C-2026-012', project:'صيانة مول الأندلس', client:'شركة نقاء للخدمات', budget:'3,800,000', start:'2026/08/01', end:'2027/07/31', status:'معلق', type:'خدمات', desc:'عقد صيانة طبيعية' },
+    { id:'C-2025-025', project:'مستشفى خاص', client:'المستشفى الألماني', budget:'80,000,000', start:'2025/01/01', end:'2026/12/31', status:'نشط', type:'مقاولات', desc:'إنشاء مستشفى متكامل' },
+    { id:'C-2026-013', project:'توريد معدات مكتبية', client:'هيئة الاتصالات', budget:'2,500,000', start:'2026/05/01', end:'2026/11/30', status:'نشط', type:'توريد', desc:'توريد أثاث ومعدات مكتبية' },
+    { id:'C-2025-030', project:'جسر مشاة', client:'الهيئة الملكية', budget:'18,000,000', start:'2025/06/01', end:'2026/05/31', status:'منتهي', type:'مقاولات', desc:'بناء جسر مشاة' },
+    { id:'C-2026-014', project:'مبنى سكني فاخر', client:'شركة الأفق للتطوير', budget:'45,000,000', start:'2026/09/01', end:'2028/08/31', status:'معلق', type:'مقاولات', desc:'إنشاء مبنى سكني فاخر' },
+    { id:'C-2026-015', project:'توريد معدات طبية', client:'وزارة الصحة', budget:'12,000,000', start:'2026/06/01', end:'2026/12/31', status:'نشط', type:'توريد', desc:'توريد معدات طبية متطورة' },
+    { id:'C-2026-016', project:'صيانة مطار المنطقة', client:'هيئة الطيران', budget:'28,000,000', start:'2026/01/15', end:'2027/01/14', status:'نشط', type:'خدمات', desc:'خدمات صيانة مطارية شاملة' },
+    { id:'C-2026-017', project:'مجمع مكاتب', client:'مؤسسة الراشد', budget:'22,500,000', start:'2026/04/01', end:'2027/06/30', status:'معلق', type:'مقاولات', desc:'إنشاء مجمع مكاتب تجارية' },
+    { id:'C-2025-035', project:'مزرعة ذكية', client:'وزارة الزراعة', budget:'8,500,000', start:'2025/09/01', end:'2026/08/31', status:'منتهي', type:'مقاولات', desc:'إنشاء مزرعة ذكية' },
+    { id:'C-2026-018', project:'نفق مروري', client:'الأمانة العامة', budget:'150,000,000', start:'2026/01/01', end:'2029/12/31', status:'نشط', type:'مقاولات', desc:'إنشاء نفق مروري رئيسي' },
+    { id:'C-2026-019', project:'توريد أجهزة تقنية', client:'هيئة الاتصالات', budget:'7,200,000', start:'2026/07/01', end:'2026/12/31', status:'معلق', type:'توريد', desc:'توريد أجهزة وأنظمة تقنية' },
+    { id:'C-2026-020', project:'صيانة أبراج الدمام', client:'شركة نقاء للخدمات', budget:'5,100,000', start:'2026/03/01', end:'2027/02/28', status:'نشط', type:'خدمات', desc:'خدمات صيانة أبراج سكنية' },
+    { id:'C-2025-040', project:'مسجد جامع', client:'الهيئة العامة', budget:'30,000,000', start:'2025/02/01', end:'2026/01/31', status:'منتهي', type:'مقاولات', desc:'بناء مسجد جامع' },
+    { id:'C-2026-021', project:'مول تجاري', client:'مجموعة الفايز', budget:'68,000,000', start:'2026/02/01', end:'2027/12/31', status:'نشط', type:'مقاولات', desc:'إنشاء مول تجاري كبير' },
+    { id:'C-2026-022', project:'توريد معدات صناعية', client:'شركة البتروكيماويات', budget:'18,000,000', start:'2026/05/15', end:'2026/11/15', status:'معلق', type:'توريد', desc:'توريد معدات صناعية ثقيلة' }
+  ];
+
+  function statusChip(status) {
+    const map = { 'نشط':'active', 'معلق':'pending', 'منتهي':'info', 'مكتمل':'active' };
+    return '<span class="status-chip '+(map[status]||'')+'"><span class="dot"></span> '+status+'</span>';
+  }
+
+  function getFiltered() {
+    let list = contracts.slice();
+    const s = document.getElementById('searchInput').value.trim();
+    const st = document.getElementById('filterStatus').value;
+    const pr = document.getElementById('filterProject').value;
+    if (s) {
+      list = list.filter(c => (c.id+c.project+c.client+c.budget).includes(s));
+    }
+    if (st) {
+      list = list.filter(c => c.status === st);
+    }
+    if (pr) {
+      list = list.filter(c => c.project.includes(pr));
+    }
+    return list;
+  }
+
+  function renderTable() {
+    const list = getFiltered();
+    const total = list.length;
+    const totalPages = Math.max(1, Math.ceil(total / ROWS_PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * ROWS_PER_PAGE;
+    const page = list.slice(start, start + ROWS_PER_PAGE);
+
+    const tbody = document.getElementById('contractsTableBody');
+    tbody.innerHTML = '';
+    page.forEach(c => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td><input type="checkbox" class="row-select"></td>'
+        +'<td><strong>'+c.id+'</strong></td>'
+        +'<td>'+c.project+'</td>'
+        +'<td>'+c.client+'</td>'
+        +'<td style="font-weight:600;">'+c.budget+'</td>'
+        +'<td>'+c.start+'</td>'
+        +'<td>'+c.end+'</td>'
+        +'<td>'+statusChip(c.status)+'</td>'
+        +'<td><div class="dropdown">'
+        +'<button class="btn btn-ghost btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>'
+        +'<div class="dropdown-menu">'
+        +'<a class="dropdown-item act-view" data-id="'+c.id+'"><i class="fas fa-eye"></i> عرض</a>'
+        +'<a class="dropdown-item act-edit" data-id="'+c.id+'"><i class="fas fa-edit"></i> تعديل</a>'
+        +'<a class="dropdown-item act-print" data-id="'+c.id+'"><i class="fas fa-print"></i> طباعة</a>'
+        +'<div class="dropdown-divider"></div>'
+        +'<a class="dropdown-item act-delete" data-id="'+c.id+'" style="color:var(--color-danger)"><i class="fas fa-trash"></i> حذف</a>'
+        +'</div></div></td>';
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('tableInfo').textContent = total === 0
+      ? 'لا توجد نتائج'
+      : 'عرض '+(start+1)+'-'+Math.min(start+ROWS_PER_PAGE,total)+' من '+total+' عقد';
+
+    document.getElementById('statTotal').textContent = contracts.length;
+    document.getElementById('statActive').textContent = contracts.filter(c=>c.status==='نشط').length;
+    document.getElementById('statPending').textContent = contracts.filter(c=>c.status==='معلق').length;
+    document.getElementById('statExpired').textContent = contracts.filter(c=>c.status==='منتهي').length;
+
+    renderPagination(totalPages);
+    rebindDropdowns();
+    rebindRowActions();
+  }
+
+  function renderPagination(totalPages) {
+    const pg = document.getElementById('pagination');
+    pg.innerHTML = '';
+    const prev = document.createElement('button');
+    prev.className = 'pagination-btn';
+    prev.innerHTML = '<i class="fas fa-chevron-right"></i>';
+    prev.disabled = currentPage === 1;
+    prev.onclick = function(){ if(currentPage>1){ currentPage--; renderTable(); } };
+    pg.appendChild(prev);
+
+    for(let i=1; i<=totalPages; i++){
+      if(totalPages > 7 && i > 2 && i < totalPages-1 && Math.abs(i-currentPage)>1){
+        if(pg.lastChild.textContent !== '...'){
+          const dot = document.createElement('button');
+          dot.className = 'pagination-btn';
+          dot.textContent = '...';
+          dot.disabled = true;
+          pg.appendChild(dot);
+        }
+        continue;
+      }
+      const btn = document.createElement('button');
+      btn.className = 'pagination-btn' + (i===currentPage?' active':'');
+      btn.textContent = i;
+      btn.onclick = (function(page){ return function(){ currentPage=page; renderTable(); }; })(i);
+      pg.appendChild(btn);
+    }
+
+    const next = document.createElement('button');
+    next.className = 'pagination-btn';
+    next.innerHTML = '<i class="fas fa-chevron-left"></i>';
+    next.disabled = currentPage === totalPages;
+    next.onclick = function(){ if(currentPage<totalPages){ currentPage++; renderTable(); } };
+    pg.appendChild(next);
+  }
+
+  function rebindDropdowns() {
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+      const trigger = dropdown.querySelector('[data-toggle="dropdown"]');
+      if (trigger) {
+        trigger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          document.querySelectorAll('.dropdown.show').forEach(d => {
+            if (d !== dropdown) d.classList.remove('show');
+          });
+          dropdown.classList.toggle('show');
+        });
+      }
+    });
+  }
+
+  function rebindRowActions() {
+    document.querySelectorAll('.act-view').forEach(a => {
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll('.dropdown.show').forEach(d=>d.classList.remove('show'));
+        const c = contracts.find(x=>x.id===this.dataset.id);
+        if(!c) return;
+        Swal.fire({
+          title: 'تفاصيل العقد',
+          html: '<div style="text-align:right;direction:rtl;font-size:15px;line-height:2">'
+            +'<b>رقم العقد:</b> '+c.id+'<br>'
+            +'<b>عنوان العقد:</b> '+c.project+'<br>'
+            +'<b>العميل:</b> '+c.client+'<br>'
+            +'<b>الميزانية:</b> '+c.budget+' ر.س<br>'
+            +'<b>تاريخ البداية:</b> '+c.start+'<br>'
+            +'<b>تاريخ النهاية:</b> '+c.end+'<br>'
+            +'<b>نوع العقد:</b> '+c.type+'<br>'
+            +'<b>الحالة:</b> '+c.status+'<br>'
+            +'<b>الوصف:</b> '+c.desc
+            +'</div>',
+          icon: 'info',
+          confirmButtonText: 'إغلاق',
+          confirmButtonColor: '#F7941D',
+          width: 550
+        });
+      });
+    });
+
+    document.querySelectorAll('.act-edit').forEach(a => {
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll('.dropdown.show').forEach(d=>d.classList.remove('show'));
+        const c = contracts.find(x=>x.id===this.dataset.id);
+        if(!c) return;
+        openFormModal(c);
+      });
+    });
+
+    document.querySelectorAll('.act-print').forEach(a => {
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll('.dropdown.show').forEach(d=>d.classList.remove('show'));
+        window.print();
+      });
+    });
+
+    document.querySelectorAll('.act-delete').forEach(a => {
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll('.dropdown.show').forEach(d=>d.classList.remove('show'));
+        const id = this.dataset.id;
+        Swal.fire({
+          title: 'هل أنت متأكد؟',
+          text: 'سيتم حذف العقد '+id+' نهائياً',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#F7941D',
+          cancelButtonColor: '#64748B',
+          confirmButtonText: 'نعم، احذف',
+          cancelButtonText: 'إلغاء'
+        }).then((result)=>{
+          if(result.isConfirmed){
+            const idx = contracts.findIndex(x=>x.id===id);
+            if(idx>-1) contracts.splice(idx,1);
+            renderTable();
+            Swal.fire({icon:'success',title:'تم الحذف بنجاح',timer:1500,showConfirmButton:false});
+          }
+        });
+      });
+    });
+  }
+
+  function openFormModal(contract){
+    const isEdit = !!contract;
+    const title = isEdit ? 'تعديل العقد' : 'إضافة عقد جديد';
+    const btnText = isEdit ? 'حفظ التعديلات' : 'إضافة';
+    const cid = contract ? contract.id : '';
+    const cproject = contract ? contract.project : '';
+    const cclient = contract ? contract.client : '';
+    const cbudget = contract ? contract.budget.replace(/,/g,'') : '';
+    const cstart = contract ? contract.start : '';
+    const cend = contract ? contract.end : '';
+    const ctype = contract ? contract.type : 'مقاولات';
+    const cstatus = contract ? contract.status : 'نشط';
+    const cdesc = contract ? contract.desc : '';
+
+    Swal.fire({
+      title: title,
+      html: '<form id="contractForm" style="text-align:right;direction:rtl">'
+        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:right">'
+        +'<div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">رقم العقد</label>'
+        +'<input id="cfId" class="swal2-input" style="width:100%;font-size:14px" value="'+cid+'" '+(isEdit?'readonly':'')+'></div>'
+        +'<div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">عنوان العقد</label>'
+        +'<input id="cfProject" class="swal2-input" style="width:100%;font-size:14px" value="'+cproject+'"></div>'
+        +'<div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">العميل</label>'
+        +'<input id="cfClient" class="swal2-input" style="width:100%;font-size:14px" value="'+cclient+'"></div>'
+        +'<div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">الميزانية (ر.س)</label>'
+        +'<input id="cfBudget" class="swal2-input" type="number" style="width:100%;font-size:14px" value="'+cbudget+'"></div>'
+        +'<div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">تاريخ البداية</label>'
+        +'<input id="cfStart" class="swal2-input" type="date" style="width:100%;font-size:14px" value="'+(cstart?cstart.replace(/\//g,'-'):'')+'"></div>'
+        +'<div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">تاريخ النهاية</label>'
+        +'<input id="cfEnd" class="swal2-input" type="date" style="width:100%;font-size:14px" value="'+(cend?cend.replace(/\//g,'-'):'')+'"></div>'
+        +'<div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">نوع العقد</label>'
+        +'<select id="cfType" class="swal2-input" style="width:100%;font-size:14px">'
+        +'<option value="مقاولات"'+(ctype==='مقاولات'?' selected':'')+'>مقاولات</option>'
+        +'<option value="توريد"'+(ctype==='توريد'?' selected':'')+'>توريد</option>'
+        +'<option value="خدمات"'+(ctype==='خدمات'?' selected':'')+'>خدمات</option>'
+        +'</select></div>'
+        +'<div><label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">الحالة</label>'
+        +'<select id="cfStatus" class="swal2-input" style="width:100%;font-size:14px">'
+        +'<option value="نشط"'+(cstatus==='نشط'?' selected':'')+'>نشط</option>'
+        +'<option value="منتهي"'+(cstatus==='منتهي'?' selected':'')+'>منتهي</option>'
+        +'<option value="معلق"'+(cstatus==='معلق'?' selected':'')+'>معلق</option>'
+        +'</select></div>'
+        +'</div>'
+        +'<div style="margin-top:10px;text-align:right"><label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">الوصف</label>'
+        +'<textarea id="cfDesc" class="swal2-textarea" style="width:100%;font-size:14px;min-height:70px">'+cdesc+'</textarea></div>'
+        +'</form>',
+      showCancelButton: true,
+      confirmButtonText: btnText,
+      cancelButtonText: 'إلغاء',
+      confirmButtonColor: '#F7941D',
+      cancelButtonColor: '#64748B',
+      width: 700,
+      preConfirm: function(){
+        const id = document.getElementById('cfId').value.trim();
+        const project = document.getElementById('cfProject').value.trim();
+        const client = document.getElementById('cfClient').value.trim();
+        const budget = document.getElementById('cfBudget').value.trim();
+        const start = document.getElementById('cfStart').value;
+        const end = document.getElementById('cfEnd').value;
+        const type = document.getElementById('cfType').value;
+        const status = document.getElementById('cfStatus').value;
+        const desc = document.getElementById('cfDesc').value.trim();
+        if(!id){ Swal.showValidationMessage('أدخل رقم العقد'); return false; }
+        if(!project){ Swal.showValidationMessage('أدخل عنوان العقد'); return false; }
+        if(!client){ Swal.showValidationMessage('أدخل اسم العميل'); return false; }
+        if(!budget){ Swal.showValidationMessage('أدخل الميزانية'); return false; }
+        return {id,project,client,budget,startDate:start,endDate:end,type,status,desc};
+      }
+    }).then((result)=>{
+      if(result.isConfirmed){
+        const d = result.value;
+        const fmtStart = d.startDate ? d.startDate.replace(/-/g,'/') : '';
+        const fmtEnd = d.endDate ? d.endDate.replace(/-/g,'/') : '';
+        const fmtBudget = parseInt(d.budget).toLocaleString();
+        if(isEdit){
+          const idx = contracts.findIndex(x=>x.id===contract.id);
+          if(idx>-1){
+            contracts[idx] = { id:d.id, project:d.project, client:d.client, budget:fmtBudget, start:fmtStart, end:fmtEnd, status:d.status, type:d.type, desc:d.desc };
+          }
+          Swal.fire({icon:'success',title:'تم تعديل العقد بنجاح',timer:1500,showConfirmButton:false});
+        } else {
+          contracts.unshift({ id:d.id, project:d.project, client:d.client, budget:fmtBudget, start:fmtStart, end:fmtEnd, status:d.status, type:d.type, desc:d.desc });
+          Swal.fire({icon:'success',title:'تم إضافة العقد بنجاح',timer:1500,showConfirmButton:false});
+        }
+        renderTable();
+      }
+    });
+  }
+
+  function exportCSV(){
+    const list = getFiltered();
+    let csv = '\uFEFFرقم العقد,عنوان العقد,العميل,الميزانية,تاريخ البداية,تاريخ النهاية,الحالة,نوع العقد,الوصف\n';
+    list.forEach(c=>{
+      csv+=[c.id,c.project,c.client,c.budget,c.start,c.end,c.status,c.type,c.desc].join(',')+'\n';
+    });
+    const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'contracts.csv';
+    a.click();
+  }
+
+  document.getElementById('btnAddContract').addEventListener('click', function(){
+    openFormModal(null);
+  });
+
+  document.getElementById('btnExportHeader').addEventListener('click', exportCSV);
+  document.getElementById('btnExportToolbar').addEventListener('click', exportCSV);
+
+  document.getElementById('btnFilterHeader').addEventListener('click', function(){
+    Swal.fire({
+      title: 'خيارات الفلتر',
+      html: '<div style="text-align:right;direction:rtl">'
+        +'<label style="font-size:13px;font-weight:600;display:block;margin-bottom:4px">الحالة</label>'
+        +'<select id="swalFilterStatus" class="swal2-input" style="width:100%;font-size:14px">'
+        +'<option value="">جميع الحالات</option>'
+        +'<option value="نشط">نشط</option>'
+        +'<option value="معلق">معلق</option>'
+        +'<option value="منتهي">منتهي</option>'
+        +'</select>'
+        +'<label style="font-size:13px;font-weight:600;display:block;margin:10px 0 4px">المشروع</label>'
+        +'<select id="swalFilterProject" class="swal2-input" style="width:100%;font-size:14px">'
+        +'<option value="">جميع المشاريع</option>'
+        +'<option value="برج المملكة">برج المملكة</option>'
+        +'<option value="مجمع الأعمال">مجمع الأعمال</option>'
+        +'<option value="مستشفى الملك">مستشفى الملك</option>'
+        +'</select>'
+        +'</div>',
+      showCancelButton: true,
+      confirmButtonText: 'تطبيق',
+      cancelButtonText: 'إلغاء',
+      confirmButtonColor: '#F7941D',
+      cancelButtonColor: '#64748B',
+      preConfirm: function(){
+        return {
+          status: document.getElementById('swalFilterStatus').value,
+          project: document.getElementById('swalFilterProject').value
+        };
+      }
+    }).then((result)=>{
+      if(result.isConfirmed){
+        document.getElementById('filterStatus').value = result.value.status;
+        document.getElementById('filterProject').value = result.value.project;
+        currentPage = 1;
+        renderTable();
+      }
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', function(){
+    currentPage = 1;
+    renderTable();
+  });
+  document.getElementById('filterStatus').addEventListener('change', function(){
+    currentPage = 1;
+    renderTable();
+  });
+  document.getElementById('filterProject').addEventListener('change', function(){
+    currentPage = 1;
+    renderTable();
+  });
+
+  document.getElementById('selectAll').addEventListener('change', function(){
+    document.querySelectorAll('.row-select').forEach(cb=>{ cb.checked = this.checked; });
+  });
+
+  renderTable();
+})();
+  </script>
+</body>
+</html>

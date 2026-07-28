@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المهام | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1>المهام</h1>
+            <p>إدارة وتتبع مهام المشروع</p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-outline" id="btnExport"><i class="fas fa-download"></i> تصدير</button>
+            <button class="btn btn-primary" id="btnAddTask"><i class="fas fa-plus"></i> إضافة مهمة</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotal">8</span>
+              <span class="stat-label">إجمالي المهام</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-success bg-opacity-10 text-success">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statCompleted">3</span>
+              <span class="stat-label">مكتملة</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+              <i class="fa-solid fa-spinner"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statInProgress">3</span>
+              <span class="stat-label">قيد التنفيذ</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="statLate">2</span>
+              <span class="stat-label">متأخرة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-toolbar">
+            <div class="table-toolbar-right">
+              <div class="table-search">
+                <input type="text" id="searchInput" placeholder="بحث في المهام...">
+                <i class="fas fa-search"></i>
+              </div>
+              <select class="table-filter" id="filterStatus">
+                <option value="">جميع الحالات</option>
+                <option value="قيد التنفيذ">قيد التنفيذ</option>
+                <option value="مكتملة">مكتملة</option>
+                <option value="معلقة">معلقة</option>
+                <option value="متأخرة">متأخرة</option>
+              </select>
+              <select class="table-filter" id="filterPriority">
+                <option value="">جميع الأولويات</option>
+                <option value="عالية">عالية</option>
+                <option value="متوسطة">متوسطة</option>
+                <option value="منخفضة">منخفضة</option>
+              </select>
+            </div>
+            <div class="table-toolbar-left">
+              <button class="btn btn-sm btn-outline bulk-action-btn" style="display: none;" id="bulkDelete">
+                <i class="fas fa-trash"></i> حذف المحدد
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 40px;"><input type="checkbox" class="select-all" id="selectAll"></th>
+                  <th>عنوان المهمة</th>
+                  <th>المشروع</th>
+                  <th>المسؤول</th>
+                  <th>الأولوية</th>
+                  <th>تاريخ الاستحقاق</th>
+                  <th>الحالة</th>
+                  <th style="width: 120px;">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="tasksBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <div class="table-info" id="tableInfo">عرض 1 إلى 8 من 8 مهمة</div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>initLayout('tasks', 'المهام');</script>
+  <script>
+  (function() {
+    const ROWS_PER_PAGE = 5;
+    let currentPage = 1;
+    let filteredTasks = [];
+
+    let tasks = [
+      {
+        id: 1, title: 'إعداد تقرير التقدم الشهري لمشروع الواحة', description: 'إعداد تقرير شامل يوضح التقدم الحاصل في مشروع الواحة خلال الشهر الحالي',
+        project: 'مشروع الواحة', assignee: 'عبدالله الشمري', priority: 'متوسطة',
+        dueDate: '25/07/2026', status: 'قيد التنفيذ', notes: 'يجب تسليم التقرير قبل نهاية الشهر'
+      },
+      {
+        id: 2, title: 'تركيب وحدات التكييف المركزي - الطابق الأول', description: 'تركيب وحدات التكييف المركزي في الطابق الأول من المبنى',
+        project: 'مشروع النخيل', assignee: 'محمد القحطاني', priority: 'عالية',
+        dueDate: '20/07/2026', status: 'مكتملة', notes: 'تم الانتهاء من التركيب بنجاح'
+      },
+      {
+        id: 3, title: 'مراجعة عقود الموردين والتحقق من الشروط', description: 'مراجعة جميع عقود الموردين والتحقق من مطابقة الشروط لمتطلبات المشروع',
+        project: 'مشروع الرياض الجديد', assignee: 'فهد الدوسري', priority: 'عالية',
+        dueDate: '28/07/2026', status: 'قيد التنفيذ', notes: ''
+      },
+      {
+        id: 4, title: 'تحديث جدول الكهرباء للمستودع الجديد', description: 'تحديث جدول التوصيلات الكهربائية للمستودع الجديد وفقاً للمخططات المعتمدة',
+        project: 'مشروع الواحة', assignee: 'خالد العنزي', priority: 'منخفضة',
+        dueDate: '30/07/2026', status: 'قيد التنفيذ', notes: ''
+      },
+      {
+        id: 5, title: 'إنجاز فحص الضوء للمبنى الإداري', description: 'إجراء فحص الإضاءة الشامل للمبنى الإداري والتأكد من مطابقة المعايير',
+        project: 'مشروع النخيل', assignee: 'سعود المطيري', priority: 'متوسطة',
+        dueDate: '15/07/2026', status: 'مكتملة', notes: 'تم الفحص والمعاينة بنجاح'
+      },
+      {
+        id: 6, title: 'إعداد ملف التخليص للشحنة القادمة', description: 'تجهيز ملف التخليص الجمركي للشحنة المكونة من المعدات والأدوات المستوردة',
+        project: 'مشروع الرياض الجديد', assignee: 'خالد العنزي', priority: 'عالية',
+        dueDate: '22/07/2026', status: 'متأخرة', notes: 'يجب تسليم الملف فوراً لتجنب التأخير في التخليص'
+      },
+      {
+        id: 7, title: 'مراجعة تكاليف المواد الإنشائية لشهر يونيو', description: 'مراجعة وتدقيق جميع تكاليف المواد الإنشائية المستخدمة خلال شهر يونيو',
+        project: 'مشروع الواحة', assignee: 'ناصر الحربي', priority: 'متوسطة',
+        dueDate: '20/07/2026', status: 'متأخرة', notes: 'تأخر بسبب عدم وصول بعض الفواتير'
+      },
+      {
+        id: 8, title: 'تقييم أداء فريق الموقع للربع الثاني', description: 'إجراء تقييم شامل لأداء جميع أعضاء فريق الموقع خلال الربع الثاني',
+        project: 'الموارد البشرية', assignee: 'محمد العتيبي', priority: 'منخفضة',
+        dueDate: '10/07/2026', status: 'مكتملة', notes: 'تم التقييم وأُرسلت النتائج للمدير'
+      }
+    ];
+
+    let nextId = 9;
+
+    const projects = ['مشروع الواحة', 'مشروع النخيل', 'مشروع الرياض الجديد', 'الموارد البشرية'];
+    const assignees = ['عبدالله الشمري', 'محمد القحطاني', 'فهد الدوسري', 'خالد العنزي', 'سعود المطيري', 'ناصر الحربي', 'محمد العتيبي'];
+
+    function getPriorityBadge(priority) {
+      const colors = { 'عالية': 'badge-danger', 'متوسطة': 'badge-warning', 'منخفضة': 'badge-success' };
+      return '<span class="badge ' + (colors[priority] || 'badge-neutral') + '">' + priority + '</span>';
+    }
+
+    function getStatusChip(status) {
+      const map = {
+        'قيد التنفيذ': 'info',
+        'مكتملة': 'active',
+        'معلقة': 'pending',
+        'متأخرة': 'inactive'
+      };
+      return '<span class="status-chip ' + (map[status] || 'info') + '"><span class="dot"></span>' + status + '</span>';
+    }
+
+    function updateStats() {
+      document.getElementById('statTotal').textContent = tasks.length;
+      document.getElementById('statCompleted').textContent = tasks.filter(t => t.status === 'مكتملة').length;
+      document.getElementById('statInProgress').textContent = tasks.filter(t => t.status === 'قيد التنفيذ').length;
+      document.getElementById('statLate').textContent = tasks.filter(t => t.status === 'متأخرة').length;
+    }
+
+    function getFilteredTasks() {
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('filterStatus').value;
+      const priorityFilter = document.getElementById('filterPriority').value;
+
+      return tasks.filter(t => {
+        const matchSearch = !search || t.title.includes(search) || t.project.includes(search) || t.assignee.includes(search);
+        const matchStatus = !statusFilter || t.status === statusFilter;
+        const matchPriority = !priorityFilter || t.priority === priorityFilter;
+        return matchSearch && matchStatus && matchPriority;
+      });
+    }
+
+    function renderTasks() {
+      filteredTasks = getFilteredTasks();
+      const totalPages = Math.max(1, Math.ceil(filteredTasks.length / ROWS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * ROWS_PER_PAGE;
+      const pageTasks = filteredTasks.slice(start, start + ROWS_PER_PAGE);
+
+      const tbody = document.getElementById('tasksBody');
+      if (pageTasks.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-state-icon"><i class="fas fa-list-check"></i></div><h3>لا توجد مهام</h3><p>لم يتم العثور على مهام تطابق البحث</p></div></td></tr>';
+      } else {
+        tbody.innerHTML = pageTasks.map(t => {
+          const isCompleted = t.status === 'مكتملة';
+          const titleClass = isCompleted ? 'text-decoration-line-through text-muted' : '';
+          return '<tr>' +
+            '<td><input type="checkbox" class="row-select" data-id="' + t.id + '"></td>' +
+            '<td><div style="font-weight: 600;" class="' + titleClass + '">' + t.title + '</div></td>' +
+            '<td><span class="badge bg-primary bg-opacity-10 text-primary">' + t.project + '</span></td>' +
+            '<td><div class="d-flex align-items-center gap-2"><div class="avatar-circle avatar-sm">' + t.assignee.charAt(0) + '</div><small>' + t.assignee + '</small></div></td>' +
+            '<td>' + getPriorityBadge(t.priority) + '</td>' +
+            '<td><i class="fa-solid fa-calendar ms-1 text-muted"></i>' + t.dueDate + '</td>' +
+            '<td>' + getStatusChip(t.status) + '</td>' +
+            '<td>' +
+              '<div class="dropdown">' +
+                '<button class="btn btn-ghost btn-icon btn-sm" data-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>' +
+                '<div class="dropdown-menu">' +
+                  '<a class="dropdown-item task-view" data-id="' + t.id + '"><i class="fas fa-eye"></i>عرض</a>' +
+                  '<a class="dropdown-item task-edit" data-id="' + t.id + '"><i class="fas fa-edit"></i>تعديل</a>' +
+                  '<div class="dropdown-divider"></div>' +
+                  '<a class="dropdown-item task-delete" data-id="' + t.id + '" style="color:var(--color-danger)"><i class="fas fa-trash"></i>حذف</a>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      document.getElementById('tableInfo').textContent = filteredTasks.length === 0
+        ? 'لا توجد نتائج'
+        : 'عرض ' + (start + 1) + ' إلى ' + Math.min(start + ROWS_PER_PAGE, filteredTasks.length) + ' من ' + filteredTasks.length + ' مهمة';
+
+      renderPagination(totalPages);
+      updateStats();
+      updateBulkBtn();
+      bindRowEvents();
+    }
+
+    function renderPagination(totalPages) {
+      const container = document.getElementById('pagination');
+      let html = '<button class="pagination-btn" id="prevPage" ' + (currentPage === 1 ? 'disabled' : '') + '><i class="fas fa-chevron-right"></i></button>';
+      for (let i = 1; i <= totalPages; i++) {
+        html += '<button class="pagination-btn page-btn' + (i === currentPage ? ' active' : '') + '" data-page="' + i + '">' + i + '</button>';
+      }
+      html += '<button class="pagination-btn" id="nextPage" ' + (currentPage === totalPages ? 'disabled' : '') + '><i class="fas fa-chevron-left"></i></button>';
+      container.innerHTML = html;
+
+      container.querySelectorAll('.page-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          currentPage = parseInt(this.dataset.page);
+          renderTasks();
+        });
+      });
+      const prevBtn = document.getElementById('prevPage');
+      const nextBtn = document.getElementById('nextPage');
+      if (prevBtn) prevBtn.addEventListener('click', function() { if (currentPage > 1) { currentPage--; renderTasks(); } });
+      if (nextBtn) nextBtn.addEventListener('click', function() { if (currentPage < totalPages) { currentPage++; renderTasks(); } });
+    }
+
+    function updateBulkBtn() {
+      const checked = document.querySelectorAll('.row-select:checked').length;
+      document.getElementById('bulkDelete').style.display = checked > 0 ? 'inline-flex' : 'none';
+    }
+
+    function bindRowEvents() {
+      document.querySelectorAll('.task-view').forEach(el => {
+        el.addEventListener('click', function() {
+          viewTask(parseInt(this.dataset.id));
+        });
+      });
+      document.querySelectorAll('.task-edit').forEach(el => {
+        el.addEventListener('click', function() {
+          openTaskModal(parseInt(this.dataset.id));
+        });
+      });
+      document.querySelectorAll('.task-delete').forEach(el => {
+        el.addEventListener('click', function() {
+          deleteTask(parseInt(this.dataset.id));
+        });
+      });
+      document.querySelectorAll('.row-select').forEach(cb => {
+        cb.addEventListener('change', updateBulkBtn);
+      });
+    }
+
+    function getTaskFormHTML(task) {
+      const t = task || {};
+      const projectOptions = projects.map(p => '<option value="' + p + '"' + (t.project === p ? ' selected' : '') + '>' + p + '</option>').join('');
+      const assigneeOptions = assignees.map(a => '<option value="' + a + '"' + (t.assignee === a ? ' selected' : '') + '>' + a + '</option>').join('');
+
+      return '<div style="text-align: right; direction: rtl;">' +
+        '<div class="form-group"><label class="form-label">عنوان المهمة <span class="required">*</span></label>' +
+          '<input id="swalTitle" class="swal2-input" style="width:100%;font-size:14px;" placeholder="أدخل عنوان المهمة" value="' + (t.title || '') + '"></div>' +
+        '<div class="form-group"><label class="form-label">الوصف</label>' +
+          '<textarea id="swalDesc" class="swal2-textarea" style="width:100%;font-size:14px;min-height:70px;" placeholder="أدخل وصف المهمة">' + (t.description || '') + '</textarea></div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
+          '<div class="form-group"><label class="form-label">المشروع المرتبط</label>' +
+            '<select id="swalProject" class="swal2-select" style="width:100%;font-size:14px;">' + projectOptions + '</select></div>' +
+          '<div class="form-group"><label class="form-label">المسؤول</label>' +
+            '<select id="swalAssignee" class="swal2-select" style="width:100%;font-size:14px;">' + assigneeOptions + '</select></div>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
+          '<div class="form-group"><label class="form-label">الأولوية</label>' +
+            '<select id="swalPriority" class="swal2-select" style="width:100%;font-size:14px;">' +
+              '<option value="عالية"' + (t.priority === 'عالية' ? ' selected' : '') + '>عالية</option>' +
+              '<option value="متوسطة"' + (t.priority === 'متوسطة' ? ' selected' : '') + '>متوسطة</option>' +
+              '<option value="منخفضة"' + (t.priority === 'منخفضة' ? ' selected' : '') + '>منخفضة</option>' +
+            '</select></div>' +
+          '<div class="form-group"><label class="form-label">تاريخ الاستحقاق</label>' +
+            '<input id="swalDueDate" class="swal2-input" style="width:100%;font-size:14px;" type="date" value="' + (t.dueDate ? t.dueDate.split('/').reverse().join('-') : '') + '"></div>' +
+        '</div>' +
+        '<div class="form-group"><label class="form-label">الحالة</label>' +
+          '<select id="swalStatus" class="swal2-select" style="width:100%;font-size:14px;">' +
+            '<option value="قيد التنفيذ"' + (t.status === 'قيد التنفيذ' ? ' selected' : '') + '>قيد التنفيذ</option>' +
+            '<option value="مكتملة"' + (t.status === 'مكتملة' ? ' selected' : '') + '>مكتملة</option>' +
+            '<option value="معلقة"' + (t.status === 'معلقة' ? ' selected' : '') + '>معلقة</option>' +
+            '<option value="متأخرة"' + (t.status === 'متأخرة' ? ' selected' : '') + '>متأخرة</option>' +
+          '</select></div>' +
+        '<div class="form-group"><label class="form-label">الملاحظات</label>' +
+          '<textarea id="swalNotes" class="swal2-textarea" style="width:100%;font-size:14px;min-height:60px;" placeholder="أدخل أي ملاحظات">' + (t.notes || '') + '</textarea></div>' +
+      '</div>';
+    }
+
+    function openTaskModal(editId) {
+      const task = editId ? tasks.find(t => t.id === editId) : null;
+      const isEdit = !!task;
+
+      Swal.fire({
+        title: isEdit ? 'تعديل المهمة' : 'إضافة مهمة جديدة',
+        html: getTaskFormHTML(task),
+        showCancelButton: true,
+        confirmButtonText: isEdit ? 'حفظ التعديلات' : 'إضافة',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#F7941D',
+        cancelButtonColor: '#64748B',
+        width: '650px',
+        customClass: { popup: 'swal-wide' },
+        preConfirm: function() {
+          var title = Swal.getPopup().querySelector('#swalTitle').value.trim();
+          if (!title) {
+            Swal.showValidationMessage('عنوان المهمة مطلوب');
+            return false;
+          }
+          var rawDate = Swal.getPopup().querySelector('#swalDueDate').value;
+          var formattedDate = '';
+          if (rawDate) {
+            var parts = rawDate.split('-');
+            formattedDate = parts[2] + '/' + parts[1] + '/' + parts[0];
+          }
+          return {
+            title: title,
+            description: Swal.getPopup().querySelector('#swalDesc').value,
+            project: Swal.getPopup().querySelector('#swalProject').value,
+            assignee: Swal.getPopup().querySelector('#swalAssignee').value,
+            priority: Swal.getPopup().querySelector('#swalPriority').value,
+            dueDate: formattedDate,
+            status: Swal.getPopup().querySelector('#swalStatus').value,
+            notes: Swal.getPopup().querySelector('#swalNotes').value
+          };
+        }
+      }).then(function(result) {
+        if (result.isConfirmed) {
+          if (isEdit) {
+            task.title = result.value.title;
+            task.description = result.value.description;
+            task.project = result.value.project;
+            task.assignee = result.value.assignee;
+            task.priority = result.value.priority;
+            task.dueDate = result.value.dueDate;
+            task.status = result.value.status;
+            task.notes = result.value.notes;
+            Swal.fire({ icon: 'success', title: 'تم التعديل بنجاح', timer: 1500, showConfirmButton: false, confirmButtonColor: '#F7941D' });
+          } else {
+            tasks.push({
+              id: nextId++,
+              title: result.value.title,
+              description: result.value.description,
+              project: result.value.project,
+              assignee: result.value.assignee,
+              priority: result.value.priority,
+              dueDate: result.value.dueDate,
+              status: result.value.status,
+              notes: result.value.notes
+            });
+            Swal.fire({ icon: 'success', title: 'تمت الإضافة بنجاح', timer: 1500, showConfirmButton: false, confirmButtonColor: '#F7941D' });
+          }
+          renderTasks();
+        }
+      });
+    }
+
+    function viewTask(id) {
+      var t = tasks.find(task => task.id === id);
+      if (!t) return;
+
+      var html = '<div style="text-align:right;direction:rtl;line-height:2.2;">' +
+        '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0;"><strong>العنوان:</strong><span>' + t.title + '</span></div>' +
+        '<div style="border-bottom:1px solid #eee;padding:6px 0;"><strong>الوصف:</strong><div style="color:#64748B;margin-top:4px;">' + (t.description || '-') + '</div></div>' +
+        '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0;"><strong>المشروع:</strong><span>' + t.project + '</span></div>' +
+        '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0;"><strong>المسؤول:</strong><span>' + t.assignee + '</span></div>' +
+        '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0;"><strong>الأولوية:</strong><span>' + getPriorityBadge(t.priority) + '</span></div>' +
+        '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0;"><strong>تاريخ الاستحقاق:</strong><span>' + t.dueDate + '</span></div>' +
+        '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0;"><strong>الحالة:</strong><span>' + getStatusChip(t.status) + '</span></div>' +
+        '<div style="padding:6px 0;"><strong>الملاحظات:</strong><div style="color:#64748B;margin-top:4px;">' + (t.notes || '-') + '</div></div>' +
+      '</div>';
+
+      Swal.fire({
+        title: 'تفاصيل المهمة',
+        html: html,
+        confirmButtonText: 'إغلاق',
+        confirmButtonColor: '#F7941D',
+        width: '600px'
+      });
+    }
+
+    function deleteTask(id) {
+      var t = tasks.find(task => task.id === id);
+      if (!t) return;
+
+      Swal.fire({
+        title: 'هل أنت متأكد؟',
+        text: ' سيتم حذف المهمة "' + t.title + '" نهائياً',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#F7941D',
+        cancelButtonColor: '#64748B',
+        confirmButtonText: 'نعم، احذف',
+        cancelButtonText: 'إلغاء'
+      }).then(function(result) {
+        if (result.isConfirmed) {
+          tasks = tasks.filter(task => task.id !== id);
+          Swal.fire({ icon: 'success', title: 'تم الحذف بنجاح', timer: 1500, showConfirmButton: false, confirmButtonColor: '#F7941D' });
+          renderTasks();
+        }
+      });
+    }
+
+    function exportTasks() {
+      var csv = '\uFEFF' + 'العنوان,المشروع,المسؤول,الأولوية,تاريخ الاستحقاق,الحالة,الملاحظات\n';
+      tasks.forEach(function(t) {
+        csv += '"' + t.title + '","' + t.project + '","' + t.assignee + '","' + t.priority + '","' + t.dueDate + '","' + t.status + '","' + t.notes + '"\n';
+      });
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'المهام_' + new Date().toLocaleDateString('ar-SA') + '.csv';
+      link.click();
+      Swal.fire({ icon: 'success', title: 'تم التصدير بنجاح', timer: 1500, showConfirmButton: false, confirmButtonColor: '#F7941D' });
+    }
+
+    document.getElementById('btnAddTask').addEventListener('click', function() { openTaskModal(null); });
+
+    document.getElementById('btnExport').addEventListener('click', exportTasks);
+
+    document.getElementById('searchInput').addEventListener('input', function() { currentPage = 1; renderTasks(); });
+    document.getElementById('filterStatus').addEventListener('change', function() { currentPage = 1; renderTasks(); });
+    document.getElementById('filterPriority').addEventListener('change', function() { currentPage = 1; renderTasks(); });
+
+    document.getElementById('selectAll').addEventListener('change', function() {
+      var checked = this.checked;
+      document.querySelectorAll('.row-select').forEach(function(cb) { cb.checked = checked; });
+      updateBulkBtn();
+    });
+
+    document.getElementById('bulkDelete').addEventListener('click', function() {
+      var ids = [];
+      document.querySelectorAll('.row-select:checked').forEach(function(cb) { ids.push(parseInt(cb.dataset.id)); });
+      if (ids.length === 0) return;
+
+      Swal.fire({
+        title: 'هل أنت متأكد؟',
+        text: 'سيتم حذف ' + ids.length + ' مهمة',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#F7941D',
+        cancelButtonColor: '#64748B',
+        confirmButtonText: 'نعم، احذف المحدد',
+        cancelButtonText: 'إلغاء'
+      }).then(function(result) {
+        if (result.isConfirmed) {
+          tasks = tasks.filter(function(t) { return ids.indexOf(t.id) === -1; });
+          document.getElementById('selectAll').checked = false;
+          Swal.fire({ icon: 'success', title: 'تم الحذف بنجاح', timer: 1500, showConfirmButton: false, confirmButtonColor: '#F7941D' });
+          renderTasks();
+        }
+      });
+    });
+
+    renderTasks();
+  })();
+  </script>
+</body>
+</html>

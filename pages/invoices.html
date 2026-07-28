@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفواتير | UPC ERP</title>
+  <link rel="icon" href="../assets/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/variables.css" rel="stylesheet">
+  <link href="../css/layout.css" rel="stylesheet">
+  <link href="../css/components.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <aside class="app-sidebar"></aside>
+    <main class="app-main">
+      <header class="app-header"></header>
+      <div class="sidebar-overlay"></div>
+      <div class="app-content">
+        <div class="page-header">
+          <div class="page-header-right">
+            <h1 class="page-title">الفواتير</h1>
+            <p class="page-subtitle">إدارة الفواتير الصادرة والواردة</p>
+          </div>
+          <div class="page-header-left">
+            <button class="btn btn-primary" id="btn-add-invoice"><i class="fas fa-plus"></i> إضافة فاتورة</button>
+            <button class="btn btn-outline-secondary" id="btn-export"><i class="fas fa-download"></i> تصدير</button>
+            <button class="btn btn-outline-danger" id="btn-bulk-delete" style="display:none;"><i class="fas fa-trash"></i> حذف المحدد</button>
+          </div>
+        </div>
+
+        <div class="stats-grid stats-grid-4">
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;"><i class="fas fa-file-invoice-dollar"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-total">124</div>
+              <div class="stat-label">إجمالي الفواتير</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(34, 197, 94, 0.1); color: #22c55e;"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-paid">89</div>
+              <div class="stat-label">مدفوعة</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="fas fa-clock"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-pending">23</div>
+              <div class="stat-label">معلقة</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="stat-info">
+              <div class="stat-value" id="stat-overdue">12</div>
+              <div class="stat-label">متأخرة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-tabs">
+            <ul class="nav nav-tabs" id="status-tabs">
+              <li class="nav-item"><a class="nav-link active" href="#" data-filter="all">الكل (<span id="tab-all">124</span>)</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" data-filter="مدفوعة">مدفوعة (<span id="tab-paid">89</span>)</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" data-filter="معلقة">معلقة (<span id="tab-pending">23</span>)</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" data-filter="متأخرة">متأخرة (<span id="tab-overdue">12</span>)</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" data-filter="ملغاة">ملغاة (<span id="tab-cancelled">0</span>)</a></li>
+            </ul>
+          </div>
+          <div class="card-toolbar">
+            <div class="card-toolbar-search">
+              <i class="fas fa-search"></i>
+              <input type="text" id="search-input" placeholder="بحث في الفواتير...">
+            </div>
+            <div class="card-toolbar-filters">
+              <select class="form-select" id="filter-type">
+                <option value="">جميع أنواع الفواتير</option>
+                <option>فاتورة ضريبية</option>
+                <option>فاتورة مبدئية</option>
+                <option>إشعار دائن</option>
+              </select>
+              <select class="form-select" id="filter-project">
+                <option value="">جميع المشاريع</option>
+                <option>برج المملكة</option>
+                <option>مجمع الواحة</option>
+                <option>مشروع النور</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="select-all"></th>
+                  <th>رقم الفاتورة</th>
+                  <th>التاريخ</th>
+                  <th>العميل/المورد</th>
+                  <th>المشروع</th>
+                  <th>القيمة</th>
+                  <th>تاريخ الاستحقاق</th>
+                  <th>طريقة الدفع</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="invoices-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <div class="table-info" id="table-info">عرض 1-6 من 6 فواتير</div>
+            <nav class="table-pagination">
+              <ul class="pagination mb-0" id="pagination"></ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+  <script>initLayout('invoices', 'الفواتير');</script>
+  <script>
+(function(){
+  const confirmColor = '#F7941D';
+  const rowsPerPage = 6;
+  let currentPage = 1;
+  let currentTabFilter = 'all';
+  let invoices = [
+    { id:'INV-2026-0089', date:'10/07/2026', party:'شركة المقاولات العامة', project:'برج المملكة', amount:275000, dueDate:'10/08/2026', status:'مدفوعة', payment:'نقدي', type:'فاتورة ضريبية', desc:'فواتير مواد بناء' },
+    { id:'INV-2026-0090', date:'12/07/2026', party:'مؤسسة الأمل للتجارة', project:'مجمع الواحة', amount:142800, dueDate:'12/08/2026', status:'معلقة', payment:'تحويل', type:'فاتورة ضريبية', desc:'توريد مواد كهربائية' },
+    { id:'INV-2026-0091', date:'15/07/2026', party:'شركة الإنشاءات الحديثة', project:'برج المملكة', amount:530000, dueDate:'15/08/2026', status:'مدفوعة', payment:'شيك', type:'فاتورة مبدئية', desc:'أعمال تشطيب' },
+    { id:'INV-2026-0092', date:'18/07/2026', party:'مؤسسة الرمال والأسمنت', project:'مشروع النور', amount:87500, dueDate:'01/07/2026', status:'متأخرة', payment:'نقدي', type:'فاتورة ضريبية', desc:'توريد أسمنت' },
+    { id:'INV-2026-0093', date:'20/07/2026', party:'شركة الكهرباء المتخصصة', project:'مجمع الواحة', amount:198600, dueDate:'20/08/2026', status:'معلقة', payment:'تحويل', type:'إشعار دائن', desc:'أعمال كهرباء' },
+    { id:'INV-2026-0094', date:'23/07/2026', party:'شركة السبك والألمنيوم', project:'برج المملكة', amount:345200, dueDate:'23/08/2026', status:'مدفوعة', payment:'شيك', type:'فاتورة ضريبية', desc:'ألمنيوم ونوافذ' },
+    { id:'INV-2026-0095', date:'24/07/2026', party:'مؤسسة الدهانات الحديثة', project:'مشروع النور', amount:65000, dueDate:'24/08/2026', status:'مدفوعة', payment:'نقدي', type:'فاتورة ضريبية', desc:'دهانات ديكورية' },
+    { id:'INV-2026-0096', date:'25/07/2026', party:'شركة التكييف المركزية', project:'مجمع الواحة', amount:420000, dueDate:'25/08/2026', status:'معلقة', payment:'شيك', type:'فاتورة مبدئية', desc:'تكييف مركزي' },
+    { id:'INV-2026-0097', date:'25/07/2026', party:'شركة المقاولات العامة', project:'برج المملكة', amount:150000, dueDate:'15/06/2026', status:'متأخرة', payment:'تحويل', type:'فاتورة ضريبية', desc:'أعمال هيكلية' },
+    { id:'INV-2026-0098', date:'26/07/2026', party:'مؤسسة الأمل للتجارة', project:'مشروع النور', amount:93500, dueDate:'26/08/2026', status:'مدفوعة', payment:'نقدي', type:'إشعار دائن', desc:'مواد تنظيف' },
+    { id:'INV-2026-0099', date:'26/07/2026', party:'شركة الإنشاءات الحديثة', project:'مجمع الواحة', amount:280000, dueDate:'20/06/2026', status:'متأخرة', payment:'شيك', type:'فاتورة ضريبية', desc:'أعمال خرسانية' },
+    { id:'INV-2026-0100', date:'27/07/2026', party:'مؤسسة الرمال والأسمنت', project:'برج المملكة', amount:110000, dueDate:'27/08/2026', status:'مدفوعة', payment:'تحويل', type:'فاتورة مبدئية', desc:'رمل وحصى' },
+    { id:'INV-2026-0101', date:'27/07/2026', party:'شركة الكهرباء المتخصصة', project:'مشروع النور', amount:75000, dueDate:'27/08/2026', status:'مدفوعة', payment:'نقدي', type:'فاتورة ضريبية', desc:'أسلاك كهربائية' },
+    { id:'INV-2026-0102', date:'27/07/2026', party:'شركة السبك والألمنيوم', project:'مجمع الواحة', amount:210000, dueDate:'27/08/2026', status:'معلقة', payment:'شيك', type:'فاتورة ضريبية', desc:'نوافذ ألمنيوم' },
+  ];
+
+  function getFiltered(){
+    let list = invoices.slice();
+    if(currentTabFilter !== 'all') list = list.filter(i => i.status === currentTabFilter);
+    const q = document.getElementById('search-input').value.trim().toLowerCase();
+    if(q) list = list.filter(i => i.id.toLowerCase().includes(q) || i.party.toLowerCase().includes(q) || i.project.toLowerCase().includes(q));
+    const ft = document.getElementById('filter-type').value;
+    if(ft) list = list.filter(i => i.type === ft);
+    const fp = document.getElementById('filter-project').value;
+    if(fp) list = list.filter(i => i.project === fp);
+    return list;
+  }
+
+  function badgeClass(s){
+    return {'مدفوعة':'badge-success','معلقة':'badge-warning','متأخرة':'badge-danger','ملغاة':'badge-secondary'}[s]||'badge-secondary';
+  }
+
+  function updateStats(){
+    const all = invoices.filter(i=>i.status!=='ملغاة');
+    document.getElementById('stat-total').textContent = all.length;
+    document.getElementById('stat-paid').textContent = all.filter(i=>i.status==='مدفوعة').length;
+    document.getElementById('stat-pending').textContent = all.filter(i=>i.status==='معلقة').length;
+    document.getElementById('stat-overdue').textContent = all.filter(i=>i.status==='متأخرة').length;
+    document.getElementById('tab-all').textContent = all.length;
+    document.getElementById('tab-paid').textContent = all.filter(i=>i.status==='مدفوعة').length;
+    document.getElementById('tab-pending').textContent = all.filter(i=>i.status==='معلقة').length;
+    document.getElementById('tab-overdue').textContent = all.filter(i=>i.status==='متأخرة').length;
+    document.getElementById('tab-cancelled').textContent = all.filter(i=>i.status==='ملغاة').length;
+  }
+
+  function render(){
+    const filtered = getFiltered();
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total/rowsPerPage));
+    if(currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage-1)*rowsPerPage;
+    const pageData = filtered.slice(start, start+rowsPerPage);
+    const tbody = document.getElementById('invoices-tbody');
+    tbody.innerHTML = '';
+    pageData.forEach(inv => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="checkbox" class="row-check" data-id="${inv.id}"></td>
+        <td><strong>${inv.id}</strong></td>
+        <td>${inv.date}</td>
+        <td>${inv.party}</td>
+        <td>${inv.project}</td>
+        <td>${inv.amount.toLocaleString('ar-SA',{minimumFractionDigits:2})} ر.س</td>
+        <td>${inv.dueDate}</td>
+        <td>${inv.payment}</td>
+        <td><span class="badge ${badgeClass(inv.status)}">${inv.status}</span></td>
+        <td>
+          <div class="table-actions">
+            <button class="action-btn action-view" title="عرض" data-id="${inv.id}"><i class="fas fa-eye"></i></button>
+            <button class="action-btn action-edit" title="تعديل" data-id="${inv.id}"><i class="fas fa-pen"></i></button>
+            <button class="action-btn action-delete" title="حذف" data-id="${inv.id}"><i class="fas fa-trash"></i></button>
+          </div>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+    document.getElementById('table-info').textContent = total === 0 ? 'لا توجد نتائج' : `عرض ${start+1}-${Math.min(start+rowsPerPage,total)} من ${total} فاتورة`;
+    renderPagination(totalPages);
+    updateStats();
+    updateBulkBtn();
+  }
+
+  function renderPagination(totalPages){
+    const ul = document.getElementById('pagination');
+    ul.innerHTML = '';
+    const addBtn = (label,pg,disabled,active,icon) => {
+      const li = document.createElement('li');
+      li.className = 'page-item' + (disabled?' disabled':'') + (active?' active':'');
+      const a = document.createElement('a');
+      a.className = 'page-link';
+      a.href = '#';
+      a.innerHTML = icon ? `<i class="fas fa-${icon}"></i>` : label;
+      a.addEventListener('click', e => { e.preventDefault(); if(!disabled && !active){ currentPage=pg; render(); }});
+      li.appendChild(a);
+      ul.appendChild(li);
+    };
+    addBtn('','',currentPage===1,false,'chevron-right');
+    for(let i=1;i<=totalPages;i++){
+      if(totalPages>7 && i>3 && i<totalPages-1 && Math.abs(i-currentPage)>1){
+        if(ul.children[ul.children.length-1].textContent!=='...'){
+          const li=document.createElement('li');li.className='page-item';
+          const a=document.createElement('a');a.className='page-link';a.href='#';a.textContent='...';a.addEventListener('click',e=>e.preventDefault());
+          li.appendChild(a);ul.appendChild(li);
+        }
+        continue;
+      }
+      addBtn(i,i,false,currentPage===i);
+    }
+    addBtn('','',currentPage===totalPages,false,'chevron-left');
+  }
+
+  function updateBulkBtn(){
+    const checked = document.querySelectorAll('.row-check:checked').length;
+    document.getElementById('btn-bulk-delete').style.display = checked > 0 ? '' : 'none';
+  }
+
+  function getFormData(){
+    return {
+      number: document.getElementById('swal-number').value.trim(),
+      party: document.getElementById('swal-party').value.trim(),
+      project: document.getElementById('swal-project').value.trim(),
+      amount: document.getElementById('swal-amount').value.trim(),
+      date: document.getElementById('swal-date').value,
+      dueDate: document.getElementById('swal-dueDate').value,
+      status: document.getElementById('swal-status').value,
+      desc: document.getElementById('swal-desc').value.trim(),
+      payment: document.getElementById('swal-payment').value,
+    };
+  }
+
+  function swalFormHtml(inv){
+    return `
+    <div style="text-align:right">
+      <div class="mb-3"><label class="form-label fw-bold">رقم الفاتورة</label><input id="swal-number" class="swal2-input" style="width:100%;direction:rtl" value="${inv?inv.id:''}"></div>
+      <div class="mb-3"><label class="form-label fw-bold">العميل / المورد</label><input id="swal-party" class="swal2-input" style="width:100%;direction:rtl" value="${inv?inv.party:''}"></div>
+      <div class="mb-3"><label class="form-label fw-bold">المشروع</label><input id="swal-project" class="swal2-input" style="width:100%;direction:rtl" value="${inv?inv.project:''}"></div>
+      <div class="mb-3"><label class="form-label fw-bold">المبلغ (ر.س)</label><input id="swal-amount" type="number" class="swal2-input" style="width:100%;direction:rtl" value="${inv?inv.amount:''}"></div>
+      <div class="mb-3"><label class="form-label fw-bold">تاريخ الإصدار</label><input id="swal-date" type="date" class="swal2-input" style="width:100%;direction:rtl" value="${inv?inv.date.split('/').reverse().join('-'):''}"></div>
+      <div class="mb-3"><label class="form-label fw-bold">تاريخ الاستحقاق</label><input id="swal-dueDate" type="date" class="swal2-input" style="width:100%;direction:rtl" value="${inv?inv.dueDate.split('/').reverse().join('-'):''}"></div>
+      <div class="mb-3"><label class="form-label fw-bold">الحالة</label>
+        <select id="swal-status" class="swal2-select" style="width:100%">
+          <option value="مدفوعة" ${inv&&inv.status==='مدفوعة'?'selected':''}>مدفوعة</option>
+          <option value="معلقة" ${inv&&inv.status==='معلقة'?'selected':''}>معلقة</option>
+          <option value="متأخرة" ${inv&&inv.status==='متأخرة'?'selected':''}>متأخرة</option>
+          <option value="ملغاة" ${inv&&inv.status==='ملغاة'?'selected':''}>ملغاة</option>
+        </select>
+      </div>
+      <div class="mb-3"><label class="form-label fw-bold">طريقة الدفع</label>
+        <select id="swal-payment" class="swal2-select" style="width:100%">
+          <option value="نقدي" ${inv&&inv.payment==='نقدي'?'selected':''}>نقدي</option>
+          <option value="تحويل" ${inv&&inv.payment==='تحويل'?'selected':''}>تحويل</option>
+          <option value="شيك" ${inv&&inv.payment==='شيك'?'selected':''}>شيك</option>
+        </select>
+      </div>
+      <div class="mb-3"><label class="form-label fw-bold">الوصف</label><textarea id="swal-desc" class="swal2-textarea" style="width:100%;direction:rtl">${inv?inv.desc:''}</textarea></div>
+    </div>`;
+  }
+
+  function openAddModal(){
+    Swal.fire({
+      title: 'إضافة فاتورة جديدة',
+      html: swalFormHtml(null),
+      showCancelButton: true,
+      confirmButtonText: 'إضافة',
+      cancelButtonText: 'إلغاء',
+      confirmButtonColor: confirmColor,
+      width: '600px',
+      preConfirm: () => {
+        const d = getFormData();
+        if(!d.number || !d.party || !d.amount){ Swal.showValidationMessage('يرجى ملء الحقول المطلوبة'); return false; }
+        return d;
+      }
+    }).then(result => {
+      if(result.isConfirmed){
+        const d = result.value;
+        const fmtDate = v => { if(!v) return ''; const p=v.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; };
+        invoices.unshift({ id:d.number, date:fmtDate(d.date)||new Date().toLocaleDateString('en-GB'), party:d.party, project:d.project||'غير محدد', amount:Number(d.amount), dueDate:fmtDate(d.dueDate)||'', status:d.status, payment:d.payment, type:'فاتورة ضريبية', desc:d.desc });
+        render();
+        Swal.fire({ title:'تمت الإضافة', text:'تم إضافة الفاتورة بنجاح', icon:'success', confirmButtonColor: confirmColor });
+      }
+    });
+  }
+
+  function openEditModal(inv){
+    Swal.fire({
+      title: 'تعديل الفاتورة ' + inv.id,
+      html: swalFormHtml(inv),
+      showCancelButton: true,
+      confirmButtonText: 'حفظ التعديلات',
+      cancelButtonText: 'إلغاء',
+      confirmButtonColor: confirmColor,
+      width: '600px',
+      preConfirm: () => {
+        const d = getFormData();
+        if(!d.number || !d.party || !d.amount){ Swal.showValidationMessage('يرجى ملء الحقول المطلوبة'); return false; }
+        return d;
+      }
+    }).then(result => {
+      if(result.isConfirmed){
+        const d = result.value;
+        const idx = invoices.findIndex(i=>i.id===inv.id);
+        if(idx>-1){
+          const fmtDate = v => { if(!v) return ''; const p=v.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; };
+          invoices[idx] = { ...invoices[idx], id:d.number, date:fmtDate(d.date)||invoices[idx].date, party:d.party, project:d.project||invoices[idx].project, amount:Number(d.amount), dueDate:fmtDate(d.dueDate)||invoices[idx].dueDate, status:d.status, payment:d.payment, desc:d.desc };
+        }
+        render();
+        Swal.fire({ title:'تم التعديل', text:'تم تعديل الفاتورة بنجاح', icon:'success', confirmButtonColor: confirmColor });
+      }
+    });
+  }
+
+  function openViewModal(inv){
+    Swal.fire({
+      title: 'تفاصيل الفاتورة ' + inv.id,
+      html: `
+        <div style="text-align:right;font-size:14px;line-height:2.2">
+          <div><strong>رقم الفاتورة:</strong> ${inv.id}</div>
+          <div><strong>العميل/المورد:</strong> ${inv.party}</div>
+          <div><strong>المشروع:</strong> ${inv.project}</div>
+          <div><strong>المبلغ:</strong> ${inv.amount.toLocaleString('ar-SA',{minimumFractionDigits:2})} ر.س</div>
+          <div><strong>تاريخ الإصدار:</strong> ${inv.date}</div>
+          <div><strong>تاريخ الاستحقاق:</strong> ${inv.dueDate}</div>
+          <div><strong>الحالة:</strong> <span class="badge ${badgeClass(inv.status)}">${inv.status}</span></div>
+          <div><strong>طريقة الدفع:</strong> ${inv.payment}</div>
+          <div><strong>النوع:</strong> ${inv.type}</div>
+          <div><strong>الوصف:</strong> ${inv.desc}</div>
+        </div>`,
+      confirmButtonText: 'إغلاق',
+      confirmButtonColor: confirmColor,
+      width: '550px'
+    });
+  }
+
+  function deleteInvoice(id){
+    Swal.fire({
+      title: 'تأكيد الحذف',
+      text: 'هل أنت متأكد من حذف هذه الفاتورة؟ لا يمكن التراجع عن هذا الإجراء.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#6c757d',
+      confirmButtonText: 'نعم، احذف',
+      cancelButtonText: 'إلغاء'
+    }).then(result => {
+      if(result.isConfirmed){
+        invoices = invoices.filter(i=>i.id!==id);
+        render();
+        Swal.fire({ title:'تم الحذف', text:'تم حذف الفاتورة بنجاح', icon:'success', confirmButtonColor: confirmColor });
+      }
+    });
+  }
+
+  document.getElementById('btn-add-invoice').addEventListener('click', openAddModal);
+
+  document.getElementById('btn-export').addEventListener('click', function(){
+    Swal.fire({ title:'تم التصدير', text:'تم تصدير الفواتير بنجاح كملف CSV', icon:'success', confirmButtonColor: confirmColor });
+  });
+
+  document.getElementById('btn-bulk-delete').addEventListener('click', function(){
+    const checked = document.querySelectorAll('.row-check:checked');
+    const ids = Array.from(checked).map(c=>c.dataset.id);
+    if(ids.length===0) return;
+    Swal.fire({
+      title: 'حذف الفواتير المحددة',
+      text: `هل أنت متأكد من حذف ${ids.length} فاتورة؟`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#6c757d',
+      confirmButtonText: 'نعم، احذف الكل',
+      cancelButtonText: 'إلغاء'
+    }).then(result => {
+      if(result.isConfirmed){
+        invoices = invoices.filter(i=>!ids.includes(i.id));
+        render();
+        Swal.fire({ title:'تم الحذف', text:`تم حذف ${ids.length} فاتورة بنجاح`, icon:'success', confirmButtonColor: confirmColor });
+      }
+    });
+  });
+
+  document.getElementById('select-all').addEventListener('change', function(){
+    document.querySelectorAll('.row-check').forEach(c => c.checked = this.checked);
+    updateBulkBtn();
+  });
+
+  document.getElementById('invoices-tbody').addEventListener('click', function(e){
+    const viewBtn = e.target.closest('.action-view');
+    const editBtn = e.target.closest('.action-edit');
+    const delBtn = e.target.closest('.action-delete');
+    if(viewBtn){
+      const inv = invoices.find(i=>i.id===viewBtn.dataset.id);
+      if(inv) openViewModal(inv);
+    } else if(editBtn){
+      const inv = invoices.find(i=>i.id===editBtn.dataset.id);
+      if(inv) openEditModal(inv);
+    } else if(delBtn){
+      deleteInvoice(delBtn.dataset.id);
+    }
+  });
+
+  document.getElementById('invoices-tbody').addEventListener('change', function(e){
+    if(e.target.classList.contains('row-check')) updateBulkBtn();
+  });
+
+  document.getElementById('status-tabs').addEventListener('click', function(e){
+    e.preventDefault();
+    const link = e.target.closest('.nav-link');
+    if(!link) return;
+    this.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+    link.classList.add('active');
+    currentTabFilter = link.dataset.filter;
+    currentPage = 1;
+    render();
+  });
+
+  document.getElementById('search-input').addEventListener('input', function(){ currentPage=1; render(); });
+  document.getElementById('filter-type').addEventListener('change', function(){ currentPage=1; render(); });
+  document.getElementById('filter-project').addEventListener('change', function(){ currentPage=1; render(); });
+
+  render();
+})();
+  </script>
+</body>
+</html>
