@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<profile>
+ <version>LibreOffice v1</version>
+ <device>
+  <type>opencl</type>
+  <name>Intel(R) HD Graphics 620</name>
+  <driver>27.20.100.9664</driver>
+  <time>24224</time>
+  <errors>false</errors>
+ </device>
+ <device>
+  <type>opencl</type>
+  <name>Iceland</name>
+  <driver>3075.13</driver>
+  <time>102923</time>
+  <errors>false</errors>
+ </device>
+ <device>
+  <type>native</type>
+  <time>4333056</time>
+  <errors>false</errors>
+ </device>
+</profile>

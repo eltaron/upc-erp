@@ -1,0 +1,2801 @@
+{
+    "settings": {
+        "name": {
+            "ar": "شركة الترا بروجرس للمقاولات",
+            "en": "Ultra Progress Contracting"
+        },
+        "short": "UPC",
+        "tagline": {
+            "ar": "مقاولات عامة وأعمال كهروميكانيكية (MEP) وطاقة شمسية",
+            "en": "General Contracting, MEP & Solar Energy"
+        },
+        "about": {
+            "ar": "تأسست شركة الترا بروجرس للمقاولات (UPC) على خبرة عميقة وشغف بالتميز، لتكون شريكاً موثوقاً في تحويل الرؤى الطموحة إلى واقع. ملتزمون بالجودة والابتكار المستمر، ونترك بصمة مميزة في كل مشروع ننفذه، مقدمين حلولاً هندسية مستدامة وعالية الدقة في جميع أنحاء المملكة العربية السعودية.",
+            "en": "Founded on deep expertise and a passion for excellence, Ultra Progress Contracting (UPC) is a trusted partner in turning ambitious visions into reality. Committed to quality and continuous innovation, we leave a distinctive mark on every project we build, delivering sustainable, high-precision engineering solutions across the Kingdom of Saudi Arabia."
+        },
+        "vision": {
+            "ar": "أن نكون من الشركات الرائدة في قطاع المقاولات بالمملكة.",
+            "en": "To be one of the leading contracting companies in the Kingdom."
+        },
+        "mission": {
+            "ar": "تقديم حلول مبتكرة ومستدامة تضمن رضا العملاء.",
+            "en": "To deliver innovative and sustainable solutions ensuring client satisfaction."
+        },
+        "founded": "2024",
+        "phone": "+966 55 126 1510",
+        "whatsapp": "966551261510",
+        "email": "info@ultra-progress.com",
+        "email2": "Ultraprogress.contracting@gmail.com",
+        "website": "contracting.ultra-progress.com",
+        "address": {
+            "ar": "حي الجسر، مبنى 7518، الخبر 34714، المنطقة الشرقية، المملكة العربية السعودية",
+            "en": "Al Jisr Dist., Bldg 7518, Al Khobar 34714, Eastern Province, Saudi Arabia"
+        },
+        "shortAddress": "ECAA7518",
+        "crNumber": "7039320465",
+        "chamberNo": "1091352",
+        "license": "2051262355",
+        "mapEmbed": "https://www.google.com/maps?q=Al+Jisr+Al+Khobar&output=embed",
+        "social": {
+            "linkedin": "#",
+            "x": "#",
+            "instagram": "#",
+            "facebook": "#",
+            "youtube": ""
+        },
+        "stats": [
+            {
+                "key": "projects",
+                "value": 180,
+                "suffix": "+",
+                "label": {
+                    "ar": "مشروع منجز",
+                    "en": "Projects delivered"
+                }
+            },
+            {
+                "key": "clients",
+                "value": 60,
+                "suffix": "+",
+                "label": {
+                    "ar": "عميل وشريك",
+                    "en": "Clients & partners"
+                }
+            },
+            {
+                "key": "years",
+                "value": 10,
+                "suffix": "+",
+                "label": {
+                    "ar": "سنوات خبرة قيادية",
+                    "en": "Years of leadership experience"
+                }
+            },
+            {
+                "key": "mw",
+                "value": 20,
+                "suffix": "+",
+                "label": {
+                    "ar": "ميجاواط طاقة شمسية",
+                    "en": "MW solar installed"
+                }
+            }
+        ],
+        "hero": {
+            "eyebrow": {
+                "ar": "مقاولات عامة · MEP · طاقة شمسية",
+                "en": "General Contracting · MEP · Solar"
+            },
+            "title": {
+                "ar": "نبني *التميز*\nبدقة هندسية\nفي كل مشروع",
+                "en": "Building *Excellence*\nwith engineering\nprecision"
+            },
+            "text": {
+                "ar": "نجمع بين الخبرة العميقة والشغف بالتميز لتحويل الرؤى الطموحة إلى واقع — من المقاولات العامة وأعمال الكهرباء والميكانيكا إلى حلول الطاقة الشمسية في جميع أنحاء المملكة.",
+                "en": "We combine deep expertise with a passion for excellence to turn ambitious visions into reality — from general contracting and MEP works to solar energy solutions across the Kingdom."
+            },
+            "image": "assets/img/brochure/towers-b.jpg",
+            "image2": "assets/img/projects/shubaily-mall/01.jpg"
+        },
+        "marquee": {
+            "ar": [
+                "مقاولات عامة",
+                "أعمال كهربائية",
+                "تكييف وتهوية HVAC",
+                "مكافحة الحريق",
+                "طاقة شمسية",
+                "إدارة مشاريع",
+                "تشطيبات داخلية",
+                "صيانة وترميم"
+            ],
+            "en": [
+                "General Contracting",
+                "Electrical Works",
+                "HVAC Systems",
+                "Fire Fighting",
+                "Solar Energy",
+                "Project Management",
+                "Interior Finishing",
+                "Maintenance & Renovation"
+            ]
+        },
+        "badges": [
+            {
+                "icon": "fa-solid fa-flag",
+                "text": "Vision 2030"
+            },
+            {
+                "icon": "fa-solid fa-certificate",
+                "text": "ISO 9001 · 14001 · 45001"
+            }
+        ],
+        "seo": {
+            "title": {
+                "ar": "الترا بروجرس للمقاولات | UPC",
+                "en": "Ultra Progress Contracting | UPC"
+            },
+            "description": {
+                "ar": "شركة سعودية للمقاولات العامة وأعمال MEP والطاقة الشمسية في الخبر، المنطقة الشرقية.",
+                "en": "Saudi general contracting, MEP and solar energy company based in Al Khobar, Eastern Province."
+            }
+        }
+    },
+    "values": [
+        {
+            "icon": "fa-solid fa-helmet-safety",
+            "title": {
+                "ar": "السلامة أولاً",
+                "en": "Safety First"
+            },
+            "text": {
+                "ar": "بيئة عمل آمنة وفق أعلى معايير الصحة والسلامة المهنية ISO 45001.",
+                "en": "A safe workplace under the highest occupational health & safety standards (ISO 45001)."
+            }
+        },
+        {
+            "icon": "fa-solid fa-medal",
+            "title": {
+                "ar": "التركيز على الجودة",
+                "en": "Focus on Quality"
+            },
+            "text": {
+                "ar": "نظام إدارة جودة معتمد ISO 9001 ومواد عالية الجودة في كل مرحلة.",
+                "en": "Certified ISO 9001 quality management and high-quality materials at every stage."
+            }
+        },
+        {
+            "icon": "fa-solid fa-people-group",
+            "title": {
+                "ar": "فريق عمل قوي",
+                "en": "Strong Teamwork"
+            },
+            "text": {
+                "ar": "مهندسون وفنيون ذوو خبرة يعملون بتناغم لتحقيق أهداف المشروع.",
+                "en": "Experienced engineers and technicians working in harmony toward project goals."
+            }
+        },
+        {
+            "icon": "fa-solid fa-handshake",
+            "title": {
+                "ar": "الالتزام",
+                "en": "Commitment"
+            },
+            "text": {
+                "ar": "نلتزم بالجداول الزمنية والميزانيات المتفق عليها مع عملائنا.",
+                "en": "We commit to the timelines and budgets agreed with our clients."
+            }
+        },
+        {
+            "icon": "fa-solid fa-chart-line",
+            "title": {
+                "ar": "مبنيون لتحقيق النتائج",
+                "en": "Built for Results"
+            },
+            "text": {
+                "ar": "تقدم مستمر كل يوم وتسليم في الوقت المحدد.",
+                "en": "Progress every day and on-time delivery."
+            }
+        },
+        {
+            "icon": "fa-solid fa-leaf",
+            "title": {
+                "ar": "الاستدامة",
+                "en": "Sustainability"
+            },
+            "text": {
+                "ar": "حلول موفّرة للطاقة ونظام إدارة بيئية معتمد ISO 14001.",
+                "en": "Energy-efficient solutions and certified ISO 14001 environmental management."
+            }
+        }
+    ],
+    "whyUs": [
+        {
+            "ar": "فريق هندسي ذو خبرة",
+            "en": "Experienced engineering team"
+        },
+        {
+            "ar": "الالتزام بالمعايير الدولية",
+            "en": "International standards compliance"
+        },
+        {
+            "ar": "مواد عالية الجودة",
+            "en": "High quality materials"
+        },
+        {
+            "ar": "حلول فعّالة التكلفة ومستدامة",
+            "en": "Cost-effective & sustainable solutions"
+        },
+        {
+            "ar": "تسليم المشاريع في الوقت المحدد",
+            "en": "On-time project delivery"
+        },
+        {
+            "ar": "دعم وصيانة ما بعد التسليم",
+            "en": "After-sales support & maintenance"
+        }
+    ],
+    "timeline": [
+        {
+            "year": "2014+",
+            "title": {
+                "ar": "خبرة الفريق القيادي",
+                "en": "Leadership experience"
+            },
+            "text": {
+                "ar": "نفّذ فريقنا القيادي مشاريع كبرى قبل التأسيس: فلل رتال (178 و76 فيلا)، مباني نيوم، فنادق خشمان الدوسري، وبرج سيف.",
+                "en": "Our leadership executed major projects before establishment: Retal villas (178 & 76), NEOM buildings, Khushman Al-Dosary hotels and Saif Tower."
+            }
+        },
+        {
+            "year": "2024",
+            "title": {
+                "ar": "تأسيس UPC",
+                "en": "UPC founded"
+            },
+            "text": {
+                "ar": "تأسيس الشركة في الخبر بالمنطقة الشرقية متخصصة في المقاولات العامة وأعمال MEP.",
+                "en": "Company established in Al Khobar, Eastern Province, specialising in general contracting and MEP."
+            }
+        },
+        {
+            "year": "2025",
+            "title": {
+                "ar": "الاعتمادات والشهادات",
+                "en": "Accreditations"
+            },
+            "text": {
+                "ar": "السجل التجاري، عضوية غرفة الشرقية، وشهادات ISO 9001 و14001 و45001.",
+                "en": "Commercial registration, Asharqia Chamber membership and ISO 9001, 14001 & 45001 certifications."
+            }
+        },
+        {
+            "year": "2026",
+            "title": {
+                "ar": "مشاريع معالم",
+                "en": "Landmark projects"
+            },
+            "text": {
+                "ar": "المشاركة في جزيرة أجدان، أجيال مول، مدارس أرامكو السعودية، ومشاريع الطاقة الشمسية.",
+                "en": "Taking part in Ajdan Island, Ajyal Mall, Saudi Aramco schools and solar energy projects."
+            }
+        }
+    ],
+    "services": [
+        {
+            "id": "general-contracting",
+            "icon": "fa-solid fa-building",
+            "image": "assets/img/projects/mamdouh-villa/05.jpg",
+            "title": {
+                "ar": "المقاولات العامة",
+                "en": "General Contracting"
+            },
+            "text": {
+                "ar": "تنفيذ متكامل للمشاريع السكنية والتجارية والصناعية بحرفية عالية ورقابة صارمة على الجودة.",
+                "en": "End-to-end execution of residential, commercial and industrial projects with superior craftsmanship."
+            },
+            "items": {
+                "ar": [
+                    "الأعمال الإنشائية والخرسانية",
+                    "أعمال البلوك والمباني",
+                    "الأعمال المدنية والبنية التحتية",
+                    "التسليم على المفتاح"
+                ],
+                "en": [
+                    "Structural & concrete works",
+                    "Block & masonry works",
+                    "Civil & infrastructure works",
+                    "Turnkey delivery"
+                ]
+            }
+        },
+        {
+            "id": "mep",
+            "icon": "fa-solid fa-gears",
+            "image": "assets/img/projects/imi-industrial/03.jpg",
+            "title": {
+                "ar": "أعمال الكهروميكانيك MEP",
+                "en": "MEP Works"
+            },
+            "text": {
+                "ar": "أنظمة الكهرباء والميكانيكا والسباكة لجميع أنواع المشاريع بدقة وموثوقية.",
+                "en": "Mechanical, electrical and plumbing systems for every project type with precision and reliability."
+            },
+            "items": {
+                "ar": [
+                    "التكييف والتهوية HVAC (VRF / DX / Chillers)",
+                    "مكافحة الحريق وأنظمة الإطفاء",
+                    "السباكة وشبكات الصرف",
+                    "توزيع الطاقة والمحولات",
+                    "التيار الخفيف وشبكات الاتصالات",
+                    "المنازل الذكية والأتمتة"
+                ],
+                "en": [
+                    "HVAC (VRF / DX / Chillers)",
+                    "Fire fighting & suppression systems",
+                    "Plumbing & drainage networks",
+                    "Power distribution & transformers",
+                    "Low current & communication networks",
+                    "Smart home & automation"
+                ]
+            }
+        },
+        {
+            "id": "solar",
+            "icon": "fa-solid fa-solar-panel",
+            "image": "assets/img/brochure/solar-sunset.jpg",
+            "title": {
+                "ar": "الطاقة الشمسية",
+                "en": "Solar Energy"
+            },
+            "text": {
+                "ar": "نصمم ونورد ونركّب ونصون أنظمة الطاقة الشمسية لخفض تكاليف الطاقة والبصمة الكربونية.",
+                "en": "We design, supply, install and maintain solar systems that cut energy costs and carbon footprint."
+            },
+            "items": {
+                "ar": [
+                    "أنظمة PV متصلة ومنفصلة وهجينة",
+                    "تخزين الطاقة بالبطاريات",
+                    "التشغيل والصيانة ومراقبة الأداء",
+                    "الاستشارات ودراسات الجدوى"
+                ],
+                "en": [
+                    "Grid-tied, off-grid & hybrid PV",
+                    "Battery energy storage",
+                    "Operation, maintenance & monitoring",
+                    "Consultancy & feasibility studies"
+                ]
+            }
+        },
+        {
+            "id": "project-management",
+            "icon": "fa-solid fa-list-check",
+            "image": "assets/img/brochure/feat-site-1.jpg",
+            "title": {
+                "ar": "إدارة المشاريع",
+                "en": "Project Management"
+            },
+            "text": {
+                "ar": "إشراف دقيق يضمن الالتزام بالجداول الزمنية والميزانيات والتنسيق بين جميع الأطراف.",
+                "en": "Meticulous oversight ensuring timelines, budgets and coordination across all stakeholders."
+            },
+            "items": {
+                "ar": [
+                    "التخطيط والجدولة",
+                    "ضبط التكاليف",
+                    "إدارة الجودة والسلامة",
+                    "التقارير الدورية للعميل"
+                ],
+                "en": [
+                    "Planning & scheduling",
+                    "Cost control",
+                    "Quality & safety management",
+                    "Periodic client reporting"
+                ]
+            }
+        },
+        {
+            "id": "consultancy",
+            "icon": "fa-solid fa-compass-drafting",
+            "image": "assets/img/projects/hemm-building/02.jpg",
+            "title": {
+                "ar": "الاستشارات الهندسية",
+                "en": "Engineering Consultancy"
+            },
+            "text": {
+                "ar": "خدمات هندسية متخصصة للحفاظ على الأصول وتحسين الأداء التشغيلي.",
+                "en": "Specialised engineering services for asset preservation and operational performance."
+            },
+            "items": {
+                "ar": [
+                    "التصميم والمراجعة الفنية",
+                    "دراسات الأحمال",
+                    "العروض الفنية Submittals",
+                    "الإشراف الفني"
+                ],
+                "en": [
+                    "Design & technical review",
+                    "Load studies",
+                    "Technical submittals",
+                    "Technical supervision"
+                ]
+            }
+        },
+        {
+            "id": "interior",
+            "icon": "fa-solid fa-couch",
+            "image": "assets/img/projects/sky-hotel/04.jpg",
+            "title": {
+                "ar": "التصميم الداخلي والتشطيبات",
+                "en": "Interior Design & Finishing"
+            },
+            "text": {
+                "ar": "تصاميم مبتكرة وتشطيبات فاخرة تحوّل المساحات بأناقة ووظيفية.",
+                "en": "Innovative design and luxury finishing that transforms spaces."
+            },
+            "items": {
+                "ar": [
+                    "الأسقف والجبس",
+                    "الأرضيات والتكسيات",
+                    "الدهانات والديكورات",
+                    "الإنارة المعمارية"
+                ],
+                "en": [
+                    "Ceilings & gypsum",
+                    "Flooring & cladding",
+                    "Painting & décor",
+                    "Architectural lighting"
+                ]
+            }
+        },
+        {
+            "id": "maintenance",
+            "icon": "fa-solid fa-screwdriver-wrench",
+            "image": "assets/img/projects/conciled-hvac/02.jpg",
+            "title": {
+                "ar": "الصيانة والترميم",
+                "en": "Maintenance & Renovation"
+            },
+            "text": {
+                "ar": "عقود صيانة وتشغيل للأنظمة الكهروميكانيكية والمباني لضمان أفضل النتائج التشغيلية.",
+                "en": "Operation & maintenance contracts for MEP systems and buildings for the best operational outcomes."
+            },
+            "items": {
+                "ar": [
+                    "صيانة وتشغيل التشلرات",
+                    "صيانة دورية ووقائية",
+                    "ترميم وإعادة تأهيل",
+                    "دعم ما بعد التسليم"
+                ],
+                "en": [
+                    "Chiller O&M",
+                    "Periodic & preventive maintenance",
+                    "Renovation & rehabilitation",
+                    "After-handover support"
+                ]
+            }
+        }
+    ],
+    "categories": [
+        {
+            "id": "commercial",
+            "label": {
+                "ar": "تجاري",
+                "en": "Commercial"
+            }
+        },
+        {
+            "id": "hospitality",
+            "label": {
+                "ar": "فندقي",
+                "en": "Hospitality"
+            }
+        },
+        {
+            "id": "residential",
+            "label": {
+                "ar": "سكني",
+                "en": "Residential"
+            }
+        },
+        {
+            "id": "industrial",
+            "label": {
+                "ar": "صناعي",
+                "en": "Industrial"
+            }
+        },
+        {
+            "id": "government",
+            "label": {
+                "ar": "حكومي وتعليمي",
+                "en": "Government & Education"
+            }
+        },
+        {
+            "id": "mep",
+            "label": {
+                "ar": "أعمال MEP",
+                "en": "MEP Works"
+            }
+        }
+    ],
+    "projects": [
+        {
+            "id": "ajdan-island",
+            "featured": true,
+            "status": "ongoing",
+            "category": "commercial",
+            "year": "2026",
+            "title": {
+                "ar": "جزيرة أجدان",
+                "en": "Ajdan Island"
+            },
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "client": {
+                "ar": "أجدان",
+                "en": "Ajdan"
+            },
+            "scope": {
+                "ar": "أعمال إنشائية وطاقة شمسية",
+                "en": "Structural & solar works"
+            },
+            "desc": {
+                "ar": "نفخر بالمشاركة في مشروع جزيرة أجدان، التطوير المعلَم الذي يرسم مستقبل الخبر — من أعمال الأساسات والحفر إلى الأعمال الإنشائية وبناء البرج، وصولاً إلى حلول الطاقة الشمسية.",
+                "en": "Proud to be part of the Ajdan Island project, a landmark development shaping the future of Al Khobar — from foundations and earthworks to structural works and tower construction, through to solar solutions."
+            },
+            "cover": "assets/img/brochure/ajdan-island.jpg",
+            "images": [
+                "assets/img/brochure/ajdan-island.jpg",
+                "assets/img/brochure/solar-ajdan.jpg",
+                "assets/img/brochure/feat-ajdan-icon.jpg",
+                "assets/img/brochure/feat-ajdan-grid.jpg",
+                "assets/img/brochure/feat-ajdan-site.jpg"
+            ]
+        },
+        {
+            "id": "ajyal-mall",
+            "featured": true,
+            "status": "ongoing",
+            "category": "commercial",
+            "year": "2026",
+            "title": {
+                "ar": "أجيال مول",
+                "en": "Ajyal Mall"
+            },
+            "location": {
+                "ar": "الظهران",
+                "en": "Dhahran"
+            },
+            "client": {
+                "ar": "أجيال",
+                "en": "Ajyal"
+            },
+            "scope": {
+                "ar": "أنظمة MEP، أعمال ميكانيكية، بنية كهربائية",
+                "en": "MEP systems, mechanical works, electrical infrastructure"
+            },
+            "desc": {
+                "ar": "وجهة تجزئة متعددة الاستخدامات تشكّل مستقبل الظهران، صُممت لتوفير مساحات تجارية واسعة وبيئات تسوق مبتكرة.",
+                "en": "A landmark mixed-use retail destination shaping the future of Dhahran, designed to provide expansive commercial spaces and innovative shopping environments."
+            },
+            "cover": "assets/img/brochure/ajyal-render.jpg",
+            "images": [
+                "assets/img/brochure/ajyal-render.jpg",
+                "assets/img/brochure/ajyal-aerial.jpg",
+                "assets/img/brochure/ajyal-interior.jpg",
+                "assets/img/brochure/ajyal-site.jpg",
+                "assets/img/projects/ajyal-mall/01.jpg",
+                "assets/img/projects/ajyal-mall/02.jpg",
+                "assets/img/projects/ajyal-mall/03.jpg"
+            ]
+        },
+        {
+            "id": "shubaily-mall",
+            "featured": true,
+            "status": "completed",
+            "category": "commercial",
+            "title": {
+                "ar": "الشبيلي جراند مول",
+                "en": "Shubaily Grand Mall"
+            },
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "client": {
+                "ar": "الشبيلي",
+                "en": "Al Shubaily"
+            },
+            "scope": {
+                "ar": "بنية كهربائية عالية السعة",
+                "en": "High-capacity electrical infrastructure"
+            },
+            "desc": {
+                "ar": "معلم تجاري ضخم على الواجهة البحرية يجمع بين التصميم المعماري الكبير وبنية تحتية كهربائية معقدة عالية السعة.",
+                "en": "A massive waterfront commercial landmark combining grand architectural design with complex, high-capacity electrical infrastructure."
+            },
+            "cover": "assets/img/projects/shubaily-mall/01.jpg",
+            "images": [
+                "assets/img/brochure/shubaily-sea.jpg",
+                "assets/img/projects/shubaily-mall/01.jpg",
+                "assets/img/projects/shubaily-mall/02.jpg",
+                "assets/img/projects/shubaily-mall/03.jpg",
+                "assets/img/projects/shubaily-mall/04.jpg",
+                "assets/img/projects/shubaily-mall/05.jpg",
+                "assets/img/projects/shubaily-mall/06.jpg",
+                "assets/img/projects/shubaily-mall/07.jpg",
+                "assets/img/projects/shubaily-mall/08.jpg",
+                "assets/img/projects/shubaily-mall/09.jpg",
+                "assets/img/projects/shubaily-mall/10.jpg",
+                "assets/img/projects/shubaily-mall/11.jpg",
+                "assets/img/projects/shubaily-mall/12.jpg",
+                "assets/img/projects/shubaily-mall/13.jpg",
+                "assets/img/projects/shubaily-mall/14.jpg",
+                "assets/img/projects/shubaily-mall/15.jpg",
+                "assets/img/projects/shubaily-mall/16.jpg",
+                "assets/img/projects/shubaily-mall/17.jpg",
+                "assets/img/projects/shubaily-mall/18.jpg",
+                "assets/img/projects/shubaily-mall/19.jpg",
+                "assets/img/projects/shubaily-mall/20.jpg",
+                "assets/img/projects/shubaily-mall/21.jpg",
+                "assets/img/projects/shubaily-mall/22.jpg",
+                "assets/img/projects/shubaily-mall/23.jpg",
+                "assets/img/projects/shubaily-mall/24.jpg",
+                "assets/img/projects/shubaily-mall/25.jpg",
+                "assets/img/projects/shubaily-mall/26.jpg",
+                "assets/img/projects/shubaily-mall/27.jpg",
+                "assets/img/projects/shubaily-mall/28.jpg",
+                "assets/img/projects/shubaily-mall/29.jpg",
+                "assets/img/projects/shubaily-mall/30.jpg",
+                "assets/img/projects/shubaily-mall/31.jpg",
+                "assets/img/projects/shubaily-mall/32.jpg"
+            ],
+            "mep": {
+                "order": 6,
+                "kicker": {
+                    "ar": "معلم على الواجهة البحرية",
+                    "en": "Waterfront landmark"
+                },
+                "about": {
+                    "ar": "معلم تجاري ضخم على الواجهة البحرية بالخبر. نفّذنا بنية كهربائية عالية السعة: اللوحات الرئيسية والصواعد وحوامل الكابلات والتوزيع النهائي في أرجاء المول. اكتمل المشروع.",
+                    "en": "A major waterfront retail landmark in Al Khobar. We delivered high-capacity electrical infrastructure: main panels, risers, cable trays and final distribution across the mall. The project is complete."
+                },
+                "tags": [
+                    {
+                        "ar": "كهرباء",
+                        "en": "Electrical"
+                    },
+                    {
+                        "ar": "لوحات",
+                        "en": "Panels"
+                    },
+                    {
+                        "ar": "تجاري",
+                        "en": "Retail"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/shubaily-mall/01.jpg",
+                    "assets/img/projects/shubaily-mall/03.jpg",
+                    "assets/img/projects/shubaily-mall/25.jpg",
+                    "assets/img/projects/shubaily-mall/28.jpg"
+                ]
+            }
+        },
+        {
+            "id": "nobu-hotel",
+            "featured": true,
+            "status": "ongoing",
+            "category": "hospitality",
+            "title": {
+                "ar": "فندق نوبو",
+                "en": "Nobu Hotel"
+            },
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "client": {
+                "ar": "نوبو",
+                "en": "Nobu Hotels"
+            },
+            "scope": {
+                "ar": "أعمال MEP",
+                "en": "MEP works"
+            },
+            "desc": {
+                "ar": "ناطحة سحاب فندقية مرموقة قيد الإنشاء، ستصبح أيقونة معمارية حديثة للضيافة الفاخرة في المنطقة.",
+                "en": "A prestigious hospitality skyscraper under construction, set to become a modern architectural icon for luxury lodging in the region."
+            },
+            "cover": "assets/img/brochure/towers-b.jpg",
+            "images": [
+                "assets/img/brochure/towers-b.jpg",
+                "assets/img/projects/nobu-hotel/01.jpg",
+                "assets/img/projects/nobu-hotel/02.jpg"
+            ],
+            "mep": {
+                "order": 3,
+                "kicker": {
+                    "ar": "برج فندقي",
+                    "en": "Hospitality tower"
+                },
+                "about": {
+                    "ar": "ناطحة سحاب فندقية فاخرة في الخبر تطوّرها ريتال. ننفّذ أعمال MEP لمعلم معماري حديث للضيافة الفاخرة في المنطقة.",
+                    "en": "A luxury hospitality skyscraper in Al Khobar, developed by Retal. We deliver the MEP works for a modern landmark of high-end hospitality in the region."
+                },
+                "tags": [
+                    {
+                        "ar": "MEP",
+                        "en": "MEP"
+                    },
+                    {
+                        "ar": "أبراج",
+                        "en": "High-rise"
+                    },
+                    {
+                        "ar": "ضيافة",
+                        "en": "Hospitality"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/nobu-hotel/01.jpg",
+                    "assets/img/projects/nobu-hotel/02.jpg",
+                    "assets/img/brochure/towers-b.jpg"
+                ]
+            }
+        },
+        {
+            "id": "bayfront",
+            "featured": true,
+            "status": "ongoing",
+            "category": "mep",
+            "title": {
+                "ar": "باي فرونت — إنارة كورنيش الخبر",
+                "en": "Bayfront — Al Khobar Corniche Lighting"
+            },
+            "location": {
+                "ar": "الخبر — الكورنيش الشمالي",
+                "en": "Al Khobar — Northern Corniche"
+            },
+            "client": {
+                "ar": "أجدان للتطوير العقاري",
+                "en": "Ajdan Real Estate Development"
+            },
+            "scope": {
+                "ar": "أعمال الإنارة الخارجية والكهرباء",
+                "en": "External lighting & electrical works"
+            },
+            "desc": {
+                "ar": "تنفيذ أعمال الإنارة الخارجية لمشروع باي فرونت على كورنيش الخبر — الوجهة البحرية الترفيهية التي تطوّرها أجدان: تركيب أعمدة الإنارة وكشافات تنسيق الحدائق والممرات، وتمديد الكابلات وتوصيلها، مع الاختبار والتشغيل.",
+                "en": "External lighting works for Bayfront on the Al Khobar Corniche — the waterfront leisure destination developed by Ajdan: lighting poles, landscape and pathway spotlights, cabling and connections, testing and commissioning."
+            },
+            "year": "2026",
+            "cover": "assets/img/projects/bayfront/01.jpg",
+            "images": [
+                "assets/img/projects/bayfront/01.jpg",
+                "assets/img/projects/bayfront/02.jpg",
+                "assets/img/projects/bayfront/03.jpg",
+                "assets/img/projects/bayfront/04.jpg",
+                "assets/img/projects/bayfront/05.jpg",
+                "assets/img/projects/bayfront/06.jpg",
+                "assets/img/projects/bayfront/07.jpg",
+                "assets/img/projects/bayfront/08.jpg",
+                "assets/img/projects/bayfront/09.jpg",
+                "assets/img/projects/bayfront/10.jpg",
+                "assets/img/projects/bayfront/11.jpg",
+                "assets/img/projects/bayfront/12.jpg",
+                "assets/img/projects/bayfront/13.jpg",
+                "assets/img/projects/bayfront/14.jpg",
+                "assets/img/projects/bayfront/15.jpg",
+                "assets/img/projects/bayfront/16.jpg"
+            ],
+            "mep": {
+                "order": 1,
+                "kicker": {
+                    "ar": "إنارة الواجهة البحرية",
+                    "en": "Waterfront lighting"
+                },
+                "about": {
+                    "ar": "أعمال الإنارة الخارجية لمشروع باي فرونت على كورنيش الخبر، الوجهة البحرية التي تطوّرها أجدان. تشمل الأعمال تركيب أعمدة الإنارة وكشافات الحدائق والممرات، وتمديد الكابلات وتوصيلها، ثم الاختبار والتشغيل.",
+                    "en": "External lighting for Bayfront, the waterfront destination developed by Ajdan on the Al Khobar Corniche. The works cover lighting poles, landscape and pathway spotlights, cabling and connections, then testing and commissioning."
+                },
+                "tags": [
+                    {
+                        "ar": "إنارة",
+                        "en": "Lighting"
+                    },
+                    {
+                        "ar": "كهرباء",
+                        "en": "Electrical"
+                    },
+                    {
+                        "ar": "واجهة بحرية",
+                        "en": "Waterfront"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/bayfront/06.jpg",
+                    "assets/img/projects/bayfront/01.jpg",
+                    "assets/img/projects/bayfront/03.jpg",
+                    "assets/img/projects/bayfront/12.jpg"
+                ],
+                "title": {
+                    "ar": "باي فرونت — كورنيش الخبر",
+                    "en": "Bayfront — Al Khobar Corniche"
+                }
+            }
+        },
+        {
+            "id": "rcjy-villas",
+            "featured": false,
+            "status": "ongoing",
+            "category": "mep",
+            "title": {
+                "ar": "مشروع جبين بالجبيل — الهيئة الملكية · 200 فيلا",
+                "en": "Jabeen Jubail Project — Royal Commission · 200 Villas"
+            },
+            "location": {
+                "ar": "الجبيل الصناعية — الهيئة الملكية",
+                "en": "Jubail Industrial City — Royal Commission"
+            },
+            "client": {
+                "ar": "جبين / ريتال — شركة الإنشاء والتعمير",
+                "en": "Jabeen / Retal — Building Construction Co."
+            },
+            "scope": {
+                "ar": "أعمال كهروميكانيكية — كهرباء وسباكة",
+                "en": "Electromechanical works — electrical & plumbing"
+            },
+            "desc": {
+                "ar": "تنفيذ الأعمال الكهروميكانيكية — الكهرباء والسباكة — لعدد 200 فيلا سكنية ضمن مشروع جبين بمدينة الجبيل الصناعية (الهيئة الملكية للجبيل وينبع)، لصالح ريتال مع شركة الإنشاء والتعمير.",
+                "en": "Electromechanical works — electrical and plumbing — for 200 residential villas in the Jabeen project at Jubail Industrial City (Royal Commission for Jubail & Yanbu), for Retal with Building Construction Co."
+            },
+            "year": null,
+            "cover": "assets/img/projects/rcjy-villas/01.jpg",
+            "images": [
+                "assets/img/projects/rcjy-villas/01.jpg",
+                "assets/img/projects/rcjy-villas/02.jpg",
+                "assets/img/projects/rcjy-villas/03.jpg",
+                "assets/img/projects/rcjy-villas/04.jpg",
+                "assets/img/projects/rcjy-villas/05.jpg",
+                "assets/img/projects/rcjy-villas/06.jpg",
+                "assets/img/projects/rcjy-villas/site-01.jpg",
+                "assets/img/projects/rcjy-villas/site-02.jpg"
+            ],
+            "mep": {
+                "order": 2,
+                "layout": "feature",
+                "kicker": {
+                    "ar": "مجمع سكني · MEP",
+                    "en": "Residential community · MEP"
+                },
+                "about": {
+                    "ar": "أعمال كهروميكانيكية (كهرباء وسباكة) لـ 200 فيلا سكنية في مشروع جبين بمدينة الجبيل الصناعية (الهيئة الملكية)، لصالح ريتال مع شركة البناء للإنشاءات.",
+                    "en": "Electromechanical works (electrical and plumbing) for 200 residential villas in the Jabeen project at Jubail Industrial City (Royal Commission), for Retal with Building Construction Co."
+                },
+                "tags": [
+                    {
+                        "ar": "كهرباء",
+                        "en": "Electrical"
+                    },
+                    {
+                        "ar": "سباكة",
+                        "en": "Plumbing"
+                    },
+                    {
+                        "ar": "كهروميكانيك",
+                        "en": "Electromechanical"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/rcjy-villas/01.jpg",
+                    "assets/img/projects/rcjy-villas/site-01.jpg",
+                    "assets/img/projects/rcjy-villas/02.jpg",
+                    "assets/img/projects/rcjy-villas/03.jpg"
+                ],
+                "title": {
+                    "ar": "مشروع جبين بالجبيل — 200 فيلا",
+                    "en": "Jabeen Jubail Project — 200 Villas"
+                }
+            }
+        },
+        {
+            "id": "aldanah-khobar",
+            "featured": false,
+            "status": "ongoing",
+            "category": "mep",
+            "title": {
+                "ar": "مشروع الدانة بالخبر — روشن",
+                "en": "Al Danah Project — Al Khobar · ROSHN"
+            },
+            "location": {
+                "ar": "الخبر — المنطقة الشرقية",
+                "en": "Al Khobar — Eastern Province"
+            },
+            "client": {
+                "ar": "مجموعة روشن السعودية (صندوق الاستثمارات العامة) — شركة الإنشاء والتعمير",
+                "en": "ROSHN Group (PIF) — Building Construction Co."
+            },
+            "scope": {
+                "ar": "أعمال كهروميكانيكية — كهرباء وسباكة",
+                "en": "Electromechanical works — electrical & plumbing"
+            },
+            "desc": {
+                "ar": "شراكة جديدة مع شركة الإنشاء والتعمير لتنفيذ الأعمال الكهروميكانيكية — الكهرباء والسباكة — في مشروع الدانة بالخبر، المملوك لمجموعة روشن السعودية (إحدى شركات صندوق الاستثمارات العامة)، بما في ذلك تمديدات المواسير المدفونة في الأسقف الخرسانية.",
+                "en": "A new partnership with Building Construction Co. delivering electromechanical works — electrical and plumbing — at the Al Danah project in Al Khobar, owned by ROSHN Group (a Public Investment Fund company), including conduits and pipes embedded in the concrete slabs."
+            },
+            "year": null,
+            "cover": "assets/img/projects/aldanah-khobar/01.jpg",
+            "images": [
+                "assets/img/projects/aldanah-khobar/01.jpg",
+                "assets/img/projects/aldanah-khobar/02.jpg",
+                "assets/img/projects/aldanah-khobar/03.jpg",
+                "assets/img/projects/aldanah-khobar/04.jpg",
+                "assets/img/projects/aldanah-khobar/05.jpg",
+                "assets/img/projects/aldanah-khobar/06.jpg",
+                "assets/img/projects/aldanah-khobar/07.jpg"
+            ],
+            "mep": {
+                "order": 2.5,
+                "layout": "detail",
+                "kicker": {
+                    "ar": "شراكة جديدة · روشن",
+                    "en": "New partnership · ROSHN"
+                },
+                "about": {
+                    "ar": "شراكة جديدة مع شركة الإنشاء والتعمير لتنفيذ أعمال الكهرباء والسباكة في مشروع الدانة بالخبر، المملوك لمجموعة روشن السعودية (إحدى شركات صندوق الاستثمارات العامة) — من تمديدات المواسير المدفونة في الأسقف الخرسانية حتى التشطيب.",
+                    "en": "A new partnership with Building Construction Co. for electrical and plumbing works at the Al Danah project in Al Khobar, owned by ROSHN Group (a Public Investment Fund company) — from conduits embedded in the concrete slabs through to final fit-out."
+                },
+                "tags": [
+                    {
+                        "ar": "كهرباء",
+                        "en": "Electrical"
+                    },
+                    {
+                        "ar": "سباكة",
+                        "en": "Plumbing"
+                    },
+                    {
+                        "ar": "كهروميكانيك",
+                        "en": "Electromechanical"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/aldanah-khobar/01.jpg",
+                    "assets/img/projects/aldanah-khobar/02.jpg",
+                    "assets/img/projects/aldanah-khobar/03.jpg",
+                    "assets/img/projects/aldanah-khobar/04.jpg"
+                ],
+                "title": {
+                    "ar": "مشروع الدانة بالخبر — روشن",
+                    "en": "Al Danah Project — Al Khobar"
+                }
+            }
+        },
+        {
+            "id": "infinity-corniche",
+            "featured": true,
+            "status": "completed",
+            "category": "mep",
+            "title": {
+                "ar": "إنفينيتي أجدان الكورنيش",
+                "en": "Infinity Ajdan Corniche"
+            },
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "client": {
+                "ar": "أجدان",
+                "en": "Ajdan"
+            },
+            "scope": {
+                "ar": "أعمال كهرباء",
+                "en": "Electrical works"
+            },
+            "desc": {
+                "ar": "يجسد هذا المشروع دقة فنية عالية في تمديدات المواسير الكهربائية الداخلية وأنظمة الأنابيب المعدنية.",
+                "en": "This project showcases high-level technical precision in internal electrical conduit installations and metal piping systems."
+            },
+            "cover": "assets/img/projects/infinity-corniche/18.jpg",
+            "images": [
+                "assets/img/projects/infinity-corniche/01.jpg",
+                "assets/img/projects/infinity-corniche/02.jpg",
+                "assets/img/projects/infinity-corniche/03.jpg",
+                "assets/img/projects/infinity-corniche/04.jpg",
+                "assets/img/projects/infinity-corniche/05.jpg",
+                "assets/img/projects/infinity-corniche/06.jpg",
+                "assets/img/projects/infinity-corniche/07.jpg",
+                "assets/img/projects/infinity-corniche/08.jpg",
+                "assets/img/projects/infinity-corniche/09.jpg",
+                "assets/img/projects/infinity-corniche/10.jpg",
+                "assets/img/projects/infinity-corniche/11.jpg",
+                "assets/img/projects/infinity-corniche/12.jpg",
+                "assets/img/projects/infinity-corniche/13.jpg",
+                "assets/img/projects/infinity-corniche/14.jpg",
+                "assets/img/projects/infinity-corniche/15.jpg",
+                "assets/img/projects/infinity-corniche/16.jpg",
+                "assets/img/projects/infinity-corniche/17.jpg",
+                "assets/img/projects/infinity-corniche/18.jpg"
+            ],
+            "mep": {
+                "order": 5,
+                "kicker": {
+                    "ar": "أعمال كهرباء",
+                    "en": "Electrical works"
+                },
+                "about": {
+                    "ar": "أعمال الكهرباء في مشروع إنفينيتي على كورنيش أجدان بالخبر: تمديدات المواسير الداخلية، أنظمة الأنابيب المعدنية، لوحات التوزيع وتنظيم الكابلات بدقة فنية عالية.",
+                    "en": "Electrical works at the Infinity project on the Ajdan Corniche, Al Khobar: internal conduit installations, metal piping systems, distribution boards and cable management with high technical precision."
+                },
+                "tags": [
+                    {
+                        "ar": "كهرباء",
+                        "en": "Electrical"
+                    },
+                    {
+                        "ar": "توزيع",
+                        "en": "Distribution"
+                    },
+                    {
+                        "ar": "متعدد الاستخدام",
+                        "en": "Mixed-use"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/infinity-corniche/18.jpg",
+                    "assets/img/projects/infinity-corniche/11.jpg",
+                    "assets/img/projects/infinity-corniche/09.jpg",
+                    "assets/img/projects/infinity-corniche/13.jpg"
+                ]
+            }
+        },
+        {
+            "id": "chevron",
+            "featured": true,
+            "status": "completed",
+            "category": "residential",
+            "title": {
+                "ar": "كمبوند شيفرون",
+                "en": "Chevron Compound"
+            },
+            "location": {
+                "ar": "المملكة العربية السعودية",
+                "en": "Saudi Arabia"
+            },
+            "client": {
+                "ar": "شيفرون",
+                "en": "Chevron"
+            },
+            "scope": {
+                "ar": "أعمال خرسانية وإنشائية",
+                "en": "Structural concrete works"
+            },
+            "desc": {
+                "ar": "تطوير واسع يركّز على الأعمال الخرسانية الإنشائية الكبيرة والهندسة القوية للأساسات.",
+                "en": "An extensive development focused on large-scale structural concrete work and robust foundational engineering."
+            },
+            "cover": "assets/img/projects/chevron/01.jpg",
+            "images": [
+                "assets/img/projects/chevron/01.jpg",
+                "assets/img/projects/chevron/02.jpg",
+                "assets/img/projects/chevron/03.jpg",
+                "assets/img/projects/chevron/04.jpg",
+                "assets/img/projects/chevron/05.jpg",
+                "assets/img/projects/chevron/06.jpg",
+                "assets/img/projects/chevron/07.jpg",
+                "assets/img/projects/chevron/08.jpg",
+                "assets/img/projects/chevron/09.jpg",
+                "assets/img/projects/chevron/10.jpg",
+                "assets/img/projects/chevron/11.jpg",
+                "assets/img/projects/chevron/12.jpg",
+                "assets/img/projects/chevron/13.jpg",
+                "assets/img/projects/chevron/14.jpg",
+                "assets/img/projects/chevron/15.jpg"
+            ]
+        },
+        {
+            "id": "sadeeq-school",
+            "featured": true,
+            "status": "ongoing",
+            "category": "government",
+            "title": {
+                "ar": "مدرسة صديق الابتدائية للبنين",
+                "en": "Sadeeq Primary School for Boys"
+            },
+            "location": {
+                "ar": "المنطقة الشرقية",
+                "en": "Eastern Province"
+            },
+            "client": {
+                "ar": "أرامكو السعودية",
+                "en": "Saudi Aramco"
+            },
+            "scope": {
+                "ar": "أساسات، تسليح، صب خرسانة",
+                "en": "Foundations, reinforcement, concrete"
+            },
+            "desc": {
+                "ar": "مشروع لأرامكو السعودية ضمن برنامج بناء المدارس الحكومية — نبني اليوم من أجل غدٍ أفضل.",
+                "en": "A Saudi Aramco project to build government schools — building today for a better tomorrow."
+            },
+            "cover": "assets/img/brochure/sadeeq-site.jpg",
+            "images": [
+                "assets/img/brochure/sadeeq-site.jpg",
+                "assets/img/brochure/feat-sadeeq-school.jpg",
+                "assets/img/brochure/feat-school-works.jpg"
+            ]
+        },
+        {
+            "id": "dammam-school",
+            "status": "ongoing",
+            "category": "government",
+            "title": {
+                "ar": "مدرسة الدمام المتوسطة للبنات",
+                "en": "Dammam Intermediate School (Girls)"
+            },
+            "location": {
+                "ar": "الدمام",
+                "en": "Dammam"
+            },
+            "client": {
+                "ar": "أرامكو السعودية",
+                "en": "Saudi Aramco"
+            },
+            "scope": {
+                "ar": "أعمال إنشائية",
+                "en": "Structural works"
+            },
+            "desc": {
+                "ar": "خطوة أخرى نحو المستقبل — مشروع لأرامكو السعودية لبناء مدارس حكومية أفضل.",
+                "en": "Another step towards the future — a Saudi Aramco project building better government schools."
+            },
+            "cover": "assets/img/brochure/dammam-site.jpg",
+            "images": [
+                "assets/img/brochure/dammam-site.jpg",
+                "assets/img/brochure/feat-dammam-school.jpg"
+            ]
+        },
+        {
+            "id": "ishraqah-thiqah",
+            "status": "ongoing",
+            "category": "mep",
+            "title": {
+                "ar": "مباني إشراقة وثقة",
+                "en": "Ishraqah & Thiqah Buildings"
+            },
+            "location": {
+                "ar": "المنطقة الشرقية",
+                "en": "Eastern Province"
+            },
+            "scope": {
+                "ar": "أعمال MEP ومكافحة حريق",
+                "en": "MEP & fire fighting works"
+            },
+            "desc": {
+                "ar": "نلتزم بتقديم أعمال MEP عالية الجودة بدقة وسلامة وكفاءة.",
+                "en": "We are committed to delivering high-quality MEP works with precision, safety and efficiency."
+            },
+            "cover": "assets/img/brochure/ishraqah-site.jpg",
+            "images": [
+                "assets/img/brochure/ishraqah-site.jpg",
+                "assets/img/brochure/feat-ishraqah.jpg"
+            ],
+            "mep": {
+                "order": 4,
+                "kicker": {
+                    "ar": "أعمال MEP وحريق",
+                    "en": "MEP & firefighting"
+                },
+                "about": {
+                    "ar": "أعمال MEP ومكافحة الحريق لمباني إشراقة وثقة، منفّذة بدقة وأمان وكفاءة.",
+                    "en": "MEP and firefighting works for the Ishraqah & Thiqah buildings, delivered with precision, safety and efficiency."
+                },
+                "tags": [
+                    {
+                        "ar": "MEP",
+                        "en": "MEP"
+                    },
+                    {
+                        "ar": "مكافحة حريق",
+                        "en": "Firefighting"
+                    },
+                    {
+                        "ar": "مباني",
+                        "en": "Buildings"
+                    }
+                ],
+                "images": [
+                    "assets/img/brochure/ishraqah-site.jpg",
+                    "assets/img/brochure/feat-ishraqah.jpg"
+                ]
+            }
+        },
+        {
+            "id": "imi-industrial",
+            "featured": true,
+            "status": "completed",
+            "category": "industrial",
+            "title": {
+                "ar": "مجمع IMI الصناعي",
+                "en": "IMI Industrial Complex"
+            },
+            "location": {
+                "ar": "رأس الخير",
+                "en": "Ras Al Khair"
+            },
+            "scope": {
+                "ar": "أنظمة كهربائية ثقيلة ولوحات تحكم",
+                "en": "Heavy-duty electrical systems & control panels"
+            },
+            "desc": {
+                "ar": "منشأة صناعية متخصصة تبرز خبرتنا في الأنظمة الكهربائية الثقيلة ولوحات التحكم الصناعية المعقدة.",
+                "en": "A specialised industrial facility highlighting expertise in heavy-duty electrical systems and complex industrial control panels."
+            },
+            "cover": "assets/img/projects/imi-industrial/01.jpg",
+            "images": [
+                "assets/img/projects/imi-industrial/01.jpg",
+                "assets/img/projects/imi-industrial/02.jpg",
+                "assets/img/projects/imi-industrial/03.jpg",
+                "assets/img/projects/imi-industrial/04.jpg",
+                "assets/img/projects/imi-industrial/05.jpg",
+                "assets/img/projects/imi-industrial/06.jpg",
+                "assets/img/projects/imi-industrial/07.jpg",
+                "assets/img/projects/imi-industrial/08.jpg",
+                "assets/img/projects/imi-industrial/09.jpg",
+                "assets/img/projects/imi-industrial/10.jpg",
+                "assets/img/projects/imi-industrial/11.jpg",
+                "assets/img/projects/imi-industrial/12.jpg",
+                "assets/img/projects/imi-industrial/13.jpg",
+                "assets/img/projects/imi-industrial/14.jpg",
+                "assets/img/projects/imi-industrial/15.jpg",
+                "assets/img/projects/imi-industrial/16.jpg",
+                "assets/img/projects/imi-industrial/17.jpg",
+                "assets/img/projects/imi-industrial/18.jpg",
+                "assets/img/projects/imi-industrial/19.jpg",
+                "assets/img/projects/imi-industrial/20.jpg",
+                "assets/img/projects/imi-industrial/21.jpg",
+                "assets/img/projects/imi-industrial/22.jpg",
+                "assets/img/projects/imi-industrial/23.jpg",
+                "assets/img/projects/imi-industrial/24.jpg",
+                "assets/img/projects/imi-industrial/25.jpg",
+                "assets/img/projects/imi-industrial/26.jpg",
+                "assets/img/projects/imi-industrial/27.jpg",
+                "assets/img/projects/imi-industrial/28.jpg",
+                "assets/img/projects/imi-industrial/29.jpg",
+                "assets/img/projects/imi-industrial/30.jpg",
+                "assets/img/projects/imi-industrial/31.jpg"
+            ],
+            "mep": {
+                "order": 7,
+                "kicker": {
+                    "ar": "مجمع صناعي",
+                    "en": "Industrial complex"
+                },
+                "about": {
+                    "ar": "المجمع الصناعي للشركة العالمية للصناعات البحرية (IMI) في رأس الخير: توزيع طاقة للأحمال الثقيلة، لوحات تحكم صناعية، شبكات حوامل الكابلات، والاختبار والتشغيل.",
+                    "en": "The International Maritime Industries (IMI) complex at Ras Al Khair: heavy-duty power distribution, industrial control panels, cable-tray networks, and testing and commissioning."
+                },
+                "tags": [
+                    {
+                        "ar": "طاقة",
+                        "en": "Power"
+                    },
+                    {
+                        "ar": "لوحات تحكم",
+                        "en": "Control panels"
+                    },
+                    {
+                        "ar": "صناعي",
+                        "en": "Industrial"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/imi-industrial/19.jpg",
+                    "assets/img/projects/imi-industrial/25.jpg",
+                    "assets/img/projects/imi-industrial/01.jpg",
+                    "assets/img/projects/imi-industrial/21.jpg"
+                ]
+            }
+        },
+        {
+            "id": "mamdouh-villa",
+            "status": "completed",
+            "category": "residential",
+            "title": {
+                "ar": "فيلا العميد ممدوح العنزي",
+                "en": "Mamdouh Al-Anzi Villa"
+            },
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "scope": {
+                "ar": "أعمال إنشائية ومباني",
+                "en": "Structural & masonry works"
+            },
+            "desc": {
+                "ar": "مشروع سكني خاص عالي الجودة يركّز على المباني الإنشائية المتينة وأعمال البلوك الدقيقة.",
+                "en": "A high-quality private residential project emphasising solid structural masonry and meticulous block work."
+            },
+            "cover": "assets/img/projects/mamdouh-villa/01.jpg",
+            "images": [
+                "assets/img/projects/mamdouh-villa/01.jpg",
+                "assets/img/projects/mamdouh-villa/02.jpg",
+                "assets/img/projects/mamdouh-villa/03.jpg",
+                "assets/img/projects/mamdouh-villa/04.jpg",
+                "assets/img/projects/mamdouh-villa/05.jpg",
+                "assets/img/projects/mamdouh-villa/06.jpg",
+                "assets/img/projects/mamdouh-villa/07.jpg",
+                "assets/img/projects/mamdouh-villa/08.jpg",
+                "assets/img/projects/mamdouh-villa/09.jpg",
+                "assets/img/projects/mamdouh-villa/10.jpg",
+                "assets/img/projects/mamdouh-villa/11.jpg",
+                "assets/img/projects/mamdouh-villa/12.jpg",
+                "assets/img/projects/mamdouh-villa/13.jpg",
+                "assets/img/projects/mamdouh-villa/14.jpg",
+                "assets/img/projects/mamdouh-villa/15.jpg",
+                "assets/img/projects/mamdouh-villa/16.jpg",
+                "assets/img/projects/mamdouh-villa/17.jpg",
+                "assets/img/projects/mamdouh-villa/18.jpg",
+                "assets/img/projects/mamdouh-villa/19.jpg",
+                "assets/img/projects/mamdouh-villa/20.jpg",
+                "assets/img/projects/mamdouh-villa/21.jpg",
+                "assets/img/projects/mamdouh-villa/22.jpg",
+                "assets/img/projects/mamdouh-villa/23.jpg",
+                "assets/img/projects/mamdouh-villa/24.jpg",
+                "assets/img/projects/mamdouh-villa/25.jpg",
+                "assets/img/projects/mamdouh-villa/26.jpg",
+                "assets/img/projects/mamdouh-villa/27.jpg",
+                "assets/img/projects/mamdouh-villa/28.jpg",
+                "assets/img/projects/mamdouh-villa/29.jpg",
+                "assets/img/projects/mamdouh-villa/30.jpg"
+            ]
+        },
+        {
+            "id": "hemm-building",
+            "status": "completed",
+            "category": "commercial",
+            "title": {
+                "ar": "مبنى همم للتطوير العقاري",
+                "en": "Hemam Real Estate Building"
+            },
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "client": {
+                "ar": "همم للتطوير العقاري",
+                "en": "Hemam Real Estate"
+            },
+            "scope": {
+                "ar": "أعمال كهرباء",
+                "en": "Electrical works"
+            },
+            "desc": {
+                "ar": "تطوير تجاري متميز يوفر مساحات مكتبية حديثة ببنية تحتية متقدمة ومظهر احترافي.",
+                "en": "A premium commercial development offering modern office spaces with advanced infrastructure and a professional aesthetic."
+            },
+            "cover": "assets/img/projects/hemm-building/01.jpg",
+            "images": [
+                "assets/img/projects/hemm-building/01.jpg",
+                "assets/img/projects/hemm-building/02.jpg",
+                "assets/img/projects/hemm-building/03.jpg",
+                "assets/img/projects/hemm-building/04.jpg",
+                "assets/img/projects/hemm-building/05.jpg",
+                "assets/img/projects/hemm-building/06.jpg",
+                "assets/img/projects/hemm-building/07.jpg",
+                "assets/img/projects/hemm-building/08.jpg"
+            ],
+            "mep": {
+                "order": 8,
+                "kicker": {
+                    "ar": "أعمال كهرباء",
+                    "en": "Electrical works"
+                },
+                "about": {
+                    "ar": "أعمال الكهرباء لمبنى شركة همم الشرق للتطوير العقاري بالخبر: مسارات الكابلات الأرضية، مغذيات الطاقة، وكهربة المبنى بالكامل لمساحات مكتبية راقية.",
+                    "en": "Electrical works for the Hemam Alsharq Real Estate building in Al Khobar: underground cable routes, power feeders and complete building electrification for premium office space."
+                },
+                "tags": [
+                    {
+                        "ar": "كهرباء",
+                        "en": "Electrical"
+                    },
+                    {
+                        "ar": "طاقة",
+                        "en": "Power"
+                    },
+                    {
+                        "ar": "تجاري",
+                        "en": "Commercial"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/hemm-building/05.jpg",
+                    "assets/img/projects/hemm-building/01.jpg",
+                    "assets/img/projects/hemm-building/08.jpg",
+                    "assets/img/projects/hemm-building/02.jpg"
+                ]
+            }
+        },
+        {
+            "id": "sky-hotel",
+            "status": "completed",
+            "category": "hospitality",
+            "title": {
+                "ar": "فندق سكاي",
+                "en": "Sky Hotel"
+            },
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "client": {
+                "ar": "سكاي",
+                "en": "Sky Hotel"
+            },
+            "scope": {
+                "ar": "أعمال كهرباء وتشطيبات",
+                "en": "Electrical & finishing works"
+            },
+            "desc": {
+                "ar": "وجهة ضيافة معاصرة بتصميم داخلي استثنائي وتشطيبات راقية لتجربة ضيوف مميزة.",
+                "en": "A contemporary hospitality destination with exceptional interior design and high-end finishes for a premium guest experience."
+            },
+            "cover": "assets/img/projects/sky-hotel/01.jpg",
+            "images": [
+                "assets/img/projects/sky-hotel/01.jpg",
+                "assets/img/projects/sky-hotel/02.jpg",
+                "assets/img/projects/sky-hotel/03.jpg",
+                "assets/img/projects/sky-hotel/04.jpg",
+                "assets/img/projects/sky-hotel/05.jpg",
+                "assets/img/projects/sky-hotel/06.jpg",
+                "assets/img/projects/sky-hotel/07.jpg",
+                "assets/img/projects/sky-hotel/08.jpg",
+                "assets/img/projects/sky-hotel/09.jpg",
+                "assets/img/projects/sky-hotel/10.jpg",
+                "assets/img/projects/sky-hotel/11.jpg",
+                "assets/img/projects/sky-hotel/12.jpg",
+                "assets/img/projects/sky-hotel/13.jpg",
+                "assets/img/projects/sky-hotel/14.jpg",
+                "assets/img/projects/sky-hotel/15.jpg",
+                "assets/img/projects/sky-hotel/16.jpg"
+            ]
+        },
+        {
+            "id": "taaziz-tower",
+            "status": "completed",
+            "category": "commercial",
+            "title": {
+                "ar": "برج تعزيز",
+                "en": "Ta'aziz Tower"
+            },
+            "location": {
+                "ar": "المملكة العربية السعودية",
+                "en": "Saudi Arabia"
+            },
+            "scope": {
+                "ar": "أعمال MEP",
+                "en": "MEP works"
+            },
+            "desc": {
+                "ar": "تطوير برجي طموح يعكس النمو العمراني السريع عبر البناء الرأسي المتقدم والواجهات الزجاجية الحديثة.",
+                "en": "An ambitious high-rise reflecting rapid urban growth through advanced vertical construction and modern glazed architecture."
+            },
+            "cover": "assets/img/projects/taaziz-tower/01.jpg",
+            "images": [
+                "assets/img/projects/taaziz-tower/01.jpg",
+                "assets/img/projects/taaziz-tower/02.jpg",
+                "assets/img/projects/taaziz-tower/03.jpg",
+                "assets/img/projects/taaziz-tower/04.jpg",
+                "assets/img/projects/taaziz-tower/05.jpg"
+            ]
+        },
+        {
+            "id": "nesaj-tower",
+            "status": "completed",
+            "category": "residential",
+            "title": {
+                "ar": "برج نسيج 2",
+                "en": "Nesaj Tower 2"
+            },
+            "location": {
+                "ar": "المملكة العربية السعودية",
+                "en": "Saudi Arabia"
+            },
+            "scope": {
+                "ar": "تشطيبات داخلية",
+                "en": "Interior finishes"
+            },
+            "desc": {
+                "ar": "مشروع سكني حديث يقدّم مساحات معيشة أنيقة بتشطيبات داخلية نظيفة وتصميم معاصر.",
+                "en": "A modern residential project offering sleek living spaces with clean interior finishes and contemporary design."
+            },
+            "cover": "assets/img/projects/nesaj-tower/01.jpg",
+            "images": [
+                "assets/img/projects/nesaj-tower/01.jpg",
+                "assets/img/projects/nesaj-tower/02.jpg",
+                "assets/img/projects/nesaj-tower/03.jpg",
+                "assets/img/projects/nesaj-tower/04.jpg"
+            ]
+        },
+        {
+            "id": "alrakah-villas",
+            "status": "ongoing",
+            "category": "residential",
+            "title": {
+                "ar": "فلل الراكة",
+                "en": "Al Rakah Villas"
+            },
+            "location": {
+                "ar": "الراكة",
+                "en": "Al Rakah"
+            },
+            "scope": {
+                "ar": "أعمال هيكل خرساني",
+                "en": "Reinforced concrete frame"
+            },
+            "desc": {
+                "ar": "مشروع إسكان منظم في مرحلة إنشاء الأعمدة الخرسانية المسلحة.",
+                "en": "A structured housing project in the essential phase of erecting reinforced concrete pillars."
+            },
+            "cover": "assets/img/projects/alrakah-villas/01.jpg",
+            "images": [
+                "assets/img/projects/alrakah-villas/01.jpg",
+                "assets/img/projects/alrakah-villas/02.jpg",
+                "assets/img/projects/alrakah-villas/03.jpg",
+                "assets/img/projects/alrakah-villas/04.jpg"
+            ]
+        },
+        {
+            "id": "qimam-villas",
+            "status": "completed",
+            "category": "residential",
+            "title": {
+                "ar": "فلل قمم الإنشاءات بالراكة",
+                "en": "Qimam Villas — Al Rakah"
+            },
+            "location": {
+                "ar": "الراكة",
+                "en": "Al Rakah"
+            },
+            "scope": {
+                "ar": "أعمال إنشائية",
+                "en": "Construction works"
+            },
+            "desc": {
+                "ar": "مجموعة فلل سكنية بالراكة نُفذت وفق أعلى معايير الجودة.",
+                "en": "A residential villa group in Al Rakah executed to high quality standards."
+            },
+            "cover": "assets/img/projects/qimam-villas/01.jpg",
+            "images": [
+                "assets/img/projects/qimam-villas/01.jpg",
+                "assets/img/projects/qimam-villas/02.jpg",
+                "assets/img/projects/qimam-villas/03.jpg",
+                "assets/img/projects/qimam-villas/04.jpg",
+                "assets/img/projects/qimam-villas/05.jpg",
+                "assets/img/projects/qimam-villas/06.jpg",
+                "assets/img/projects/qimam-villas/07.jpg",
+                "assets/img/projects/qimam-villas/08.jpg",
+                "assets/img/projects/qimam-villas/09.jpg",
+                "assets/img/projects/qimam-villas/10.jpg",
+                "assets/img/projects/qimam-villas/11.jpg",
+                "assets/img/projects/qimam-villas/12.jpg",
+                "assets/img/projects/qimam-villas/13.jpg"
+            ],
+            "mep": {
+                "order": 9,
+                "kicker": {
+                    "ar": "أعمال متكاملة",
+                    "en": "Integrated works"
+                },
+                "about": {
+                    "ar": "أعمال MEP متكاملة لمجمع فلل قمم بالراكة: تمديد المواسير والعلب الكهربائية داخل البلاطات والأعمدة قبل الصب، بالتنسيق مع جلب السباكة والصرف من المرحلة الإنشائية.",
+                    "en": "Integrated MEP works for the Qimam villa community in Al-Rakah: electrical conduits and boxes laid in slabs and columns before casting, coordinated with plumbing and drainage sleeves from the structural stage."
+                },
+                "tags": [
+                    {
+                        "ar": "كهرباء",
+                        "en": "Electrical"
+                    },
+                    {
+                        "ar": "سباكة",
+                        "en": "Plumbing"
+                    },
+                    {
+                        "ar": "متكامل",
+                        "en": "Integrated"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/qimam-villas/13.jpg",
+                    "assets/img/projects/qimam-villas/11.jpg",
+                    "assets/img/projects/qimam-villas/05.jpg",
+                    "assets/img/projects/qimam-villas/03.jpg"
+                ]
+            }
+        },
+        {
+            "id": "border-guard",
+            "status": "ongoing",
+            "category": "government",
+            "title": {
+                "ar": "إسكان حرس الحدود",
+                "en": "Border Guard Housing"
+            },
+            "location": {
+                "ar": "المملكة العربية السعودية",
+                "en": "Saudi Arabia"
+            },
+            "scope": {
+                "ar": "مجتمع سكني متكامل",
+                "en": "Integrated residential community"
+            },
+            "desc": {
+                "ar": "مجتمع سكني ساحلي متكامل الخدمات في موقع استراتيجي على الواجهة البحرية.",
+                "en": "A comprehensive coastal residential community with integrated services in a strategic waterfront location."
+            },
+            "cover": "assets/img/brochure/border-aerial.jpg",
+            "images": [
+                "assets/img/brochure/border-aerial.jpg",
+                "assets/img/projects/border-guard/01.jpg",
+                "assets/img/projects/border-guard/02.jpg",
+                "assets/img/projects/border-guard/03.jpg"
+            ]
+        },
+        {
+            "id": "alkhair-mosque",
+            "status": "completed",
+            "category": "government",
+            "title": {
+                "ar": "مسجد الخير",
+                "en": "Al-Khair Mosque"
+            },
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "scope": {
+                "ar": "أعمال إنشائية وتشطيبات",
+                "en": "Construction & finishing"
+            },
+            "desc": {
+                "ar": "مشروع مسجد الخير في الخبر.",
+                "en": "Al-Khair Mosque project in Al Khobar."
+            },
+            "cover": "assets/img/projects/alkhair-mosque/01.jpg",
+            "images": [
+                "assets/img/projects/alkhair-mosque/01.jpg",
+                "assets/img/projects/alkhair-mosque/02.jpg",
+                "assets/img/projects/alkhair-mosque/03.jpg"
+            ]
+        },
+        {
+            "id": "hotel-khobar",
+            "status": "completed",
+            "category": "hospitality",
+            "title": {
+                "ar": "فندق سكاي — أعمال الكهرباء",
+                "en": "Sky Hotel — Electrical Works"
+            },
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "scope": {
+                "ar": "أعمال MEP",
+                "en": "MEP works"
+            },
+            "desc": {
+                "ar": "التمديدات الكهربائية لفندق سكاي بالخبر: لوحات التوزيع والمفاتيح العازلة والدوائر النهائية والإنارة.",
+                "en": "Electrical installation for Sky Hotel in Al Khobar: distribution boards, isolators, final circuits and lighting."
+            },
+            "cover": "assets/img/projects/hotel-khobar/01.jpg",
+            "images": [
+                "assets/img/projects/hotel-khobar/01.jpg",
+                "assets/img/projects/hotel-khobar/02.jpg",
+                "assets/img/projects/hotel-khobar/03.jpg",
+                "assets/img/projects/hotel-khobar/04.jpg",
+                "assets/img/projects/hotel-khobar/05.jpg",
+                "assets/img/projects/hotel-khobar/06.jpg",
+                "assets/img/projects/hotel-khobar/07.jpg"
+            ],
+            "mep": {
+                "order": 10,
+                "title": {
+                    "ar": "فندق سكاي",
+                    "en": "Sky Hotel"
+                },
+                "kicker": {
+                    "ar": "مشروع فندقي",
+                    "en": "Hotel project"
+                },
+                "about": {
+                    "ar": "التمديدات الكهربائية لفندق سكاي بالخبر: لوحات التوزيع، المفاتيح العازلة، الدوائر النهائية والإنارة، مع إشراف ميداني من فريق MEP في الترا بروجرس.",
+                    "en": "Electrical installation for Sky Hotel in Al Khobar: distribution boards, isolators, final circuits and lighting, with site supervision by the UPC MEP team."
+                },
+                "tags": [
+                    {
+                        "ar": "كهرباء",
+                        "en": "Electrical"
+                    },
+                    {
+                        "ar": "توزيع",
+                        "en": "Distribution"
+                    },
+                    {
+                        "ar": "ضيافة",
+                        "en": "Hospitality"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/sky-hotel/10.jpg",
+                    "assets/img/projects/hotel-khobar/01.jpg",
+                    "assets/img/projects/sky-hotel/07.jpg",
+                    "assets/img/projects/hotel-khobar/05.jpg"
+                ]
+            }
+        },
+        {
+            "id": "rawan-tharwa",
+            "status": "completed",
+            "category": "residential",
+            "title": {
+                "ar": "مشروع روان ثروة",
+                "en": "Rawan Tharwa Project"
+            },
+            "location": {
+                "ar": "المملكة العربية السعودية",
+                "en": "Saudi Arabia"
+            },
+            "scope": {
+                "ar": "أعمال إنشائية",
+                "en": "Construction works"
+            },
+            "desc": {
+                "ar": "مشروع سكني من إنجازات الشركة.",
+                "en": "A residential project among our achievements."
+            },
+            "cover": "assets/img/projects/rawan-tharwa/01.jpg",
+            "images": [
+                "assets/img/projects/rawan-tharwa/01.jpg",
+                "assets/img/projects/rawan-tharwa/02.jpg",
+                "assets/img/projects/rawan-tharwa/03.jpg",
+                "assets/img/projects/rawan-tharwa/04.jpg",
+                "assets/img/projects/rawan-tharwa/05.jpg"
+            ]
+        },
+        {
+            "id": "concealed-hvac",
+            "status": "completed",
+            "category": "mep",
+            "title": {
+                "ar": "تركيب أنظمة تكييف كونسيلد",
+                "en": "Concealed AC Systems"
+            },
+            "location": {
+                "ar": "المنطقة الشرقية",
+                "en": "Eastern Province"
+            },
+            "scope": {
+                "ar": "توريد وتركيب تكييف مخفي",
+                "en": "Supply & install concealed AC"
+            },
+            "desc": {
+                "ar": "توريد وتركيب أنظمة التكييف المخفي (كونسيلد) بمعايير تنفيذ دقيقة.",
+                "en": "Supply and installation of concealed (ducted) AC systems with precise workmanship."
+            },
+            "cover": "assets/img/projects/conciled-hvac/01.jpg",
+            "images": [
+                "assets/img/projects/conciled-hvac/01.jpg",
+                "assets/img/projects/conciled-hvac/02.jpg",
+                "assets/img/projects/conciled-hvac/03.jpg",
+                "assets/img/projects/conciled-hvac/04.jpg",
+                "assets/img/projects/conciled-hvac/05.jpg"
+            ],
+            "mep": {
+                "order": 11,
+                "kicker": {
+                    "ar": "تكييف مخفي",
+                    "en": "Concealed HVAC"
+                },
+                "about": {
+                    "ar": "توريد وتركيب أنظمة تكييف مخفية (دكت) فوق الأسقف المعلقة، مع مجاري الهواء وتنفيذ دقيق لكل التفاصيل.",
+                    "en": "Supply and installation of concealed (ducted) AC systems above suspended ceilings, with ductwork and precise workmanship."
+                },
+                "tags": [
+                    {
+                        "ar": "تكييف",
+                        "en": "HVAC"
+                    },
+                    {
+                        "ar": "مجاري هواء",
+                        "en": "Ducting"
+                    },
+                    {
+                        "ar": "ميكانيكا",
+                        "en": "Mechanical"
+                    }
+                ],
+                "images": [
+                    "assets/img/projects/conciled-hvac/05.jpg",
+                    "assets/img/projects/conciled-hvac/01.jpg",
+                    "assets/img/projects/conciled-hvac/02.jpg"
+                ]
+            }
+        },
+        {
+            "id": "talal-qamra",
+            "status": "ongoing",
+            "category": "residential",
+            "title": {
+                "ar": "تلال قمرة — صفوى",
+                "en": "Talal Qamra — Safwa"
+            },
+            "location": {
+                "ar": "صفوى",
+                "en": "Safwa"
+            },
+            "client": {
+                "ar": "ريتال",
+                "en": "Retal"
+            },
+            "scope": {
+                "ar": "تشطيبات معمارية: لياسة، سيراميك، دهانات، جبس بورد وأعمال رخام",
+                "en": "Architectural finishes: plastering, ceramics, painting, gypsum board & marble works"
+            },
+            "desc": {
+                "ar": "أعمال التشطيبات المعمارية لمشروع تلال قمرة السكني في صفوى بالشراكة مع ريتال: اللياسة الداخلية والخارجية، سيراميك الأرضيات الداخلية والخارجية والحوائط والنعلات، الدهانات الداخلية والخارجية (بروفيل)، الجبس بورد، وتوريد وتركيب أعمال الرخام — درج رخام عماني، ترابيع الدرج الداخلي، وزرات الرخام، معابر رخام (27 سم و17 سم)، ودرج وترابيع رخام المدخل.",
+                "en": "Architectural finishing works for the Talal Qamra residential community in Safwa, in partnership with Retal: interior and exterior plastering; interior and exterior floor ceramics, wall ceramics and skirting; interior and exterior (profile) painting; gypsum board; and supply & installation of marble works — Omani marble stairs, internal stair landings, marble skirting, marble thresholds (27 cm and 17 cm), and entrance marble stairs and landings."
+            },
+            "cover": "assets/img/projects/talal-qamra/01.jpg",
+            "images": [
+                "assets/img/projects/talal-qamra/01.jpg",
+                "assets/img/projects/talal-qamra/02.jpg",
+                "assets/img/projects/talal-qamra/03.jpg"
+            ]
+        }
+    ],
+    "solar": {
+        "stats": [
+            {
+                "value": 17,
+                "suffix": "+",
+                "label": {
+                    "ar": "مشروع طاقة شمسية منجز",
+                    "en": "Solar projects delivered"
+                }
+            },
+            {
+                "value": 20,
+                "suffix": "+",
+                "label": {
+                    "ar": "ميجاواط مركّبة",
+                    "en": "Megawatts installed"
+                }
+            },
+            {
+                "value": 25000,
+                "suffix": "+",
+                "label": {
+                    "ar": "طن خفض CO₂ سنوياً",
+                    "en": "Tons CO₂ reduction / year"
+                }
+            },
+            {
+                "value": 10000,
+                "suffix": "+",
+                "label": {
+                    "ar": "منزل يُغذّى بطاقة نظيفة",
+                    "en": "Homes powered cleanly"
+                }
+            }
+        ],
+        "solutions": [
+            {
+                "icon": "fa-solid fa-solar-panel",
+                "title": {
+                    "ar": "أنظمة PV",
+                    "en": "Solar PV Systems"
+                },
+                "text": {
+                    "ar": "أنظمة متصلة بالشبكة ومنفصلة وهجينة لجميع التطبيقات.",
+                    "en": "Grid-tied, off-grid and hybrid systems for all applications."
+                }
+            },
+            {
+                "icon": "fa-solid fa-car-battery",
+                "title": {
+                    "ar": "تخزين الطاقة",
+                    "en": "Battery Energy Storage"
+                },
+                "text": {
+                    "ar": "حلول تخزين ذكية لأمن الطاقة وكفاءتها.",
+                    "en": "Smart storage solutions for energy security and efficiency."
+                }
+            },
+            {
+                "icon": "fa-solid fa-screwdriver-wrench",
+                "title": {
+                    "ar": "التشغيل والصيانة",
+                    "en": "Operation & Maintenance"
+                },
+                "text": {
+                    "ar": "صيانة وقائية ومراقبة الأداء.",
+                    "en": "Preventive maintenance and performance monitoring."
+                }
+            },
+            {
+                "icon": "fa-solid fa-clipboard-check",
+                "title": {
+                    "ar": "الاستشارات والهندسة",
+                    "en": "Consultancy & Engineering"
+                },
+                "text": {
+                    "ar": "دراسات جدوى وتصميم تفصيلي وإدارة مشاريع.",
+                    "en": "Feasibility studies, detailed design and project management."
+                }
+            }
+        ],
+        "projects": [
+            {
+                "title": {
+                    "ar": "مشروع طاقة شمسية على الأسطح",
+                    "en": "Rooftop Solar Project"
+                },
+                "use": {
+                    "ar": "للاستخدام السكني",
+                    "en": "For residential use"
+                },
+                "mw": 1.9,
+                "image": "assets/img/brochure/solar-roof.jpg"
+            },
+            {
+                "title": {
+                    "ar": "مشروع أسطح شمسية",
+                    "en": "Solar Rooftop Project"
+                },
+                "use": {
+                    "ar": "للمصانع الكبيرة",
+                    "en": "For large factories"
+                },
+                "mw": 5.8,
+                "image": "assets/img/brochure/solar-factory.jpg"
+            },
+            {
+                "title": {
+                    "ar": "محطة طاقة شمسية",
+                    "en": "Solar Power Project"
+                },
+                "use": {
+                    "ar": "للمنشآت الصناعية",
+                    "en": "For industrial plants"
+                },
+                "mw": 7.5,
+                "image": "assets/img/brochure/solar-field.jpg"
+            }
+        ],
+        "locations": [
+            {
+                "ar": "مشروع جزيرة أجدان — الخبر",
+                "en": "Ajdan Island Project — Al Khobar",
+                "image": "assets/img/brochure/solar-ajdan.jpg"
+            },
+            {
+                "ar": "محطة شمسية صناعية — المنطقة الشرقية",
+                "en": "Industrial Solar Plant — Eastern Province",
+                "image": "assets/img/brochure/solar-plant.jpg"
+            },
+            {
+                "ar": "نظام شمسي تجاري — الدمام",
+                "en": "Commercial Solar System — Dammam",
+                "image": "assets/img/brochure/solar-commercial.jpg"
+            },
+            {
+                "ar": "مظلات مواقف شمسية — منشأة حكومية",
+                "en": "Solar Parking Canopy — Government Facility",
+                "image": "assets/img/brochure/solar-canopy.jpg"
+            }
+        ]
+    },
+    "records": [
+        {
+            "type": "completed",
+            "project": {
+                "ar": "سكن الضباط والأفراد",
+                "en": "Officers & Personnel Housing"
+            },
+            "client": "Sahari Maintenance Services Ltd.",
+            "location": {
+                "ar": "مدينة الملك فهد الطبية، الدمام",
+                "en": "KFMC, Dammam"
+            },
+            "scope": {
+                "ar": "توريد وتركيب وصيانة وتشغيل نظام تكييف زامل DX لـ 32 مبنى",
+                "en": "Supply, install, maintain & operate 32-building Zamil DX AC system"
+            },
+            "year": "2024"
+        },
+        {
+            "type": "completed",
+            "project": {
+                "ar": "العامر مول",
+                "en": "Al Amer Mall"
+            },
+            "client": "Takamul Aloula Co.",
+            "location": {
+                "ar": "الأحساء",
+                "en": "Al Ahsa"
+            },
+            "scope": {
+                "ar": "صيانة وتشغيل تشلرات TRANE",
+                "en": "TRANE chiller maintenance & operation"
+            },
+            "year": "2024"
+        },
+        {
+            "type": "completed",
+            "project": {
+                "ar": "المقر الرئيسي لأملاك العقارية",
+                "en": "Amalak Real Estate HQ"
+            },
+            "client": "Amalak Real Estate Co.",
+            "location": {
+                "ar": "الدمام",
+                "en": "Dammam"
+            },
+            "scope": {
+                "ar": "توريد وتركيب نظام توشيبا VRF",
+                "en": "Supply & install Toshiba VRF AC system"
+            },
+            "year": "2024"
+        },
+        {
+            "type": "completed",
+            "project": {
+                "ar": "توب كافيه",
+                "en": "Top Café"
+            },
+            "client": "Grillo Restaurants Group",
+            "location": {
+                "ar": "الجبيل",
+                "en": "Jubail"
+            },
+            "scope": {
+                "ar": "توريد وتركيب نظام LG VRF",
+                "en": "Supply & install LG VRF AC system"
+            },
+            "year": "2023"
+        },
+        {
+            "type": "completed",
+            "project": {
+                "ar": "برج سيف",
+                "en": "Saif Tower"
+            },
+            "client": "Saif Al-Khalawi",
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "scope": {
+                "ar": "توريد وتركيب تهوية Rosenberg للقبو والأدوار",
+                "en": "Supply & install Rosenberg ventilation for basement & floors"
+            },
+            "year": "2023"
+        },
+        {
+            "type": "completed",
+            "project": {
+                "ar": "شقة سكنية",
+                "en": "Residential Apartment"
+            },
+            "client": "Eng. Ahmed Al-Mulla",
+            "location": {
+                "ar": "الدمام",
+                "en": "Dammam"
+            },
+            "scope": {
+                "ar": "توريد وتركيب تكييف LG DX وسباكة وكهرباء",
+                "en": "Supply & install LG DX AC, plumbing & electrical"
+            },
+            "year": "2023"
+        },
+        {
+            "type": "completed",
+            "project": {
+                "ar": "مقر ترابط العربية للمقاولات",
+                "en": "Tarabeth Arabia Contracting HQ"
+            },
+            "client": "Tarabeth Arabia for Contracting",
+            "location": {
+                "ar": "الخبر — أونيكس",
+                "en": "Al Khobar — Onyx"
+            },
+            "scope": {
+                "ar": "توريد وتركيب نظام فوجي DX",
+                "en": "Supply & install Fuji DX AC system"
+            },
+            "year": "2023"
+        },
+        {
+            "type": "progress",
+            "project": {
+                "ar": "دوبلكس سكني",
+                "en": "Residential Duplex"
+            },
+            "client": "Hamad Al-Athath",
+            "location": {
+                "ar": "الدمام",
+                "en": "Dammam"
+            },
+            "scope": {
+                "ar": "توريد وتركيب نظام Gree DX",
+                "en": "Supply & install Gree DX AC system"
+            },
+            "progress": 90
+        },
+        {
+            "type": "progress",
+            "project": {
+                "ar": "فيلا سكنية",
+                "en": "Residential Villa"
+            },
+            "client": "Salman Al-Balawi",
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "scope": {
+                "ar": "توريد وتركيب نظام Carrier DX",
+                "en": "Supply & install Carrier DX AC system"
+            },
+            "progress": 90
+        },
+        {
+            "type": "progress",
+            "project": {
+                "ar": "مقر بنات الإمارة للمقاولات",
+                "en": "Bunat Al-Emarah Contracting HQ"
+            },
+            "client": "Bunat Al-Emarah for Contracting",
+            "location": {
+                "ar": "الخبر — الفردان",
+                "en": "Al Khobar — Al-Fardan"
+            },
+            "scope": {
+                "ar": "توريد وتركيب نظام LG VRF",
+                "en": "Supply & install LG VRF AC system"
+            },
+            "progress": 85
+        },
+        {
+            "type": "leadership",
+            "project": {
+                "ar": "فندق خشمان الدوسري 1",
+                "en": "Khushman Al-Dosary Hotel 1"
+            },
+            "client": "Khushman Al-Dosary Holding",
+            "location": {
+                "ar": "الأحساء",
+                "en": "Al Ahsa"
+            },
+            "scope": {
+                "ar": "تصميم وتوريد وتركيب LG VRF + سباكة وكهرباء ومكافحة حريق",
+                "en": "Design, supply & install LG VRF + plumbing, electrical & firefighting"
+            }
+        },
+        {
+            "type": "leadership",
+            "project": {
+                "ar": "فندق خشمان الدوسري 2",
+                "en": "Khushman Al-Dosary Hotel 2"
+            },
+            "client": "Khushman Al-Dosary Holding",
+            "location": {
+                "ar": "الخبر — العليا",
+                "en": "Al Khobar — Olaya"
+            },
+            "scope": {
+                "ar": "تصميم وتوريد وتركيب LG VRF + سباكة وكهرباء",
+                "en": "Design, supply & install LG VRF + plumbing & electrical"
+            }
+        },
+        {
+            "type": "leadership",
+            "project": {
+                "ar": "رتال القيروان (178 فيلا)",
+                "en": "Retal Al-Qairawan (178 Villas)"
+            },
+            "client": "Retal Co.",
+            "location": {
+                "ar": "الدمام — القيروان",
+                "en": "Dammam — Qairawan"
+            },
+            "scope": {
+                "ar": "تصميم وتوريد وتركيب زامل DX + سباكة وكهرباء",
+                "en": "Design, supply & install Zamil DX AC + plumbing & electrical"
+            }
+        },
+        {
+            "type": "leadership",
+            "project": {
+                "ar": "رتال العالي (76 فيلا)",
+                "en": "Retal Al-Aali (76 Villas)"
+            },
+            "client": "Retal Co.",
+            "location": {
+                "ar": "الراكة",
+                "en": "Rakah"
+            },
+            "scope": {
+                "ar": "تصميم وتوريد وتركيب Gree DX",
+                "en": "Design, supply & install Gree DX AC"
+            }
+        },
+        {
+            "type": "leadership",
+            "project": {
+                "ar": "مجمع فلل كيان 1 و2",
+                "en": "Kayan 1 & 2 Villa Complex"
+            },
+            "client": "Binyan Contracting Co.",
+            "location": {
+                "ar": "القيروان",
+                "en": "Al-Qairawan"
+            },
+            "scope": {
+                "ar": "تصميم وتوريد وتركيب Daikin DX",
+                "en": "Design, supply & install Daikin DX AC"
+            }
+        },
+        {
+            "type": "leadership",
+            "project": {
+                "ar": "برج سيف",
+                "en": "Saif Tower"
+            },
+            "client": "Saif Al-Khalawi",
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "scope": {
+                "ar": "تصميم وتوريد وتركيب Trane TVR",
+                "en": "Design, supply & install Trane TVR AC"
+            }
+        },
+        {
+            "type": "leadership",
+            "project": {
+                "ar": "مبنى مقابل السفارة الأمريكية",
+                "en": "Building Opposite US Embassy"
+            },
+            "client": "Commercial Client",
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "scope": {
+                "ar": "تصميم وتوريد وتركيب Hitachi VRF",
+                "en": "Design, supply & install Hitachi VRF AC"
+            }
+        },
+        {
+            "type": "leadership",
+            "project": {
+                "ar": "نيوم — مباني البحور الطويلة",
+                "en": "NEOM — Long Span Buildings"
+            },
+            "client": "Al-Tamimi",
+            "location": {
+                "ar": "شرما — نيوم",
+                "en": "Sharma — NEOM"
+            },
+            "scope": {
+                "ar": "تصميم وتوريد وتركيب LG VRF + DX",
+                "en": "Design, supply & install LG VRF + DX AC"
+            }
+        },
+        {
+            "type": "leadership",
+            "project": {
+                "ar": "نيوم — أمالا 01 و02 و03",
+                "en": "NEOM — Amala 01, 02 & 03"
+            },
+            "client": "Daikin",
+            "location": {
+                "ar": "نيوم",
+                "en": "NEOM"
+            },
+            "scope": {
+                "ar": "توريد وتركيب Daikin VRV",
+                "en": "Supply & install Daikin VRV AC"
+            }
+        },
+        {
+            "type": "leadership",
+            "project": {
+                "ar": "برج عبدالكريم (5 أدوار)",
+                "en": "Abdulkarim Tower (5 Floors)"
+            },
+            "client": "Abdulkarim Co.",
+            "location": {
+                "ar": "الخبر",
+                "en": "Al Khobar"
+            },
+            "scope": {
+                "ar": "توريد وتركيب SKM CHW FCU + Daikin VRV",
+                "en": "Supply & install SKM CHW FCU's + Daikin VRV AC"
+            }
+        }
+    ],
+    "partners": [
+        {
+            "name": "Saudi Aramco",
+            "logo": "assets/img/partners/aramco.png"
+        },
+        {
+            "name": "Ajdan",
+            "logo": "assets/img/partners/ajdan.png"
+        },
+        {
+            "name": "Chevron",
+            "logo": "assets/img/partners/cheveron.png"
+        },
+        {
+            "name": "PIF",
+            "logo": "assets/img/partners/public_invest.png"
+        },
+        {
+            "name": "ROSHN",
+            "logo": "assets/img/partners/roshin.png"
+        },
+        {
+            "name": "Saudi Electricity Co.",
+            "logo": "assets/img/partners/saudia_electric_company.png"
+        },
+        {
+            "name": "Royal Commission",
+            "logo": "assets/img/partners/royal_commission.png"
+        },
+        {
+            "name": "Retal",
+            "logo": "assets/img/partners/retal.png"
+        },
+        {
+            "name": "Nobu Hotels",
+            "logo": "assets/img/partners/nobu-hotels.png"
+        },
+        {
+            "name": "Magrabi",
+            "logo": "assets/img/partners/magrabi.png"
+        },
+        {
+            "name": "Kharafi",
+            "logo": "assets/img/partners/khrafy.png"
+        },
+        {
+            "name": "Shubaily Grand Mall",
+            "logo": "assets/img/partners/grand_mall.png"
+        },
+        {
+            "name": "Ajyal",
+            "logo": "assets/img/partners/ajayal.png"
+        },
+        {
+            "name": "Dhahran Expo",
+            "logo": "assets/img/partners/dharan_expo.png"
+        },
+        {
+            "name": "Mazaya",
+            "logo": "assets/img/partners/mazaya.png"
+        },
+        {
+            "name": "Europlast",
+            "logo": "assets/img/partners/ep.png"
+        },
+        {
+            "name": "Jabeen",
+            "logo": "assets/img/partners/jabeen.png"
+        },
+        {
+            "name": "APEX",
+            "logo": "assets/img/partners/apex.png"
+        },
+        {
+            "name": "Sky Hotel",
+            "logo": "assets/img/partners/sky_hotel.png"
+        },
+        {
+            "name": "Hemam",
+            "logo": "assets/img/partners/hemmam.png"
+        },
+        {
+            "name": "Hayal",
+            "logo": "assets/img/partners/hayal.png"
+        },
+        {
+            "name": "Engineering",
+            "logo": "assets/img/partners/engineering.png"
+        }
+    ],
+    "certificates": [
+        {
+            "id": "iso-9001",
+            "title": {
+                "ar": "نظام إدارة الجودة",
+                "en": "Quality Management"
+            },
+            "code": "ISO 9001:2015",
+            "issuer": "IBC",
+            "image": "assets/img/docs/iso-9001.jpg"
+        },
+        {
+            "id": "iso-14001",
+            "title": {
+                "ar": "نظام الإدارة البيئية",
+                "en": "Environmental Management"
+            },
+            "code": "ISO 14001:2015",
+            "issuer": "IBC",
+            "image": "assets/img/docs/iso-14001.jpg"
+        },
+        {
+            "id": "iso-45001",
+            "title": {
+                "ar": "الصحة والسلامة المهنية",
+                "en": "Occupational Health & Safety"
+            },
+            "code": "ISO 45001:2018",
+            "issuer": "IBC",
+            "image": "assets/img/docs/iso-45001.jpg"
+        },
+        {
+            "id": "cr",
+            "title": {
+                "ar": "شهادة السجل التجاري",
+                "en": "Commercial Registration"
+            },
+            "code": "7039320465",
+            "issuer": {
+                "ar": "وزارة التجارة",
+                "en": "Ministry of Commerce"
+            },
+            "image": "assets/img/docs/cr.jpg"
+        },
+        {
+            "id": "chamber",
+            "title": {
+                "ar": "عضوية غرفة الشرقية",
+                "en": "Asharqia Chamber Membership"
+            },
+            "code": "1091352",
+            "issuer": {
+                "ar": "غرفة الشرقية",
+                "en": "Asharqia Chamber"
+            },
+            "image": "assets/img/docs/chamber.jpg"
+        },
+        {
+            "id": "vat",
+            "title": {
+                "ar": "شهادة التسجيل في ضريبة القيمة المضافة",
+                "en": "VAT Registration"
+            },
+            "code": "ZATCA",
+            "issuer": {
+                "ar": "هيئة الزكاة والضريبة والجمارك",
+                "en": "ZATCA"
+            },
+            "image": "assets/img/docs/vat.jpg"
+        },
+        {
+            "id": "address",
+            "title": {
+                "ar": "إثبات العنوان الوطني",
+                "en": "National Address Proof"
+            },
+            "code": "ECAA7518",
+            "issuer": {
+                "ar": "سبل",
+                "en": "SPL"
+            },
+            "image": "assets/img/docs/address.jpg"
+        },
+        {
+            "id": "saudization",
+            "title": {
+                "ar": "شهادة التوطين",
+                "en": "Saudization Certificate"
+            },
+            "code": "235984-19690843",
+            "issuer": {
+                "ar": "قوى",
+                "en": "Qiwa"
+            },
+            "image": "assets/img/docs/cert-c.jpg"
+        },
+        {
+            "id": "wps",
+            "title": {
+                "ar": "شهادة نظام حماية الأجور",
+                "en": "Wage Protection Certificate"
+            },
+            "code": "152862-36364516",
+            "issuer": {
+                "ar": "قوى",
+                "en": "Qiwa"
+            },
+            "image": "assets/img/docs/cert-d.jpg"
+        },
+        {
+            "id": "debts",
+            "title": {
+                "ar": "شهادة المديونيات",
+                "en": "Debts Certificate"
+            },
+            "code": "551542-10834087",
+            "issuer": {
+                "ar": "قوى",
+                "en": "Qiwa"
+            },
+            "image": "assets/img/docs/cert-a.jpg"
+        }
+    ],
+    "equipment": [
+        {
+            "id": "eq1",
+            "name": {
+                "en": "Excavator",
+                "ar": "حفار"
+            },
+            "qty": "9",
+            "icon": "fa-solid fa-person-digging"
+        },
+        {
+            "id": "eq2",
+            "name": {
+                "en": "Front Loader",
+                "ar": "لودر أمامي"
+            },
+            "qty": "7",
+            "icon": "fa-solid fa-truck-front"
+        },
+        {
+            "id": "eq3",
+            "name": {
+                "en": "Bulldozer",
+                "ar": "بلدوزر"
+            },
+            "qty": "4",
+            "icon": "fa-solid fa-tractor"
+        },
+        {
+            "id": "eq4",
+            "name": {
+                "en": "Grader",
+                "ar": "جريدر"
+            },
+            "qty": "1",
+            "icon": "fa-solid fa-road"
+        },
+        {
+            "id": "eq5",
+            "name": {
+                "en": "Back-Hoe Loader",
+                "ar": "باكهو لودر"
+            },
+            "qty": "3",
+            "icon": "fa-solid fa-person-digging"
+        },
+        {
+            "id": "eq6",
+            "name": {
+                "en": "Bob Cat",
+                "ar": "بوب كات"
+            },
+            "qty": "2",
+            "icon": "fa-solid fa-tractor"
+        },
+        {
+            "id": "eq7",
+            "name": {
+                "en": "Crane 50 Ton",
+                "ar": "رافعة 50 طن"
+            },
+            "qty": "1",
+            "icon": "fa-solid fa-building-circle-arrow-right"
+        },
+        {
+            "id": "eq8",
+            "name": {
+                "en": "Conductor Puller",
+                "ar": "ساحب موصلات"
+            },
+            "qty": "2 Sets",
+            "icon": "fa-solid fa-gears"
+        },
+        {
+            "id": "eq9",
+            "name": {
+                "en": "U/G Cable Pulling Machine",
+                "ar": "ماكينة سحب كابلات أرضية"
+            },
+            "qty": "2",
+            "icon": "fa-solid fa-gears"
+        },
+        {
+            "id": "eq10",
+            "name": {
+                "en": "Cable Pulling Rollers",
+                "ar": "بكرات سحب الكابلات"
+            },
+            "qty": "1000",
+            "icon": "fa-solid fa-circle-nodes"
+        },
+        {
+            "id": "eq11",
+            "name": {
+                "en": "Conductor Pulling Roller",
+                "ar": "بكرات سحب الموصلات"
+            },
+            "qty": "500",
+            "icon": "fa-solid fa-circle-nodes"
+        },
+        {
+            "id": "eq12",
+            "name": {
+                "en": "Drum Stand",
+                "ar": "حامل بكرات"
+            },
+            "qty": "6",
+            "icon": "fa-solid fa-dharmachakra"
+        },
+        {
+            "id": "eq13",
+            "name": {
+                "en": "Pilot Wire",
+                "ar": "سلك دليل"
+            },
+            "qty": "35000 m",
+            "icon": "fa-solid fa-route"
+        },
+        {
+            "id": "eq14",
+            "name": {
+                "en": "Dump Truck 16 m³",
+                "ar": "قلاب 16 م³"
+            },
+            "qty": "5",
+            "icon": "fa-solid fa-truck"
+        },
+        {
+            "id": "eq15",
+            "name": {
+                "en": "Dump Truck 24 m³",
+                "ar": "قلاب 24 م³"
+            },
+            "qty": "13",
+            "icon": "fa-solid fa-truck"
+        },
+        {
+            "id": "eq16",
+            "name": {
+                "en": "Water Tanker",
+                "ar": "صهريج مياه"
+            },
+            "qty": "2",
+            "icon": "fa-solid fa-truck-droplet"
+        },
+        {
+            "id": "eq17",
+            "name": {
+                "en": "Boom Truck",
+                "ar": "شاحنة بذراع رافعة"
+            },
+            "qty": "2",
+            "icon": "fa-solid fa-truck-pickup"
+        },
+        {
+            "id": "eq18",
+            "name": {
+                "en": "Transport Bus",
+                "ar": "حافلة نقل"
+            },
+            "qty": "2",
+            "icon": "fa-solid fa-bus"
+        },
+        {
+            "id": "eq19",
+            "name": {
+                "en": "Toyota Hilux",
+                "ar": "تويوتا هايلكس"
+            },
+            "qty": "7",
+            "icon": "fa-solid fa-truck-pickup"
+        },
+        {
+            "id": "eq20",
+            "name": {
+                "en": "Isuzu Pickup",
+                "ar": "إيسوزو بيك أب"
+            },
+            "qty": "8",
+            "icon": "fa-solid fa-truck-pickup"
+        },
+        {
+            "id": "eq21",
+            "name": {
+                "en": "Employee Vehicles",
+                "ar": "سيارات الموظفين"
+            },
+            "qty": "10",
+            "icon": "fa-solid fa-car"
+        },
+        {
+            "id": "eq22",
+            "name": {
+                "en": "Jack Hammers",
+                "ar": "مطارق هدم"
+            },
+            "qty": "10",
+            "icon": "fa-solid fa-hammer"
+        },
+        {
+            "id": "eq23",
+            "name": {
+                "en": "Vibratory Roller Compactor",
+                "ar": "هراس اهتزازي"
+            },
+            "qty": "3",
+            "icon": "fa-solid fa-road"
+        },
+        {
+            "id": "eq24",
+            "name": {
+                "en": "Scaffolding Material",
+                "ar": "سقالات"
+            },
+            "qty": "As required",
+            "icon": "fa-solid fa-bars-staggered"
+        },
+        {
+            "id": "eq25",
+            "name": {
+                "en": "Civil / Mechanical / Electric Tools",
+                "ar": "عدد مدنية وميكانيكية وكهربائية"
+            },
+            "qty": "As required",
+            "icon": "fa-solid fa-toolbox"
+        },
+        {
+            "id": "eq26",
+            "name": {
+                "en": "Hand Tools",
+                "ar": "عدد يدوية"
+            },
+            "qty": "As required",
+            "icon": "fa-solid fa-screwdriver-wrench"
+        }
+    ],
+    "gallery": [
+        "assets/img/brochure/team-photo.jpg",
+        "assets/img/brochure/sadeeq-site.jpg",
+        "assets/img/brochure/ishraqah-site.jpg",
+        "assets/img/brochure/solar-roof.jpg",
+        "assets/img/brochure/ajdan-island.jpg",
+        "assets/img/brochure/dammam-site.jpg",
+        "assets/img/projects/imi-industrial/05.jpg",
+        "assets/img/projects/infinity-corniche/04.jpg",
+        "assets/img/projects/chevron/04.jpg",
+        "assets/img/projects/mamdouh-villa/09.jpg",
+        "assets/img/projects/shubaily-mall/06.jpg",
+        "assets/img/projects/sky-hotel/02.jpg"
+    ],
+    "inquiries": []
+}

@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Support\Boot;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\View\View;
+
+/**
+ * Renders any ERP / portal page by name: /erp/{page}, /portal/{page}
+ * (also accepts the legacy "{page}.html" links used inside the UI).
+ * ERP pages are permission-checked against the role's modules.
+ */
+class PageController extends Controller
+{
+    /** Pages that are not menu modules but belong to one (for permissions) */
+    private const ERP_PAGE_MODULE = ['project' => 'projects'];
+
+    private const PORTAL_ALIASES = ['dashboard' => 'index'];
+
+    public function __invoke(Request $request): View|Response
+    {
+        // read by name: route defaults (`area`) come after URL parameters positionally
+        $area = $request->route('area');
+        $page = preg_replace('/\.html$/', '', (string) $request->route('page', 'dashboard'));
+
+        if ($area === 'portal') {
+            $view = 'portal.pages.'.(self::PORTAL_ALIASES[$page] ?? $page);
+            abort_unless(view()->exists($view) && $page !== 'login', 404);
+
+            return view($view, ['boot' => Boot::portal()]);
+        }
+
+        $page = $page === 'index' ? 'dashboard' : $page;
+        $view = "erp.pages.$page";
+        abort_unless(view()->exists($view) && $page !== 'login', 404);
+
+        $module = self::ERP_PAGE_MODULE[$page] ?? $page;
+        if (! $request->user()->canAccess($module)) {
+            return response()->view('erp.forbidden', ['boot' => Boot::erp(), 'module' => $module], 403);
+        }
+
+        return view($view, ['boot' => Boot::erp()]);
+    }
+}

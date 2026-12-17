@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>UPC campaign post template</title>
+<!-- 1080x1350 social posts. Open with #<json> : {type:'intro'|'project'|'service'|'clients', ...} — see build-posts.js -->
+<link rel="stylesheet" href="../../backend/public/vendor/fontawesome/css/all.min.css">
+<style>
+  @font-face { font-family: 'Tajawal'; font-weight: 500; src: url('../../backend/public/assets/fonts/Tajawal-500-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'Tajawal'; font-weight: 700; src: url('../../backend/public/assets/fonts/Tajawal-700-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'Tajawal'; font-weight: 800; src: url('../../backend/public/assets/fonts/Tajawal-800-arabic.woff2') format('woff2'); }
+  @font-face { font-family: 'TajawalL'; font-weight: 700; src: url('../../backend/public/assets/fonts/Tajawal-700-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'Playfair'; font-weight: 600; src: url('../../backend/public/assets/fonts/PlayfairDisplay-600-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('../../backend/public/assets/fonts/Inter-600-latin.woff2') format('woff2'); }
+  :root { --navy: #0B1736; --navy2: #132247; --deep: #070F24; --orange: #F7941D; --orange2: #FFAB4D; --muted: #C9CDD6; --grey: #8C93A6; --sand: #F4EFE6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; font-family: 'Tajawal', 'TajawalL', sans-serif; color: #fff; background: var(--deep); }
+  .post { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: radial-gradient(120% 80% at 100% 0%, #1A2B57 0%, var(--navy) 48%, var(--deep) 100%); }
+  .post::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 54px 54px; }
+  .post > * { position: absolute; z-index: 2; }
+
+  /* header + footer */
+  .head { top: 56px; right: 64px; left: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { height: 70px; }
+  .brand b { display: block; font-size: 26px; font-weight: 800; }
+  .brand small { display: block; font-family: 'Inter'; font-weight: 600; font-size: 11.5px; letter-spacing: 3px; color: var(--grey); direction: ltr; text-align: right; }
+  .tag { padding: 10px 24px; border-radius: 999px; font-size: 22px; font-weight: 800; background: var(--orange); color: var(--navy); }
+  .tag.done { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.22); }
+  .tag i { margin-left: 8px; }
+  .foot { bottom: 0; left: 0; right: 0; height: 96px; display: flex; align-items: center; justify-content: space-between; padding: 0 64px 10px; border-top: 1px solid rgba(255,255,255,.1); background: rgba(7,15,36,.55); }
+  .foot span { font-family: 'Inter'; font-weight: 600; font-size: 23px; color: var(--muted); direction: ltr; }
+  .foot span i { color: var(--orange); margin-right: 10px; }
+  .bar { bottom: 0; left: 0; right: 0; height: 10px; background: var(--orange); z-index: 5; }
+
+  /* type */
+  .kick { display: flex; align-items: center; gap: 14px; color: var(--orange2); font-weight: 700; font-size: 28px; margin-bottom: 14px; }
+  .kick::before { content: ""; width: 46px; height: 3px; background: var(--orange); }
+  h1 { font-weight: 800; font-size: 74px; line-height: 1.18; }
+  h1 em { font-style: normal; color: var(--orange); }
+  h1.sm { font-size: 60px; }
+  .sub { margin-top: 16px; font-size: 29px; font-weight: 500; color: var(--muted); line-height: 1.55; }
+  .sub i { color: var(--orange); margin-left: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .chips span { padding: 9px 22px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); font-size: 23px; font-weight: 700; }
+  .chips span.o { background: var(--orange); border-color: var(--orange); color: var(--navy); }
+  .big { font-family: 'Playfair'; font-weight: 600; line-height: 1; color: rgba(255,255,255,.045); direction: ltr; z-index: 1 !important; }
+
+  /* media */
+  .arch { border-radius: 999px 999px 0 0; overflow: hidden; box-shadow: 0 34px 70px rgba(0,0,0,.45); }
+  .arch img, .rnd img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .arch-ol { border: 3px solid var(--orange); border-radius: 999px 999px 0 0; opacity: .7; }
+  .rnd { border-radius: 22px; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,.4); border: 6px solid rgba(255,255,255,.92); }
+  .arcade { display: grid; gap: 14px; align-items: end; }
+  .arcade div { border-radius: 999px 999px 0 0; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.4); }
+  .arcade img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* service */
+  .ic { width: 112px; height: 112px; border-radius: 30px; background: var(--orange); color: var(--navy); display: grid; place-items: center; font-size: 54px; margin-bottom: 26px; box-shadow: 0 20px 40px rgba(247,148,29,.25); }
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 26px; margin-top: 30px; }
+  .list div { display: flex; align-items: center; gap: 14px; font-size: 27px; font-weight: 700; padding: 16px 20px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+  .list i { color: var(--orange); font-size: 24px; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stats div { padding: 22px 12px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); text-align: center; }
+  .stats b { display: block; font-family: 'Inter'; font-weight: 600; font-size: 52px; color: var(--orange); direction: ltr; }
+  .stats small { display: block; margin-top: 6px; font-size: 21px; font-weight: 700; color: var(--muted); }
+
+  /* clients */
+  .logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .logos div { height: 130px; border-radius: 20px; background: #fff; display: grid; place-items: center; padding: 18px; }
+  .logos div.dk { background: var(--navy2); border: 1px solid rgba(255,255,255,.16); }
+  .logos img { max-width: 100%; max-height: 92px; object-fit: contain; }
+  .cta { display: flex; gap: 16px; }
+  .cta > span { flex: 1; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 22px; border-radius: 20px; font-size: 27px; font-weight: 800; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); }
+  .cta > span.o { background: var(--orange); border-color: var(--orange); color: var(--navy); }
+  .cta span .lt { font-family: 'Inter'; font-weight: 600; direction: ltr; }
+</style>
+</head>
+<body>
+<div class="post" id="post"></div>
+<script>
+  const d = JSON.parse(decodeURIComponent(location.hash.slice(1) || '{}'));
+  const IMG = p => '../../backend/public/' + p;
+  const img = (p, pos) => `<img src="${IMG(p)}" style="${pos ? 'object-position:' + pos : ''}">`;
+  const head = tag => `<div class="head"><div class="brand"><img src="${IMG('assets/img/brand/logo-light.png')}"><div><b>الترا بروجرس للمقاولات</b><small>ULTRA PROGRESS CONTRACTING</small></div></div>${tag || ''}</div>`;
+  const foot = `<div class="foot"><span><i class="fa-solid fa-globe"></i>contracting.ultra-progress.com</span><span><i class="fa-brands fa-whatsapp"></i>+966 55 126 1510</span></div><div class="bar"></div>`;
+  const chips = (a, firstO) => `<div class="chips">${(a || []).map((c, i) => `<span class="${firstO && i === 0 ? 'o' : ''}">${c}</span>`).join('')}</div>`;
+  let html = '';
+
+  if (d.type === 'intro') {
+    html = `<div class="big" style="left:20px;top:150px;font-size:330px">UPC</div>${head()}
+      <div style="top:200px;right:64px;left:64px">
+        <div class="kick">${d.kicker}</div>
+        <h1>${d.title}</h1>
+        <div class="sub">${d.sub}</div>
+      </div>
+      ${d.stats ? `<div class="stats" style="top:640px;right:64px;left:64px">${d.stats.map(s => `<div><b>${s[0]}</b><small>${s[1]}</small></div>`).join('')}</div>` : ''}
+      <div class="arcade" style="bottom:96px;left:64px;right:64px;height:${d.stats ? 440 : 610}px;grid-template-columns:.9fr 1.2fr .9fr 1.2fr">
+        ${d.imgs.map((p, i) => `<div style="height:${i % 2 ? 100 : 78}%">${img(p)}</div>`).join('')}
+      </div>${foot}`;
+
+  } else if (d.type === 'project') {
+    const ongoing = d.status === 'ongoing';
+    const tag = `<span class="tag ${ongoing ? '' : 'done'}"><i class="fa-solid ${ongoing ? 'fa-person-digging' : 'fa-circle-check'}"></i>${ongoing ? 'قيد التنفيذ' : 'مشروع منجز'}</span>`;
+    html = `${head(tag)}
+      <div class="arch-ol" style="top:196px;left:84px;width:600px;height:640px"></div>
+      <div class="arch" style="top:176px;left:64px;width:600px;height:640px">${img(d.imgs[0], d.pos)}</div>
+      <div class="rnd" style="top:250px;right:64px;width:330px;height:270px">${img(d.imgs[1])}</div>
+      <div class="rnd" style="top:546px;right:64px;width:330px;height:270px">${img(d.imgs[2])}</div>
+      <div style="top:870px;right:64px;left:64px">
+        <div class="kick">${d.kicker}</div>
+        <h1 class="${d.title.length > 22 ? 'sm' : ''}">${d.title}</h1>
+        <div class="sub"><i class="fa-solid fa-location-dot"></i>${d.loc}</div>
+        ${chips(d.chips, true)}
+      </div>${foot}`;
+
+  } else if (d.type === 'service') {
+    html = `<div class="big" style="left:24px;top:120px;font-size:300px">${d.num}</div>${head(`<span class="tag done">تخصصاتنا</span>`)}
+      <div style="top:190px;right:64px;left:64px">
+        <div class="ic"><i class="${d.icon}"></i></div>
+        <h1 class="${d.title.length > 18 ? 'sm' : ''}">${d.title}</h1>
+        <div class="sub">${d.sub}</div>
+        <div class="list">${d.items.map(t => `<div><i class="fa-solid fa-circle-check"></i>${t}</div>`).join('')}</div>
+      </div>
+      <div class="arcade" style="bottom:96px;left:64px;right:64px;height:420px;grid-template-columns:1fr 1.25fr 1fr">
+        ${d.imgs.map((p, i) => `<div style="height:${i === 1 ? 100 : 80}%">${img(p)}</div>`).join('')}
+      </div>${foot}`;
+
+  } else if (d.type === 'clients') {
+    html = `${head()}
+      <div style="top:200px;right:64px;left:64px">
+        <div class="kick">${d.kicker}</div>
+        <h1>${d.title}</h1>
+        <div class="sub">${d.sub}</div>
+      </div>
+      <div class="logos" style="top:560px;right:64px;left:64px">${d.logos.map(p => `<div class="${/#dark$/.test(p) ? 'dk' : ''}">${img(p.replace(/#dark$/, ''))}</div>`).join('')}</div>
+      <div class="cta" style="bottom:130px;right:64px;left:64px">
+        <span class="o"><i class="fa-brands fa-whatsapp"></i>اطلب عرض سعر</span>
+        <span><i class="fa-solid fa-phone"></i><span class="lt">+966 55 126 1510</span></span>
+      </div>${foot}`;
+  }
+  document.getElementById('post').innerHTML = html;
+</script>
+</body>
+</html>

@@ -1,0 +1,3163 @@
+{
+ "roles": [
+  {
+   "id": "admin",
+   "name": {
+    "ar": "مدير النظام",
+    "en": "System Admin"
+   },
+   "modules": [
+    "*"
+   ]
+  },
+  {
+   "id": "manager",
+   "name": {
+    "ar": "مدير مشاريع",
+    "en": "Project Manager"
+   },
+   "modules": [
+    "dashboard",
+    "projects",
+    "tasks",
+    "daily-reports",
+    "rfi",
+    "submittals",
+    "drawings",
+    "qaqc",
+    "safety",
+    "meetings",
+    "documents",
+    "clients",
+    "client-requests",
+    "procurement",
+    "purchase-orders",
+    "inventory",
+    "fleet",
+    "reports",
+    "notifications"
+   ]
+  },
+  {
+   "id": "sales",
+   "name": {
+    "ar": "مبيعات / CRM",
+    "en": "Sales / CRM"
+   },
+   "modules": [
+    "dashboard",
+    "crm",
+    "crm-leads",
+    "crm-pipeline",
+    "crm-contacts",
+    "crm-companies",
+    "crm-activities",
+    "quotations",
+    "inquiries",
+    "clients",
+    "reports",
+    "notifications"
+   ]
+  },
+  {
+   "id": "accountant",
+   "name": {
+    "ar": "محاسب",
+    "en": "Accountant"
+   },
+   "modules": [
+    "dashboard",
+    "invoices",
+    "payments",
+    "expenses",
+    "quotations",
+    "contracts",
+    "purchase-orders",
+    "suppliers",
+    "payroll",
+    "finance",
+    "reports",
+    "notifications"
+   ]
+  },
+  {
+   "id": "hr",
+   "name": {
+    "ar": "موارد بشرية",
+    "en": "HR"
+   },
+   "modules": [
+    "dashboard",
+    "employees",
+    "attendance",
+    "leaves",
+    "payroll",
+    "timesheets",
+    "reports",
+    "notifications"
+   ]
+  },
+  {
+   "id": "engineer",
+   "name": {
+    "ar": "مهندس موقع",
+    "en": "Site Engineer"
+   },
+   "modules": [
+    "dashboard",
+    "projects",
+    "tasks",
+    "daily-reports",
+    "rfi",
+    "submittals",
+    "drawings",
+    "qaqc",
+    "safety",
+    "timesheets",
+    "notifications"
+   ]
+  },
+  {
+   "id": "worker",
+   "name": {
+    "ar": "عامل / فني موقع",
+    "en": "Site Worker"
+   },
+   "modules": [
+    "dashboard",
+    "tasks",
+    "daily-reports",
+    "safety",
+    "timesheets",
+    "notifications"
+   ]
+  },
+  {
+   "id": "editor",
+   "name": {
+    "ar": "محرر محتوى الموقع",
+    "en": "Website Editor"
+   },
+   "modules": [
+    "dashboard",
+    "cms",
+    "cms-settings",
+    "cms-home",
+    "cms-projects",
+    "cms-services",
+    "cms-partners",
+    "cms-certificates",
+    "cms-equipment",
+    "cms-records",
+    "cms-media",
+    "inquiries",
+    "notifications"
+   ]
+  }
+ ],
+ "users": [
+  {
+   "id": "u1",
+   "name": "م. أحمد الغامدي",
+   "email": "admin@ultra-progress.com",
+   "password": "admin123",
+   "role": "admin",
+   "status": "active",
+   "phone": "+966 55 126 1510"
+  },
+  {
+   "id": "u2",
+   "name": "م. خالد العتيبي",
+   "email": "pm@ultra-progress.com",
+   "password": "pm123",
+   "role": "manager",
+   "status": "active",
+   "phone": "+966 50 000 0002"
+  },
+  {
+   "id": "u3",
+   "name": "سارة القحطاني",
+   "email": "sales@ultra-progress.com",
+   "password": "sales123",
+   "role": "sales",
+   "status": "active",
+   "phone": "+966 50 000 0003"
+  },
+  {
+   "id": "u4",
+   "name": "محمد الزهراني",
+   "email": "finance@ultra-progress.com",
+   "password": "fin123",
+   "role": "accountant",
+   "status": "active",
+   "phone": "+966 50 000 0004"
+  },
+  {
+   "id": "u5",
+   "name": "نورة الشهري",
+   "email": "hr@ultra-progress.com",
+   "password": "hr123",
+   "role": "hr",
+   "status": "active",
+   "phone": "+966 50 000 0005"
+  },
+  {
+   "id": "u6",
+   "name": "م. عمر حسن",
+   "email": "site@ultra-progress.com",
+   "password": "site123",
+   "role": "engineer",
+   "status": "active",
+   "phone": "+966 50 000 0006"
+  },
+  {
+   "id": "u7",
+   "name": "ريم الدوسري",
+   "email": "web@ultra-progress.com",
+   "password": "web123",
+   "role": "editor",
+   "status": "active",
+   "phone": "+966 50 000 0007"
+  },
+  {
+   "id": "u8",
+   "name": "رحمن علي",
+   "email": "worker@ultra-progress.com",
+   "password": "worker123",
+   "role": "worker",
+   "status": "active",
+   "phone": "+966 50 000 0008"
+  }
+ ],
+ "clients": [
+  {
+   "id": "cl-bunat",
+   "name": "Bunat Al-Emarah for Contracting",
+   "nameAr": "بنات الإمارة للمقاولات",
+   "type": "company",
+   "contact": "Eng. Fahad",
+   "email": "client@bunat.sa",
+   "password": "client123",
+   "phone": "+966 50 111 2233",
+   "city": "Al Khobar",
+   "portal": true,
+   "status": "active"
+  },
+  {
+   "id": "cl-athath",
+   "name": "Hamad Al-Athath",
+   "nameAr": "حمد العثاث",
+   "type": "individual",
+   "contact": "Hamad Al-Athath",
+   "email": "hamad@example.com",
+   "password": "client123",
+   "phone": "+966 55 222 3344",
+   "city": "Dammam",
+   "portal": true,
+   "status": "active"
+  },
+  {
+   "id": "cl-balawi",
+   "name": "Salman Al-Balawi",
+   "nameAr": "سلمان البلوي",
+   "type": "individual",
+   "contact": "Salman Al-Balawi",
+   "email": "salman@example.com",
+   "password": "client123",
+   "phone": "+966 56 333 4455",
+   "city": "Al Khobar",
+   "portal": true,
+   "status": "active"
+  },
+  {
+   "id": "cl-amalak",
+   "name": "Amalak Real Estate Co.",
+   "nameAr": "أملاك العقارية",
+   "type": "company",
+   "contact": "Procurement Dept.",
+   "email": "info@amalak.example",
+   "password": "client123",
+   "phone": "+966 13 000 1122",
+   "city": "Dammam",
+   "portal": true,
+   "status": "active"
+  },
+  {
+   "id": "cl-tarabeth",
+   "name": "Tarabeth Arabia for Contracting",
+   "nameAr": "ترابط العربية للمقاولات",
+   "type": "company",
+   "contact": "Admin Office",
+   "email": "info@tarabeth.example",
+   "password": "client123",
+   "phone": "+966 13 000 3344",
+   "city": "Al Khobar",
+   "portal": false,
+   "status": "active"
+  },
+  {
+   "id": "cl-aramco",
+   "name": "Saudi Aramco (Schools Program)",
+   "nameAr": "أرامكو السعودية (برنامج المدارس)",
+   "type": "company",
+   "contact": "Project Office",
+   "email": "",
+   "password": "",
+   "phone": "",
+   "city": "Eastern Province",
+   "portal": false,
+   "status": "active"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "j-bunat",
+   "code": "UPC-26-014",
+   "title": {
+    "ar": "مقر بنات الإمارة للمقاولات",
+    "en": "Bunat Al-Emarah Contracting HQ"
+   },
+   "clientId": "cl-bunat",
+   "location": {
+    "ar": "الخبر — الفردان",
+    "en": "Al Khobar — Al-Fardan"
+   },
+   "scope": {
+    "ar": "توريد وتركيب نظام LG VRF",
+    "en": "Supply & install LG VRF AC system"
+   },
+   "value": 485000,
+   "cost": 351000,
+   "progress": 85,
+   "status": "active",
+   "start": "2026-05-09",
+   "end": "2026-11-15",
+   "manager": "u2",
+   "engineer": "u6",
+   "cover": "assets/img/projects/conciled-hvac/03.jpg",
+   "sitePortfolioId": "",
+   "milestones": [
+    {
+     "title": "اعتماد المخططات والعروض الفنية",
+     "date": "2026-05-19",
+     "done": true
+    },
+    {
+     "title": "توريد الوحدات الخارجية",
+     "date": "2026-06-18",
+     "done": true
+    },
+    {
+     "title": "تمديد مواسير النحاس",
+     "date": "2026-07-28",
+     "done": true
+    },
+    {
+     "title": "تركيب الوحدات الداخلية",
+     "date": "2026-09-06",
+     "done": true
+    },
+    {
+     "title": "التشغيل والاختبار",
+     "date": "2026-10-26",
+     "done": false
+    },
+    {
+     "title": "التسليم النهائي",
+     "date": "2026-11-15",
+     "done": false
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-10-03",
+     "text": {
+      "ar": "اكتمال تركيب 92% من الوحدات الداخلية وبدء اختبارات الضغط.",
+      "en": "92% of indoor units installed; pressure tests started."
+     },
+     "images": [
+      "assets/img/projects/conciled-hvac/04.jpg",
+      "assets/img/projects/conciled-hvac/05.jpg"
+     ]
+    },
+    {
+     "date": "2026-09-19",
+     "text": {
+      "ar": "استلام الدفعة الثانية من الوحدات الخارجية في الموقع.",
+      "en": "Second batch of outdoor units delivered to site."
+     },
+     "images": [
+      "assets/img/projects/conciled-hvac/02.jpg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j-athath",
+   "code": "UPC-26-011",
+   "title": {
+    "ar": "دوبلكس سكني — حمد العثاث",
+    "en": "Residential Duplex — Hamad Al-Athath"
+   },
+   "clientId": "cl-athath",
+   "location": {
+    "ar": "الدمام",
+    "en": "Dammam"
+   },
+   "scope": {
+    "ar": "توريد وتركيب نظام Gree DX",
+    "en": "Supply & install Gree DX AC system"
+   },
+   "value": 96000,
+   "cost": 71500,
+   "progress": 90,
+   "status": "active",
+   "start": "2026-07-03",
+   "end": "2026-10-18",
+   "manager": "u2",
+   "engineer": "u6",
+   "cover": "assets/img/projects/mamdouh-villa/07.jpg",
+   "milestones": [
+    {
+     "title": "الرفع المساحي والتصميم",
+     "date": "2026-07-08",
+     "done": true
+    },
+    {
+     "title": "التوريد",
+     "date": "2026-08-07",
+     "done": true
+    },
+    {
+     "title": "التركيب",
+     "date": "2026-09-16",
+     "done": true
+    },
+    {
+     "title": "التشغيل والتسليم",
+     "date": "2026-10-18",
+     "done": false
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-10-01",
+     "text": {
+      "ar": "تم الانتهاء من التركيب، والتشغيل التجريبي الأسبوع القادم.",
+      "en": "Installation complete; trial run next week."
+     },
+     "images": [
+      "assets/img/projects/mamdouh-villa/12.jpg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "j-balawi",
+   "code": "UPC-26-009",
+   "title": {
+    "ar": "فيلا سكنية — سلمان البلوي",
+    "en": "Residential Villa — Salman Al-Balawi"
+   },
+   "clientId": "cl-balawi",
+   "location": {
+    "ar": "الخبر",
+    "en": "Al Khobar"
+   },
+   "scope": {
+    "ar": "توريد وتركيب نظام Carrier DX",
+    "en": "Supply & install Carrier DX AC system"
+   },
+   "value": 118000,
+   "cost": 88000,
+   "progress": 90,
+   "status": "active",
+   "start": "2026-06-08",
+   "end": "2026-10-16",
+   "manager": "u2",
+   "engineer": "u6",
+   "cover": "assets/img/projects/qimam-villas/03.jpg",
+   "milestones": [
+    {
+     "title": "التصميم",
+     "date": "2026-06-13",
+     "done": true
+    },
+    {
+     "title": "التوريد",
+     "date": "2026-07-18",
+     "done": true
+    },
+    {
+     "title": "التركيب",
+     "date": "2026-09-11",
+     "done": true
+    },
+    {
+     "title": "التسليم",
+     "date": "2026-10-16",
+     "done": false
+    }
+   ],
+   "updates": []
+  },
+  {
+   "id": "j-ajyal",
+   "code": "UPC-26-006",
+   "title": {
+    "ar": "أجيال مول — أعمال MEP",
+    "en": "Ajyal Mall — MEP Works"
+   },
+   "clientId": "",
+   "clientName": "Ajyal",
+   "location": {
+    "ar": "الظهران",
+    "en": "Dhahran"
+   },
+   "scope": {
+    "ar": "أنظمة MEP وبنية كهربائية",
+    "en": "MEP systems & electrical infrastructure"
+   },
+   "value": 0,
+   "cost": 0,
+   "progress": 45,
+   "status": "active",
+   "start": "2026-03-20",
+   "end": "2027-05-14",
+   "manager": "u2",
+   "engineer": "u6",
+   "cover": "assets/img/brochure/ajyal-render.jpg",
+   "sitePortfolioId": "ajyal-mall",
+   "milestones": [
+    {
+     "title": "الأعمال الأولية",
+     "date": "2026-04-09",
+     "done": true
+    },
+    {
+     "title": "التمديدات",
+     "date": "2026-12-05",
+     "done": false
+    },
+    {
+     "title": "التشغيل",
+     "date": "2027-04-24",
+     "done": false
+    }
+   ],
+   "updates": []
+  },
+  {
+   "id": "j-sadeeq",
+   "code": "UPC-26-004",
+   "title": {
+    "ar": "مدرسة صديق الابتدائية — أرامكو",
+    "en": "Sadeeq Primary School — Aramco"
+   },
+   "clientId": "cl-aramco",
+   "location": {
+    "ar": "المنطقة الشرقية",
+    "en": "Eastern Province"
+   },
+   "scope": {
+    "ar": "أساسات وأعمال خرسانية",
+    "en": "Foundations & concrete works"
+   },
+   "value": 0,
+   "cost": 0,
+   "progress": 35,
+   "status": "active",
+   "start": "2026-04-29",
+   "end": "2027-06-23",
+   "manager": "u2",
+   "engineer": "u6",
+   "cover": "assets/img/brochure/sadeeq-site.jpg",
+   "sitePortfolioId": "sadeeq-school",
+   "milestones": [
+    {
+     "title": "أعمال الحفر",
+     "date": "2026-05-09",
+     "done": true
+    },
+    {
+     "title": "الأساسات",
+     "date": "2026-08-27",
+     "done": true
+    },
+    {
+     "title": "الهيكل الخرساني",
+     "date": "2027-02-03",
+     "done": false
+    }
+   ],
+   "updates": []
+  },
+  {
+   "id": "j-amalak",
+   "code": "UPC-24-003",
+   "title": {
+    "ar": "المقر الرئيسي لأملاك العقارية",
+    "en": "Amalak Real Estate HQ"
+   },
+   "clientId": "cl-amalak",
+   "location": {
+    "ar": "الدمام",
+    "en": "Dammam"
+   },
+   "scope": {
+    "ar": "توريد وتركيب نظام توشيبا VRF",
+    "en": "Supply & install Toshiba VRF AC system"
+   },
+   "value": 0,
+   "cost": 0,
+   "progress": 100,
+   "status": "completed",
+   "start": "2024-02-01",
+   "end": "2024-07-30",
+   "manager": "u2",
+   "engineer": "u6",
+   "cover": "assets/img/projects/hemm-building/04.jpg",
+   "milestones": [],
+   "updates": []
+  },
+  {
+   "id": "j-tarabeth",
+   "code": "UPC-23-007",
+   "title": {
+    "ar": "مقر ترابط العربية",
+    "en": "Tarabeth Arabia HQ"
+   },
+   "clientId": "cl-tarabeth",
+   "location": {
+    "ar": "الخبر — أونيكس",
+    "en": "Al Khobar — Onyx"
+   },
+   "scope": {
+    "ar": "توريد وتركيب نظام فوجي DX",
+    "en": "Supply & install Fuji DX AC system"
+   },
+   "value": 0,
+   "cost": 0,
+   "progress": 100,
+   "status": "completed",
+   "start": "2023-03-01",
+   "end": "2023-06-15",
+   "manager": "u2",
+   "engineer": "u6",
+   "cover": "assets/img/projects/hotel-khobar/02.jpg",
+   "milestones": [],
+   "updates": []
+  }
+ ],
+ "invoices": [
+  {
+   "id": "inv1",
+   "number": "INV-2026-001",
+   "clientId": "cl-bunat",
+   "jobId": "j-bunat",
+   "desc": {
+    "ar": "دفعة مقدمة 30%",
+    "en": "Advance payment 30%"
+   },
+   "amount": 145500,
+   "vat": 21825,
+   "total": 167325,
+   "issueDate": "2026-05-14",
+   "dueDate": "2026-05-29",
+   "status": "paid",
+   "paid": 167325
+  },
+  {
+   "id": "inv2",
+   "number": "INV-2026-002",
+   "clientId": "cl-bunat",
+   "jobId": "j-bunat",
+   "desc": {
+    "ar": "مستخلص رقم 1 — توريد الوحدات",
+    "en": "Progress claim #1 — equipment supply"
+   },
+   "amount": 121250,
+   "vat": 18188,
+   "total": 139438,
+   "issueDate": "2026-06-28",
+   "dueDate": "2026-07-28",
+   "status": "paid",
+   "paid": 139438
+  },
+  {
+   "id": "inv3",
+   "number": "INV-2026-003",
+   "clientId": "cl-bunat",
+   "jobId": "j-bunat",
+   "desc": {
+    "ar": "مستخلص رقم 2 — أعمال التركيب",
+    "en": "Progress claim #2 — installation"
+   },
+   "amount": 97000,
+   "vat": 14550,
+   "total": 111550,
+   "issueDate": "2026-09-16",
+   "dueDate": "2026-10-16",
+   "status": "unpaid",
+   "paid": 0
+  },
+  {
+   "id": "inv4",
+   "number": "INV-2026-004",
+   "clientId": "cl-athath",
+   "jobId": "j-athath",
+   "desc": {
+    "ar": "دفعة مقدمة 50%",
+    "en": "Advance payment 50%"
+   },
+   "amount": 48000,
+   "vat": 7200,
+   "total": 55200,
+   "issueDate": "2026-07-06",
+   "dueDate": "2026-07-13",
+   "status": "paid",
+   "paid": 55200
+  },
+  {
+   "id": "inv5",
+   "number": "INV-2026-005",
+   "clientId": "cl-athath",
+   "jobId": "j-athath",
+   "desc": {
+    "ar": "دفعة التركيب 40%",
+    "en": "Installation payment 40%"
+   },
+   "amount": 38400,
+   "vat": 5760,
+   "total": 44160,
+   "issueDate": "2026-09-18",
+   "dueDate": "2026-10-03",
+   "status": "overdue",
+   "paid": 0
+  },
+  {
+   "id": "inv6",
+   "number": "INV-2026-006",
+   "clientId": "cl-balawi",
+   "jobId": "j-balawi",
+   "desc": {
+    "ar": "دفعة مقدمة 50%",
+    "en": "Advance payment 50%"
+   },
+   "amount": 59000,
+   "vat": 8850,
+   "total": 67850,
+   "issueDate": "2026-06-10",
+   "dueDate": "2026-06-18",
+   "status": "paid",
+   "paid": 67850
+  },
+  {
+   "id": "inv7",
+   "number": "INV-2026-007",
+   "clientId": "cl-balawi",
+   "jobId": "j-balawi",
+   "desc": {
+    "ar": "دفعة التركيب",
+    "en": "Installation payment"
+   },
+   "amount": 47200,
+   "vat": 7080,
+   "total": 54280,
+   "issueDate": "2026-09-24",
+   "dueDate": "2026-10-24",
+   "status": "partial",
+   "paid": 30000
+  }
+ ],
+ "payments": [
+  {
+   "id": "pay1",
+   "number": "RCPT-0001",
+   "invoiceId": "inv1",
+   "clientId": "cl-bunat",
+   "amount": 167325,
+   "method": "cheque",
+   "date": "2026-05-14"
+  },
+  {
+   "id": "pay2",
+   "number": "RCPT-0002",
+   "invoiceId": "inv2",
+   "clientId": "cl-bunat",
+   "amount": 139438,
+   "method": "transfer",
+   "date": "2026-06-28"
+  },
+  {
+   "id": "pay3",
+   "number": "RCPT-0003",
+   "invoiceId": "inv4",
+   "clientId": "cl-athath",
+   "amount": 55200,
+   "method": "cheque",
+   "date": "2026-07-06"
+  },
+  {
+   "id": "pay4",
+   "number": "RCPT-0004",
+   "invoiceId": "inv6",
+   "clientId": "cl-balawi",
+   "amount": 67850,
+   "method": "transfer",
+   "date": "2026-06-10"
+  },
+  {
+   "id": "pay5",
+   "number": "RCPT-0005",
+   "invoiceId": "inv7",
+   "clientId": "cl-balawi",
+   "amount": 30000,
+   "method": "cheque",
+   "date": "2026-09-24"
+  }
+ ],
+ "expenses": [
+  {
+   "id": "ex1",
+   "date": "2026-10-04",
+   "category": "fuel",
+   "desc": "وقود معدات الموقع — الخبر",
+   "amount": 3850,
+   "jobId": "j-bunat",
+   "status": "approved"
+  },
+  {
+   "id": "ex2",
+   "date": "2026-09-30",
+   "category": "materials",
+   "desc": "مواسير نحاس وعزل",
+   "amount": 18400,
+   "jobId": "j-bunat",
+   "status": "approved"
+  },
+  {
+   "id": "ex3",
+   "date": "2026-09-27",
+   "category": "transport",
+   "desc": "نقل وحدات خارجية",
+   "amount": 2600,
+   "jobId": "j-athath",
+   "status": "pending"
+  },
+  {
+   "id": "ex4",
+   "date": "2026-09-24",
+   "category": "rent",
+   "desc": "إيجار رافعة 50 طن (يومين)",
+   "amount": 7200,
+   "jobId": "j-sadeeq",
+   "status": "approved"
+  },
+  {
+   "id": "ex5",
+   "date": "2026-09-21",
+   "category": "office",
+   "desc": "مستلزمات مكتبية",
+   "amount": 940,
+   "jobId": "",
+   "status": "approved"
+  }
+ ],
+ "quotations": [
+  {
+   "id": "q1",
+   "number": "QT-2026-031",
+   "client": "Salman Al-Balawi",
+   "subject": "إضافة نظام تهوية للملحق",
+   "amount": 22500,
+   "date": "2026-10-02",
+   "validUntil": "2026-11-01",
+   "status": "sent"
+  },
+  {
+   "id": "q2",
+   "number": "QT-2026-030",
+   "client": "Retal Co.",
+   "subject": "Supply & install DX AC — 40 villas",
+   "amount": 1240000,
+   "date": "2026-09-25",
+   "validUntil": "2026-10-25",
+   "status": "negotiation"
+  },
+  {
+   "id": "q3",
+   "number": "QT-2026-028",
+   "client": "Bunat Al-Emarah for Contracting",
+   "subject": "عقد صيانة سنوي لنظام VRF",
+   "amount": 36000,
+   "date": "2026-09-16",
+   "validUntil": "2026-10-16",
+   "status": "accepted"
+  },
+  {
+   "id": "q4",
+   "number": "QT-2026-025",
+   "client": "Al-Sayed & Partners",
+   "subject": "Solar rooftop 450 kW",
+   "amount": 980000,
+   "date": "2026-09-03",
+   "validUntil": "2026-10-03",
+   "status": "expired"
+  }
+ ],
+ "contracts": [
+  {
+   "id": "ct1",
+   "number": "CT-2026-014",
+   "title": "عقد توريد وتركيب LG VRF — مقر بنات الإمارة",
+   "clientId": "cl-bunat",
+   "jobId": "j-bunat",
+   "value": 485000,
+   "start": "2026-05-09",
+   "end": "2026-11-15",
+   "status": "active",
+   "retention": 5
+  },
+  {
+   "id": "ct2",
+   "number": "CT-2026-011",
+   "title": "عقد تكييف Gree DX — دوبلكس الدمام",
+   "clientId": "cl-athath",
+   "jobId": "j-athath",
+   "value": 96000,
+   "start": "2026-07-03",
+   "end": "2026-10-18",
+   "status": "active",
+   "retention": 0
+  },
+  {
+   "id": "ct3",
+   "number": "CT-2026-009",
+   "title": "عقد تكييف Carrier DX — فيلا الخبر",
+   "clientId": "cl-balawi",
+   "jobId": "j-balawi",
+   "value": 118000,
+   "start": "2026-06-08",
+   "end": "2026-10-16",
+   "status": "active",
+   "retention": 0
+  },
+  {
+   "id": "ct4",
+   "number": "CT-2024-003",
+   "title": "عقد Toshiba VRF — أملاك",
+   "clientId": "cl-amalak",
+   "jobId": "j-amalak",
+   "value": 0,
+   "start": "2024-02-01",
+   "end": "2024-07-30",
+   "status": "closed",
+   "retention": 0
+  }
+ ],
+ "documents": [
+  {
+   "id": "doc1",
+   "title": "عقد المشروع موقّع",
+   "category": "contract",
+   "jobId": "j-bunat",
+   "clientId": "cl-bunat",
+   "shared": true,
+   "file": "assets/img/docs/cr.jpg",
+   "size": "1.2 MB",
+   "date": "2026-05-09"
+  },
+  {
+   "id": "doc2",
+   "title": "المخططات المعتمدة — الدور الأرضي",
+   "category": "drawing",
+   "jobId": "j-bunat",
+   "clientId": "cl-bunat",
+   "shared": true,
+   "file": "assets/img/brochure/feat-site-2.jpg",
+   "size": "3.4 MB",
+   "date": "2026-05-21"
+  },
+  {
+   "id": "doc3",
+   "title": "العرض الفني لوحدات LG VRF",
+   "category": "submittal",
+   "jobId": "j-bunat",
+   "clientId": "cl-bunat",
+   "shared": true,
+   "file": "assets/img/brochure/feat-equipment.jpg",
+   "size": "2.1 MB",
+   "date": "2026-05-23"
+  },
+  {
+   "id": "doc4",
+   "title": "تقرير اختبار الضغط",
+   "category": "report",
+   "jobId": "j-bunat",
+   "clientId": "cl-bunat",
+   "shared": true,
+   "file": "assets/img/brochure/feat-site-1.jpg",
+   "size": "640 KB",
+   "date": "2026-10-03"
+  },
+  {
+   "id": "doc5",
+   "title": "شهادة ISO 9001",
+   "category": "certificate",
+   "jobId": "",
+   "clientId": "",
+   "shared": true,
+   "file": "assets/img/docs/iso-9001.jpg",
+   "size": "420 KB",
+   "date": "2026-03-20"
+  },
+  {
+   "id": "doc6",
+   "title": "عقد التكييف — دوبلكس",
+   "category": "contract",
+   "jobId": "j-athath",
+   "clientId": "cl-athath",
+   "shared": true,
+   "file": "assets/img/docs/chamber.jpg",
+   "size": "900 KB",
+   "date": "2026-07-03"
+  },
+  {
+   "id": "doc7",
+   "title": "تقرير مالي داخلي — هامش الربح",
+   "category": "report",
+   "jobId": "j-bunat",
+   "clientId": "cl-bunat",
+   "shared": false,
+   "file": "",
+   "size": "120 KB",
+   "date": "2026-09-28"
+  }
+ ],
+ "clientRequests": [
+  {
+   "id": "rq1",
+   "number": "REQ-1042",
+   "clientId": "cl-bunat",
+   "jobId": "j-bunat",
+   "type": "change",
+   "subject": "نقل موقع وحدة داخلية في قاعة الاجتماعات",
+   "body": "نرجو نقل الوحدة الداخلية بقاعة الاجتماعات 1.5 متر باتجاه النافذة حسب التصميم الداخلي الجديد.",
+   "priority": "medium",
+   "status": "in_progress",
+   "date": "2026-09-30",
+   "replies": [
+    {
+     "by": "staff",
+     "name": "م. خالد العتيبي",
+     "text": "تم استلام الطلب، وسيتم إرسال تأثير التعديل على التكلفة والجدول خلال يومين.",
+     "date": "2026-10-01"
+    }
+   ]
+  },
+  {
+   "id": "rq2",
+   "number": "REQ-1039",
+   "clientId": "cl-bunat",
+   "jobId": "j-bunat",
+   "type": "inquiry",
+   "subject": "موعد زيارة الاستشاري",
+   "body": "متى يمكن ترتيب زيارة الاستشاري لاعتماد أعمال الاختبار؟",
+   "priority": "low",
+   "status": "closed",
+   "date": "2026-09-15",
+   "replies": [
+    {
+     "by": "staff",
+     "name": "م. عمر حسن",
+     "text": "تم تحديد الزيارة يوم الأحد الساعة 10 صباحاً.",
+     "date": "2026-09-16"
+    }
+   ]
+  },
+  {
+   "id": "rq3",
+   "number": "REQ-1044",
+   "clientId": "cl-athath",
+   "jobId": "j-athath",
+   "type": "maintenance",
+   "subject": "تسريب مياه تكثيف بسيط",
+   "body": "لاحظنا تسريب بسيط من وحدة غرفة النوم الرئيسية.",
+   "priority": "high",
+   "status": "open",
+   "date": "2026-10-05",
+   "replies": []
+  }
+ ],
+ "employees": [
+  {
+   "id": "e1",
+   "code": "EMP-001",
+   "name": "م. أحمد الغامدي",
+   "nameEn": "Ahmed Al-Ghamdi",
+   "dept": "management",
+   "position": "المدير العام",
+   "salary": 28000,
+   "housing": 7000,
+   "transport": 500,
+   "nationality": "SA",
+   "hireDate": "2024-01-10",
+   "phone": "+966 55 126 1510",
+   "iqamaExpiry": "2026-11-28",
+   "status": "active"
+  },
+  {
+   "id": "e2",
+   "code": "EMP-002",
+   "name": "م. خالد العتيبي",
+   "nameEn": "Khalid Al-Otaibi",
+   "dept": "projects",
+   "position": "مدير مشاريع",
+   "salary": 18500,
+   "housing": 4625,
+   "transport": 500,
+   "nationality": "SA",
+   "hireDate": "2024-02-01",
+   "phone": "+966 50 000 0002",
+   "iqamaExpiry": "2026-12-21",
+   "status": "active"
+  },
+  {
+   "id": "e3",
+   "code": "EMP-003",
+   "name": "م. عمر حسن",
+   "nameEn": "Omar Hassan",
+   "dept": "projects",
+   "position": "مهندس موقع MEP",
+   "salary": 11000,
+   "housing": 2750,
+   "transport": 500,
+   "nationality": "EG",
+   "hireDate": "2024-03-15",
+   "phone": "+966 50 000 0006",
+   "iqamaExpiry": "2027-01-13",
+   "status": "active"
+  },
+  {
+   "id": "e4",
+   "code": "EMP-004",
+   "name": "م. يوسف إبراهيم",
+   "nameEn": "Youssef Ibrahim",
+   "dept": "projects",
+   "position": "مهندس كهرباء",
+   "salary": 10500,
+   "housing": 2625,
+   "transport": 500,
+   "nationality": "EG",
+   "hireDate": "2024-04-01",
+   "phone": "+966 50 000 0008",
+   "iqamaExpiry": "2027-02-05",
+   "status": "active"
+  },
+  {
+   "id": "e5",
+   "code": "EMP-005",
+   "name": "سارة القحطاني",
+   "nameEn": "Sarah Al-Qahtani",
+   "dept": "sales",
+   "position": "مسؤولة مبيعات",
+   "salary": 9500,
+   "housing": 2375,
+   "transport": 500,
+   "nationality": "SA",
+   "hireDate": "2024-05-12",
+   "phone": "+966 50 000 0003",
+   "iqamaExpiry": "2027-02-28",
+   "status": "active"
+  },
+  {
+   "id": "e6",
+   "code": "EMP-006",
+   "name": "محمد الزهراني",
+   "nameEn": "Mohammed Al-Zahrani",
+   "dept": "finance",
+   "position": "محاسب",
+   "salary": 9800,
+   "housing": 2450,
+   "transport": 500,
+   "nationality": "SA",
+   "hireDate": "2024-02-20",
+   "phone": "+966 50 000 0004",
+   "iqamaExpiry": "2027-03-23",
+   "status": "active"
+  },
+  {
+   "id": "e7",
+   "code": "EMP-007",
+   "name": "نورة الشهري",
+   "nameEn": "Noura Al-Shehri",
+   "dept": "hr",
+   "position": "أخصائية موارد بشرية",
+   "salary": 9000,
+   "housing": 2250,
+   "transport": 500,
+   "nationality": "SA",
+   "hireDate": "2024-06-01",
+   "phone": "+966 50 000 0005",
+   "iqamaExpiry": "2027-04-15",
+   "status": "active"
+  },
+  {
+   "id": "e8",
+   "code": "EMP-008",
+   "name": "ريم الدوسري",
+   "nameEn": "Reem Al-Dosari",
+   "dept": "marketing",
+   "position": "مسؤولة محتوى رقمي",
+   "salary": 8500,
+   "housing": 2125,
+   "transport": 500,
+   "nationality": "SA",
+   "hireDate": "2025-01-05",
+   "phone": "+966 50 000 0007",
+   "iqamaExpiry": "2027-05-08",
+   "status": "active"
+  },
+  {
+   "id": "e9",
+   "code": "EMP-009",
+   "name": "رحمن علي",
+   "nameEn": "Rahman Ali",
+   "dept": "site",
+   "position": "فني تكييف أول",
+   "salary": 5200,
+   "housing": 1300,
+   "transport": 500,
+   "nationality": "PK",
+   "hireDate": "2024-03-01",
+   "phone": "+966 50 000 0009",
+   "iqamaExpiry": "2027-05-31",
+   "status": "active"
+  },
+  {
+   "id": "e10",
+   "code": "EMP-010",
+   "name": "جاويد أختر",
+   "nameEn": "Javed Akhtar",
+   "dept": "site",
+   "position": "فني كهرباء",
+   "salary": 4800,
+   "housing": 1200,
+   "transport": 500,
+   "nationality": "PK",
+   "hireDate": "2024-03-01",
+   "phone": "+966 50 000 0010",
+   "iqamaExpiry": "2027-06-23",
+   "status": "active"
+  },
+  {
+   "id": "e11",
+   "code": "EMP-011",
+   "name": "سانجاي كومار",
+   "nameEn": "Sanjay Kumar",
+   "dept": "site",
+   "position": "فني سباكة",
+   "salary": 4500,
+   "housing": 1125,
+   "transport": 500,
+   "nationality": "IN",
+   "hireDate": "2024-04-10",
+   "phone": "+966 50 000 0011",
+   "iqamaExpiry": "2027-07-16",
+   "status": "active"
+  },
+  {
+   "id": "e12",
+   "code": "EMP-012",
+   "name": "أنور حسين",
+   "nameEn": "Anwar Hussain",
+   "dept": "site",
+   "position": "مشرف سلامة HSE",
+   "salary": 6500,
+   "housing": 1625,
+   "transport": 500,
+   "nationality": "IN",
+   "hireDate": "2024-05-01",
+   "phone": "+966 50 000 0012",
+   "iqamaExpiry": "2027-08-08",
+   "status": "active"
+  },
+  {
+   "id": "e13",
+   "code": "EMP-013",
+   "name": "عبدالله المري",
+   "nameEn": "Abdullah Al-Marri",
+   "dept": "fleet",
+   "position": "مشرف معدات",
+   "salary": 7000,
+   "housing": 1750,
+   "transport": 500,
+   "nationality": "SA",
+   "hireDate": "2024-07-01",
+   "phone": "+966 50 000 0013",
+   "iqamaExpiry": "2027-08-31",
+   "status": "active"
+  },
+  {
+   "id": "e14",
+   "code": "EMP-014",
+   "name": "بلال أحمد",
+   "nameEn": "Bilal Ahmed",
+   "dept": "site",
+   "position": "سائق معدات ثقيلة",
+   "salary": 4200,
+   "housing": 1050,
+   "transport": 500,
+   "nationality": "PK",
+   "hireDate": "2024-08-15",
+   "phone": "+966 50 000 0014",
+   "iqamaExpiry": "2027-09-23",
+   "status": "active"
+  }
+ ],
+ "attendance": [
+  {
+   "id": "at0-e1",
+   "employeeId": "e1",
+   "date": "2026-10-06",
+   "checkIn": "07:30",
+   "checkOut": "17:00",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at0-e2",
+   "employeeId": "e2",
+   "date": "2026-10-06",
+   "checkIn": "07:31",
+   "checkOut": "17:01",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at0-e3",
+   "employeeId": "e3",
+   "date": "2026-10-06",
+   "checkIn": "07:32",
+   "checkOut": "17:02",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at0-e4",
+   "employeeId": "e4",
+   "date": "2026-10-06",
+   "checkIn": "07:33",
+   "checkOut": "17:03",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at0-e5",
+   "employeeId": "e5",
+   "date": "2026-10-06",
+   "checkIn": "08:42",
+   "checkOut": "17:04",
+   "status": "late",
+   "site": "office"
+  },
+  {
+   "id": "at0-e6",
+   "employeeId": "e6",
+   "date": "2026-10-06",
+   "checkIn": "07:35",
+   "checkOut": "17:05",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at0-e7",
+   "employeeId": "e7",
+   "date": "2026-10-06",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "absent",
+   "site": "office"
+  },
+  {
+   "id": "at0-e8",
+   "employeeId": "e8",
+   "date": "2026-10-06",
+   "checkIn": "07:37",
+   "checkOut": "17:07",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at0-e9",
+   "employeeId": "e9",
+   "date": "2026-10-06",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "leave",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at0-e10",
+   "employeeId": "e10",
+   "date": "2026-10-06",
+   "checkIn": "07:39",
+   "checkOut": "17:00",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at0-e11",
+   "employeeId": "e11",
+   "date": "2026-10-06",
+   "checkIn": "07:40",
+   "checkOut": "17:01",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at0-e12",
+   "employeeId": "e12",
+   "date": "2026-10-06",
+   "checkIn": "07:41",
+   "checkOut": "17:02",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at0-e13",
+   "employeeId": "e13",
+   "date": "2026-10-06",
+   "checkIn": "07:42",
+   "checkOut": "17:03",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at0-e14",
+   "employeeId": "e14",
+   "date": "2026-10-06",
+   "checkIn": "08:42",
+   "checkOut": "17:04",
+   "status": "late",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at1-e1",
+   "employeeId": "e1",
+   "date": "2026-10-05",
+   "checkIn": "07:30",
+   "checkOut": "17:00",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at1-e2",
+   "employeeId": "e2",
+   "date": "2026-10-05",
+   "checkIn": "07:31",
+   "checkOut": "17:01",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at1-e3",
+   "employeeId": "e3",
+   "date": "2026-10-05",
+   "checkIn": "07:32",
+   "checkOut": "17:02",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at1-e4",
+   "employeeId": "e4",
+   "date": "2026-10-05",
+   "checkIn": "08:42",
+   "checkOut": "17:03",
+   "status": "late",
+   "site": "office"
+  },
+  {
+   "id": "at1-e5",
+   "employeeId": "e5",
+   "date": "2026-10-05",
+   "checkIn": "07:34",
+   "checkOut": "17:04",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at1-e6",
+   "employeeId": "e6",
+   "date": "2026-10-05",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "absent",
+   "site": "office"
+  },
+  {
+   "id": "at1-e7",
+   "employeeId": "e7",
+   "date": "2026-10-05",
+   "checkIn": "07:36",
+   "checkOut": "17:06",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at1-e8",
+   "employeeId": "e8",
+   "date": "2026-10-05",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "leave",
+   "site": "office"
+  },
+  {
+   "id": "at1-e9",
+   "employeeId": "e9",
+   "date": "2026-10-05",
+   "checkIn": "07:38",
+   "checkOut": "17:08",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at1-e10",
+   "employeeId": "e10",
+   "date": "2026-10-05",
+   "checkIn": "07:39",
+   "checkOut": "17:00",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at1-e11",
+   "employeeId": "e11",
+   "date": "2026-10-05",
+   "checkIn": "07:40",
+   "checkOut": "17:01",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at1-e12",
+   "employeeId": "e12",
+   "date": "2026-10-05",
+   "checkIn": "07:41",
+   "checkOut": "17:02",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at1-e13",
+   "employeeId": "e13",
+   "date": "2026-10-05",
+   "checkIn": "08:42",
+   "checkOut": "17:03",
+   "status": "late",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at1-e14",
+   "employeeId": "e14",
+   "date": "2026-10-05",
+   "checkIn": "07:43",
+   "checkOut": "17:04",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at2-e1",
+   "employeeId": "e1",
+   "date": "2026-10-04",
+   "checkIn": "07:30",
+   "checkOut": "17:00",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at2-e2",
+   "employeeId": "e2",
+   "date": "2026-10-04",
+   "checkIn": "07:31",
+   "checkOut": "17:01",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at2-e3",
+   "employeeId": "e3",
+   "date": "2026-10-04",
+   "checkIn": "08:42",
+   "checkOut": "17:02",
+   "status": "late",
+   "site": "office"
+  },
+  {
+   "id": "at2-e4",
+   "employeeId": "e4",
+   "date": "2026-10-04",
+   "checkIn": "07:33",
+   "checkOut": "17:03",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at2-e5",
+   "employeeId": "e5",
+   "date": "2026-10-04",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "absent",
+   "site": "office"
+  },
+  {
+   "id": "at2-e6",
+   "employeeId": "e6",
+   "date": "2026-10-04",
+   "checkIn": "07:35",
+   "checkOut": "17:05",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at2-e7",
+   "employeeId": "e7",
+   "date": "2026-10-04",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "leave",
+   "site": "office"
+  },
+  {
+   "id": "at2-e8",
+   "employeeId": "e8",
+   "date": "2026-10-04",
+   "checkIn": "07:37",
+   "checkOut": "17:07",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at2-e9",
+   "employeeId": "e9",
+   "date": "2026-10-04",
+   "checkIn": "07:38",
+   "checkOut": "17:08",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at2-e10",
+   "employeeId": "e10",
+   "date": "2026-10-04",
+   "checkIn": "07:39",
+   "checkOut": "17:00",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at2-e11",
+   "employeeId": "e11",
+   "date": "2026-10-04",
+   "checkIn": "07:40",
+   "checkOut": "17:01",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at2-e12",
+   "employeeId": "e12",
+   "date": "2026-10-04",
+   "checkIn": "08:42",
+   "checkOut": "17:02",
+   "status": "late",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at2-e13",
+   "employeeId": "e13",
+   "date": "2026-10-04",
+   "checkIn": "07:42",
+   "checkOut": "17:03",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at2-e14",
+   "employeeId": "e14",
+   "date": "2026-10-04",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "absent",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at3-e1",
+   "employeeId": "e1",
+   "date": "2026-10-03",
+   "checkIn": "07:30",
+   "checkOut": "17:00",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at3-e2",
+   "employeeId": "e2",
+   "date": "2026-10-03",
+   "checkIn": "08:42",
+   "checkOut": "17:01",
+   "status": "late",
+   "site": "office"
+  },
+  {
+   "id": "at3-e3",
+   "employeeId": "e3",
+   "date": "2026-10-03",
+   "checkIn": "07:32",
+   "checkOut": "17:02",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at3-e4",
+   "employeeId": "e4",
+   "date": "2026-10-03",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "absent",
+   "site": "office"
+  },
+  {
+   "id": "at3-e5",
+   "employeeId": "e5",
+   "date": "2026-10-03",
+   "checkIn": "07:34",
+   "checkOut": "17:04",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at3-e6",
+   "employeeId": "e6",
+   "date": "2026-10-03",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "leave",
+   "site": "office"
+  },
+  {
+   "id": "at3-e7",
+   "employeeId": "e7",
+   "date": "2026-10-03",
+   "checkIn": "07:36",
+   "checkOut": "17:06",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at3-e8",
+   "employeeId": "e8",
+   "date": "2026-10-03",
+   "checkIn": "07:37",
+   "checkOut": "17:07",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at3-e9",
+   "employeeId": "e9",
+   "date": "2026-10-03",
+   "checkIn": "07:38",
+   "checkOut": "17:08",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at3-e10",
+   "employeeId": "e10",
+   "date": "2026-10-03",
+   "checkIn": "07:39",
+   "checkOut": "17:00",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at3-e11",
+   "employeeId": "e11",
+   "date": "2026-10-03",
+   "checkIn": "08:42",
+   "checkOut": "17:01",
+   "status": "late",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at3-e12",
+   "employeeId": "e12",
+   "date": "2026-10-03",
+   "checkIn": "07:41",
+   "checkOut": "17:02",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at3-e13",
+   "employeeId": "e13",
+   "date": "2026-10-03",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "absent",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at3-e14",
+   "employeeId": "e14",
+   "date": "2026-10-03",
+   "checkIn": "07:43",
+   "checkOut": "17:04",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at4-e1",
+   "employeeId": "e1",
+   "date": "2026-10-02",
+   "checkIn": "08:42",
+   "checkOut": "17:00",
+   "status": "late",
+   "site": "office"
+  },
+  {
+   "id": "at4-e2",
+   "employeeId": "e2",
+   "date": "2026-10-02",
+   "checkIn": "07:31",
+   "checkOut": "17:01",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at4-e3",
+   "employeeId": "e3",
+   "date": "2026-10-02",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "absent",
+   "site": "office"
+  },
+  {
+   "id": "at4-e4",
+   "employeeId": "e4",
+   "date": "2026-10-02",
+   "checkIn": "07:33",
+   "checkOut": "17:03",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at4-e5",
+   "employeeId": "e5",
+   "date": "2026-10-02",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "leave",
+   "site": "office"
+  },
+  {
+   "id": "at4-e6",
+   "employeeId": "e6",
+   "date": "2026-10-02",
+   "checkIn": "07:35",
+   "checkOut": "17:05",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at4-e7",
+   "employeeId": "e7",
+   "date": "2026-10-02",
+   "checkIn": "07:36",
+   "checkOut": "17:06",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at4-e8",
+   "employeeId": "e8",
+   "date": "2026-10-02",
+   "checkIn": "07:37",
+   "checkOut": "17:07",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at4-e9",
+   "employeeId": "e9",
+   "date": "2026-10-02",
+   "checkIn": "07:38",
+   "checkOut": "17:08",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at4-e10",
+   "employeeId": "e10",
+   "date": "2026-10-02",
+   "checkIn": "08:42",
+   "checkOut": "17:00",
+   "status": "late",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at4-e11",
+   "employeeId": "e11",
+   "date": "2026-10-02",
+   "checkIn": "07:40",
+   "checkOut": "17:01",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at4-e12",
+   "employeeId": "e12",
+   "date": "2026-10-02",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "absent",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at4-e13",
+   "employeeId": "e13",
+   "date": "2026-10-02",
+   "checkIn": "07:42",
+   "checkOut": "17:03",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at4-e14",
+   "employeeId": "e14",
+   "date": "2026-10-02",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "leave",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at5-e1",
+   "employeeId": "e1",
+   "date": "2026-10-01",
+   "checkIn": "07:30",
+   "checkOut": "17:00",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at5-e2",
+   "employeeId": "e2",
+   "date": "2026-10-01",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "absent",
+   "site": "office"
+  },
+  {
+   "id": "at5-e3",
+   "employeeId": "e3",
+   "date": "2026-10-01",
+   "checkIn": "07:32",
+   "checkOut": "17:02",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at5-e4",
+   "employeeId": "e4",
+   "date": "2026-10-01",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "leave",
+   "site": "office"
+  },
+  {
+   "id": "at5-e5",
+   "employeeId": "e5",
+   "date": "2026-10-01",
+   "checkIn": "07:34",
+   "checkOut": "17:04",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at5-e6",
+   "employeeId": "e6",
+   "date": "2026-10-01",
+   "checkIn": "07:35",
+   "checkOut": "17:05",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at5-e7",
+   "employeeId": "e7",
+   "date": "2026-10-01",
+   "checkIn": "07:36",
+   "checkOut": "17:06",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at5-e8",
+   "employeeId": "e8",
+   "date": "2026-10-01",
+   "checkIn": "07:37",
+   "checkOut": "17:07",
+   "status": "present",
+   "site": "office"
+  },
+  {
+   "id": "at5-e9",
+   "employeeId": "e9",
+   "date": "2026-10-01",
+   "checkIn": "08:42",
+   "checkOut": "17:08",
+   "status": "late",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at5-e10",
+   "employeeId": "e10",
+   "date": "2026-10-01",
+   "checkIn": "07:39",
+   "checkOut": "17:00",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at5-e11",
+   "employeeId": "e11",
+   "date": "2026-10-01",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "absent",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at5-e12",
+   "employeeId": "e12",
+   "date": "2026-10-01",
+   "checkIn": "07:41",
+   "checkOut": "17:02",
+   "status": "present",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at5-e13",
+   "employeeId": "e13",
+   "date": "2026-10-01",
+   "checkIn": "",
+   "checkOut": "",
+   "status": "leave",
+   "site": "j-bunat"
+  },
+  {
+   "id": "at5-e14",
+   "employeeId": "e14",
+   "date": "2026-10-01",
+   "checkIn": "07:43",
+   "checkOut": "17:04",
+   "status": "present",
+   "site": "j-bunat"
+  }
+ ],
+ "leaves": [
+  {
+   "id": "lv1",
+   "employeeId": "e9",
+   "type": "annual",
+   "from": "2026-10-11",
+   "to": "2026-11-01",
+   "days": 21,
+   "status": "pending",
+   "reason": "إجازة سنوية"
+  },
+  {
+   "id": "lv2",
+   "employeeId": "e4",
+   "type": "sick",
+   "from": "2026-10-03",
+   "to": "2026-10-04",
+   "days": 2,
+   "status": "approved",
+   "reason": "مرضية"
+  },
+  {
+   "id": "lv3",
+   "employeeId": "e11",
+   "type": "emergency",
+   "from": "2026-09-24",
+   "to": "2026-09-27",
+   "days": 3,
+   "status": "approved",
+   "reason": "ظرف عائلي"
+  },
+  {
+   "id": "lv4",
+   "employeeId": "e7",
+   "type": "annual",
+   "from": "2026-11-15",
+   "to": "2026-11-25",
+   "days": 10,
+   "status": "pending",
+   "reason": "إجازة"
+  }
+ ],
+ "payroll": [
+  {
+   "id": "pr2026-07",
+   "month": "2026-07",
+   "employees": 14,
+   "gross": 178250,
+   "deductions": 4200,
+   "status": "paid"
+  },
+  {
+   "id": "pr2026-08",
+   "month": "2026-08",
+   "employees": 14,
+   "gross": 178250,
+   "deductions": 4500,
+   "status": "paid"
+  },
+  {
+   "id": "pr2026-09",
+   "month": "2026-09",
+   "employees": 14,
+   "gross": 178250,
+   "deductions": 4800,
+   "status": "draft"
+  }
+ ],
+ "timesheets": [
+  {
+   "id": "ts0",
+   "employeeId": "e2",
+   "week": "2026-09-29",
+   "jobId": "j-athath",
+   "hours": 48,
+   "overtime": 0,
+   "status": "submitted"
+  },
+  {
+   "id": "ts1",
+   "employeeId": "e3",
+   "week": "2026-09-29",
+   "jobId": "j-bunat",
+   "hours": 50,
+   "overtime": 1,
+   "status": "approved"
+  },
+  {
+   "id": "ts2",
+   "employeeId": "e4",
+   "week": "2026-09-29",
+   "jobId": "j-athath",
+   "hours": 52,
+   "overtime": 2,
+   "status": "approved"
+  },
+  {
+   "id": "ts3",
+   "employeeId": "e9",
+   "week": "2026-09-29",
+   "jobId": "j-bunat",
+   "hours": 48,
+   "overtime": 3,
+   "status": "submitted"
+  },
+  {
+   "id": "ts4",
+   "employeeId": "e10",
+   "week": "2026-09-29",
+   "jobId": "j-athath",
+   "hours": 50,
+   "overtime": 0,
+   "status": "approved"
+  },
+  {
+   "id": "ts5",
+   "employeeId": "e11",
+   "week": "2026-09-29",
+   "jobId": "j-bunat",
+   "hours": 52,
+   "overtime": 1,
+   "status": "approved"
+  },
+  {
+   "id": "ts6",
+   "employeeId": "e12",
+   "week": "2026-09-29",
+   "jobId": "j-athath",
+   "hours": 48,
+   "overtime": 2,
+   "status": "submitted"
+  },
+  {
+   "id": "ts7",
+   "employeeId": "e14",
+   "week": "2026-09-29",
+   "jobId": "j-bunat",
+   "hours": 50,
+   "overtime": 3,
+   "status": "approved"
+  }
+ ],
+ "suppliers": [
+  {
+   "id": "s1",
+   "name": "LG Electronics — Eastern Province Distributor",
+   "category": "HVAC",
+   "contact": "Sales Desk",
+   "phone": "+966 13 000 0001",
+   "email": "sales@lg-dist.example",
+   "rating": 5,
+   "status": "active"
+  },
+  {
+   "id": "s2",
+   "name": "Daikin Arabia — Dammam",
+   "category": "HVAC",
+   "contact": "Projects Team",
+   "phone": "+966 13 000 0002",
+   "email": "projects@daikin.example",
+   "rating": 5,
+   "status": "active"
+  },
+  {
+   "id": "s3",
+   "name": "Gree Authorised Dealer",
+   "category": "HVAC",
+   "contact": "Branch Manager",
+   "phone": "+966 13 000 0003",
+   "email": "",
+   "rating": 4,
+   "status": "active"
+  },
+  {
+   "id": "s4",
+   "name": "Saudi Cable Supplier",
+   "category": "Electrical",
+   "contact": "Key Accounts",
+   "phone": "+966 13 000 0004",
+   "email": "",
+   "rating": 4,
+   "status": "active"
+  },
+  {
+   "id": "s5",
+   "name": "Copper Pipes & Insulation Trading",
+   "category": "Materials",
+   "contact": "Showroom",
+   "phone": "+966 13 000 0005",
+   "email": "",
+   "rating": 3,
+   "status": "active"
+  },
+  {
+   "id": "s6",
+   "name": "Heavy Equipment Rental Co.",
+   "category": "Rental",
+   "contact": "Dispatch",
+   "phone": "+966 13 000 0006",
+   "email": "",
+   "rating": 4,
+   "status": "active"
+  }
+ ],
+ "purchaseOrders": [
+  {
+   "id": "po1",
+   "number": "PO-2026-118",
+   "supplierId": "s1",
+   "jobId": "j-bunat",
+   "desc": "LG Multi V outdoor units ×6",
+   "amount": 168000,
+   "date": "2026-06-16",
+   "delivery": "2026-06-28",
+   "status": "received"
+  },
+  {
+   "id": "po2",
+   "number": "PO-2026-131",
+   "supplierId": "s5",
+   "jobId": "j-bunat",
+   "desc": "Copper pipes & insulation",
+   "amount": 24600,
+   "date": "2026-07-23",
+   "delivery": "2026-07-28",
+   "status": "received"
+  },
+  {
+   "id": "po3",
+   "number": "PO-2026-140",
+   "supplierId": "s3",
+   "jobId": "j-athath",
+   "desc": "Gree DX split units ×8",
+   "amount": 41200,
+   "date": "2026-08-05",
+   "delivery": "2026-08-12",
+   "status": "received"
+  },
+  {
+   "id": "po4",
+   "number": "PO-2026-152",
+   "supplierId": "s4",
+   "jobId": "j-sadeeq",
+   "desc": "Power cables 4C×95mm²",
+   "amount": 58800,
+   "date": "2026-09-30",
+   "delivery": "2026-10-15",
+   "status": "approved"
+  },
+  {
+   "id": "po5",
+   "number": "PO-2026-155",
+   "supplierId": "s6",
+   "jobId": "j-sadeeq",
+   "desc": "Crane rental — 5 days",
+   "amount": 18000,
+   "date": "2026-10-04",
+   "delivery": "2026-10-10",
+   "status": "pending"
+  }
+ ],
+ "inventory": [
+  {
+   "id": "it1",
+   "sku": "HV-LG-ODU-12",
+   "name": "LG Multi V ODU 12HP",
+   "category": "HVAC",
+   "unit": "pcs",
+   "qty": 2,
+   "min": 1,
+   "cost": 28000,
+   "warehouse": "Al Khobar Main"
+  },
+  {
+   "id": "it2",
+   "sku": "HV-CU-58",
+   "name": "Copper pipe 5/8\"",
+   "category": "Materials",
+   "unit": "roll",
+   "qty": 14,
+   "min": 10,
+   "cost": 620,
+   "warehouse": "Al Khobar Main"
+  },
+  {
+   "id": "it3",
+   "sku": "HV-INS-19",
+   "name": "Armaflex insulation 19mm",
+   "category": "Materials",
+   "unit": "pcs",
+   "qty": 6,
+   "min": 20,
+   "cost": 38,
+   "warehouse": "Al Khobar Main"
+  },
+  {
+   "id": "it4",
+   "sku": "EL-CB-95",
+   "name": "Cable 4C×95mm²",
+   "category": "Electrical",
+   "unit": "m",
+   "qty": 340,
+   "min": 200,
+   "cost": 145,
+   "warehouse": "Dammam Yard"
+  },
+  {
+   "id": "it5",
+   "sku": "EL-DB-24",
+   "name": "Distribution board 24-way",
+   "category": "Electrical",
+   "unit": "pcs",
+   "qty": 4,
+   "min": 2,
+   "cost": 1850,
+   "warehouse": "Dammam Yard"
+  },
+  {
+   "id": "it6",
+   "sku": "PL-PPR-32",
+   "name": "PPR pipe 32mm",
+   "category": "Plumbing",
+   "unit": "m",
+   "qty": 80,
+   "min": 100,
+   "cost": 9,
+   "warehouse": "Al Khobar Main"
+  },
+  {
+   "id": "it7",
+   "sku": "FF-SPR-68",
+   "name": "Sprinkler head 68°C",
+   "category": "Fire Fighting",
+   "unit": "pcs",
+   "qty": 260,
+   "min": 100,
+   "cost": 22,
+   "warehouse": "Al Khobar Main"
+  },
+  {
+   "id": "it8",
+   "sku": "SF-HLM",
+   "name": "Safety helmets",
+   "category": "HSE",
+   "unit": "pcs",
+   "qty": 35,
+   "min": 30,
+   "cost": 28,
+   "warehouse": "Al Khobar Main"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "اختبار ضغط الدور الثاني",
+   "jobId": "j-bunat",
+   "assignee": "u6",
+   "due": "2026-10-08",
+   "priority": "high",
+   "status": "in_progress"
+  },
+  {
+   "id": "t2",
+   "title": "تجهيز ملف التسليم As-built",
+   "jobId": "j-bunat",
+   "assignee": "u2",
+   "due": "2026-10-31",
+   "priority": "medium",
+   "status": "todo"
+  },
+  {
+   "id": "t3",
+   "title": "جدولة التشغيل التجريبي",
+   "jobId": "j-athath",
+   "assignee": "u6",
+   "due": "2026-10-12",
+   "priority": "high",
+   "status": "todo"
+  },
+  {
+   "id": "t4",
+   "title": "إرسال عرض سعر رتال",
+   "jobId": "",
+   "assignee": "u3",
+   "due": "2026-10-07",
+   "priority": "high",
+   "status": "review"
+  },
+  {
+   "id": "t5",
+   "title": "تجديد إقامات 3 فنيين",
+   "jobId": "",
+   "assignee": "u5",
+   "due": "2026-10-20",
+   "priority": "medium",
+   "status": "todo"
+  },
+  {
+   "id": "t6",
+   "title": "صيانة دورية للرافعة 50 طن",
+   "jobId": "",
+   "assignee": "u2",
+   "due": "2026-10-05",
+   "priority": "medium",
+   "status": "done"
+  }
+ ],
+ "dailyReports": [
+  {
+   "id": "dr1",
+   "date": "2026-10-05",
+   "jobId": "j-bunat",
+   "engineer": "u6",
+   "manpower": 9,
+   "weather": "sunny",
+   "work": "تركيب الوحدات الداخلية للدور الثاني واختبار الضغط للخط A.",
+   "issues": "لا يوجد",
+   "progress": 85
+  },
+  {
+   "id": "dr2",
+   "date": "2026-10-04",
+   "jobId": "j-bunat",
+   "engineer": "u6",
+   "manpower": 10,
+   "weather": "dusty",
+   "work": "استكمال تمديدات النحاس للجناح الشرقي.",
+   "issues": "تأخر توريد العزل يوماً واحداً",
+   "progress": 84
+  },
+  {
+   "id": "dr3",
+   "date": "2026-10-05",
+   "jobId": "j-sadeeq",
+   "engineer": "u6",
+   "manpower": 22,
+   "weather": "sunny",
+   "work": "صب خرسانة القواعد المنفصلة F12–F18.",
+   "issues": "",
+   "progress": 35
+  }
+ ],
+ "rfis": [
+  {
+   "id": "rfi1",
+   "number": "RFI-014",
+   "jobId": "j-bunat",
+   "subject": "ارتفاع الأسقف المعلقة في الممر",
+   "to": "Consultant",
+   "date": "2026-09-27",
+   "due": "2026-10-04",
+   "status": "answered"
+  },
+  {
+   "id": "rfi2",
+   "number": "RFI-016",
+   "jobId": "j-bunat",
+   "subject": "مسار مواسير التصريف للوحدات",
+   "to": "Consultant",
+   "date": "2026-10-03",
+   "due": "2026-10-10",
+   "status": "open"
+  }
+ ],
+ "submittals": [
+  {
+   "id": "sb1",
+   "number": "SUB-MEP-007",
+   "jobId": "j-bunat",
+   "title": "LG Multi V 5 — Technical datasheets",
+   "rev": "B",
+   "date": "2026-05-23",
+   "status": "approved"
+  },
+  {
+   "id": "sb2",
+   "number": "SUB-MEP-011",
+   "jobId": "j-bunat",
+   "title": "Copper pipe & insulation samples",
+   "rev": "A",
+   "date": "2026-07-18",
+   "status": "approved_as_noted"
+  },
+  {
+   "id": "sb3",
+   "number": "SUB-CIV-003",
+   "jobId": "j-sadeeq",
+   "title": "Concrete mix design C40",
+   "rev": "A",
+   "date": "2026-09-06",
+   "status": "under_review"
+  }
+ ],
+ "drawings": [
+  {
+   "id": "dw1",
+   "number": "M-101",
+   "jobId": "j-bunat",
+   "title": "HVAC layout — Ground floor",
+   "rev": "C",
+   "discipline": "mechanical",
+   "status": "ifc",
+   "file": "assets/img/brochure/feat-site-2.jpg"
+  },
+  {
+   "id": "dw2",
+   "number": "M-102",
+   "jobId": "j-bunat",
+   "title": "HVAC layout — First floor",
+   "rev": "B",
+   "discipline": "mechanical",
+   "status": "ifc",
+   "file": ""
+  },
+  {
+   "id": "dw3",
+   "number": "E-201",
+   "jobId": "j-sadeeq",
+   "title": "Power distribution — Block A",
+   "rev": "A",
+   "discipline": "electrical",
+   "status": "for_approval",
+   "file": ""
+  }
+ ],
+ "qaqc": [
+  {
+   "id": "qc1",
+   "number": "IR-045",
+   "jobId": "j-bunat",
+   "type": "inspection",
+   "title": "Pressure test — Line A",
+   "date": "2026-10-05",
+   "result": "pass",
+   "inspector": "u6"
+  },
+  {
+   "id": "qc2",
+   "number": "NCR-006",
+   "jobId": "j-bunat",
+   "type": "ncr",
+   "title": "Insulation joints not sealed (Corridor 2)",
+   "date": "2026-09-28",
+   "result": "closed",
+   "inspector": "u6"
+  },
+  {
+   "id": "qc3",
+   "number": "IR-021",
+   "jobId": "j-sadeeq",
+   "type": "inspection",
+   "title": "Rebar inspection — footings F12–F18",
+   "date": "2026-10-04",
+   "result": "pass",
+   "inspector": "u6"
+  }
+ ],
+ "safety": [
+  {
+   "id": "hs1",
+   "number": "HSE-OBS-31",
+   "jobId": "j-sadeeq",
+   "type": "observation",
+   "title": "Missing barricade around excavation edge",
+   "date": "2026-10-02",
+   "severity": "medium",
+   "status": "closed"
+  },
+  {
+   "id": "hs2",
+   "number": "HSE-TBT-58",
+   "jobId": "j-bunat",
+   "type": "toolbox",
+   "title": "Toolbox talk: working at height",
+   "date": "2026-10-05",
+   "severity": "low",
+   "status": "closed"
+  },
+  {
+   "id": "hs3",
+   "number": "HSE-INC-02",
+   "jobId": "j-sadeeq",
+   "type": "incident",
+   "title": "Minor hand injury (first aid)",
+   "date": "2026-09-16",
+   "severity": "low",
+   "status": "closed"
+  }
+ ],
+ "meetings": [
+  {
+   "id": "mt1",
+   "title": "اجتماع تقدم أسبوعي — بنات الإمارة",
+   "jobId": "j-bunat",
+   "date": "2026-10-08",
+   "time": "10:00",
+   "place": "Site office",
+   "attendees": "Client, Consultant, UPC",
+   "status": "scheduled"
+  },
+  {
+   "id": "mt2",
+   "title": "اجتماع تنسيق MEP — أجيال مول",
+   "jobId": "j-ajyal",
+   "date": "2026-10-11",
+   "time": "12:30",
+   "place": "Ajyal site",
+   "attendees": "MEP contractors",
+   "status": "scheduled"
+  }
+ ],
+ "deals": [
+  {
+   "id": "dl1",
+   "title": "Retal — DX AC for 40 villas",
+   "company": "Retal Co.",
+   "value": 1240000,
+   "stage": "negotiation",
+   "probability": 70,
+   "owner": "u3",
+   "close": "2026-10-26",
+   "source": "referral"
+  },
+  {
+   "id": "dl2",
+   "title": "Solar rooftop 450 kW — Al-Sayed",
+   "company": "A.S.ALSAYED & PARTNERS Contracting Co",
+   "value": 980000,
+   "stage": "proposal",
+   "probability": 40,
+   "owner": "u3",
+   "close": "2026-11-20",
+   "source": "linkedin"
+  },
+  {
+   "id": "dl3",
+   "title": "عقد صيانة سنوي — بنات الإمارة",
+   "company": "Bunat Al-Emarah for Contracting",
+   "value": 36000,
+   "stage": "won",
+   "probability": 100,
+   "owner": "u3",
+   "close": "2026-09-26",
+   "source": "existing"
+  },
+  {
+   "id": "dl4",
+   "title": "Fire fighting — warehouse Dammam",
+   "company": "Abdul Ali Al Ajmi Company",
+   "value": 410000,
+   "stage": "qualified",
+   "probability": 25,
+   "owner": "u3",
+   "close": "2026-12-05",
+   "source": "excel-list"
+  },
+  {
+   "id": "dl5",
+   "title": "VRF system — clinic building",
+   "company": "Magrabi",
+   "value": 520000,
+   "stage": "lead",
+   "probability": 10,
+   "owner": "u3",
+   "close": "2027-01-04",
+   "source": "website"
+  },
+  {
+   "id": "dl6",
+   "title": "Electrical works — residential tower",
+   "company": "Ajdan",
+   "value": 2100000,
+   "stage": "proposal",
+   "probability": 35,
+   "owner": "u1",
+   "close": "2026-12-20",
+   "source": "existing"
+  },
+  {
+   "id": "dl7",
+   "title": "Chiller O&M — mall",
+   "company": "Takamul Aloula Co.",
+   "value": 140000,
+   "stage": "lost",
+   "probability": 0,
+   "owner": "u3",
+   "close": "2026-09-06",
+   "source": "existing"
+  }
+ ],
+ "activities": [
+  {
+   "id": "ac1",
+   "type": "call",
+   "subject": "متابعة عرض رتال",
+   "related": "dl1",
+   "owner": "u3",
+   "date": "2026-10-06",
+   "done": false
+  },
+  {
+   "id": "ac2",
+   "type": "meeting",
+   "subject": "زيارة موقع مستودع العجمي",
+   "related": "dl4",
+   "owner": "u3",
+   "date": "2026-10-09",
+   "done": false
+  },
+  {
+   "id": "ac3",
+   "type": "email",
+   "subject": "إرسال بروشور الطاقة الشمسية",
+   "related": "dl2",
+   "owner": "u3",
+   "date": "2026-10-04",
+   "done": true
+  },
+  {
+   "id": "ac4",
+   "type": "whatsapp",
+   "subject": "تواصل مع مكاتب هندسية (قائمة أجيال)",
+   "related": "",
+   "owner": "u3",
+   "date": "2026-10-05",
+   "done": true
+  }
+ ],
+ "notifications": [
+  {
+   "id": "n1",
+   "icon": "fa-solid fa-file-invoice-dollar",
+   "title": {
+    "ar": "فاتورة متأخرة INV-2026-005",
+    "en": "Overdue invoice INV-2026-005"
+   },
+   "link": "invoices",
+   "date": "2026-10-06T02:57:32.109Z",
+   "read": false,
+   "to": "accountant"
+  },
+  {
+   "id": "n2",
+   "icon": "fa-solid fa-headset",
+   "title": {
+    "ar": "طلب عميل جديد REQ-1044",
+    "en": "New client request REQ-1044"
+   },
+   "link": "client-requests",
+   "date": "2026-10-05T09:57:32.110Z",
+   "read": false,
+   "to": "manager"
+  },
+  {
+   "id": "n3",
+   "icon": "fa-solid fa-id-card",
+   "title": {
+    "ar": "إقامة تنتهي خلال 30 يوماً",
+    "en": "Iqama expiring within 30 days"
+   },
+   "link": "employees",
+   "date": "2026-10-04T05:57:32.110Z",
+   "read": true,
+   "to": "hr"
+  },
+  {
+   "id": "n4",
+   "icon": "fa-solid fa-boxes-stacked",
+   "title": {
+    "ar": "مخزون منخفض: عزل Armaflex",
+    "en": "Low stock: Armaflex insulation"
+   },
+   "link": "inventory",
+   "date": "2026-10-03T05:57:32.110Z",
+   "read": true,
+   "to": "manager"
+  }
+ ],
+ "company": {
+  "vatNo": "",
+  "bank": "Al Rajhi Bank",
+  "iban": "SA00 0000 0000 0000 0000 0000",
+  "currency": "SAR",
+  "vatRate": 15,
+  "invoicePrefix": "INV-",
+  "fiscalYearStart": "01-01",
+  "workingHours": "07:30–17:00",
+  "weekend": "Fri–Sat"
+ },
+ "auditLog": [],
+ "fleet": [
+  {
+   "id": "fl1",
+   "code": "EQ-001",
+   "name": {
+    "en": "Excavator",
+    "ar": "حفار"
+   },
+   "qty": 9,
+   "available": 9,
+   "location": "Al Khobar Yard",
+   "ownership": "leased",
+   "nextService": "2026-10-16",
+   "status": "available"
+  },
+  {
+   "id": "fl2",
+   "code": "EQ-002",
+   "name": {
+    "en": "Front Loader",
+    "ar": "لودر أمامي"
+   },
+   "qty": 7,
+   "available": 6,
+   "location": "Dammam Yard",
+   "ownership": "owned",
+   "nextService": "2026-10-20",
+   "status": "available"
+  },
+  {
+   "id": "fl3",
+   "code": "EQ-003",
+   "name": {
+    "en": "Bulldozer",
+    "ar": "بلدوزر"
+   },
+   "qty": 4,
+   "available": 2,
+   "location": "Al Khobar Yard",
+   "ownership": "owned",
+   "nextService": "2026-10-24",
+   "status": "available"
+  },
+  {
+   "id": "fl4",
+   "code": "EQ-004",
+   "name": {
+    "en": "Grader",
+    "ar": "جريدر"
+   },
+   "qty": 1,
+   "available": 1,
+   "location": "Dammam Yard",
+   "ownership": "owned",
+   "nextService": "2026-10-28",
+   "status": "maintenance"
+  },
+  {
+   "id": "fl5",
+   "code": "EQ-005",
+   "name": {
+    "en": "Back-Hoe Loader",
+    "ar": "باكهو لودر"
+   },
+   "qty": 3,
+   "available": 2,
+   "location": "Al Khobar Yard",
+   "ownership": "owned",
+   "nextService": "2026-11-01",
+   "status": "available"
+  },
+  {
+   "id": "fl6",
+   "code": "EQ-006",
+   "name": {
+    "en": "Bob Cat",
+    "ar": "بوب كات"
+   },
+   "qty": 2,
+   "available": 0,
+   "location": "Dammam Yard",
+   "ownership": "leased",
+   "nextService": "2026-11-05",
+   "status": "available"
+  },
+  {
+   "id": "fl7",
+   "code": "EQ-007",
+   "name": {
+    "en": "Crane 50 Ton",
+    "ar": "رافعة 50 طن"
+   },
+   "qty": 1,
+   "available": 1,
+   "location": "Al Khobar Yard",
+   "ownership": "owned",
+   "nextService": "2026-11-09",
+   "status": "available"
+  },
+  {
+   "id": "fl8",
+   "code": "EQ-008",
+   "name": {
+    "en": "U/G Cable Pulling Machine",
+    "ar": "ماكينة سحب كابلات أرضية"
+   },
+   "qty": 2,
+   "available": 1,
+   "location": "Dammam Yard",
+   "ownership": "owned",
+   "nextService": "2026-11-13",
+   "status": "available"
+  },
+  {
+   "id": "fl9",
+   "code": "EQ-009",
+   "name": {
+    "en": "Cable Pulling Rollers",
+    "ar": "بكرات سحب الكابلات"
+   },
+   "qty": 1000,
+   "available": 998,
+   "location": "Al Khobar Yard",
+   "ownership": "owned",
+   "nextService": "2026-11-17",
+   "status": "available"
+  },
+  {
+   "id": "fl10",
+   "code": "EQ-010",
+   "name": {
+    "en": "Conductor Pulling Roller",
+    "ar": "بكرات سحب الموصلات"
+   },
+   "qty": 500,
+   "available": 500,
+   "location": "Dammam Yard",
+   "ownership": "owned",
+   "nextService": "2026-11-21",
+   "status": "available"
+  },
+  {
+   "id": "fl11",
+   "code": "EQ-011",
+   "name": {
+    "en": "Drum Stand",
+    "ar": "حامل بكرات"
+   },
+   "qty": 6,
+   "available": 5,
+   "location": "Al Khobar Yard",
+   "ownership": "leased",
+   "nextService": "2026-11-25",
+   "status": "maintenance"
+  },
+  {
+   "id": "fl12",
+   "code": "EQ-012",
+   "name": {
+    "en": "Dump Truck 16 m³",
+    "ar": "قلاب 16 م³"
+   },
+   "qty": 5,
+   "available": 3,
+   "location": "Dammam Yard",
+   "ownership": "owned",
+   "nextService": "2026-11-29",
+   "status": "available"
+  },
+  {
+   "id": "fl13",
+   "code": "EQ-013",
+   "name": {
+    "en": "Dump Truck 24 m³",
+    "ar": "قلاب 24 م³"
+   },
+   "qty": 13,
+   "available": 13,
+   "location": "Al Khobar Yard",
+   "ownership": "owned",
+   "nextService": "2026-12-03",
+   "status": "available"
+  },
+  {
+   "id": "fl14",
+   "code": "EQ-014",
+   "name": {
+    "en": "Water Tanker",
+    "ar": "صهريج مياه"
+   },
+   "qty": 2,
+   "available": 1,
+   "location": "Dammam Yard",
+   "ownership": "owned",
+   "nextService": "2026-12-07",
+   "status": "available"
+  },
+  {
+   "id": "fl15",
+   "code": "EQ-015",
+   "name": {
+    "en": "Boom Truck",
+    "ar": "شاحنة بذراع رافعة"
+   },
+   "qty": 2,
+   "available": 0,
+   "location": "Al Khobar Yard",
+   "ownership": "owned",
+   "nextService": "2026-12-11",
+   "status": "available"
+  },
+  {
+   "id": "fl16",
+   "code": "EQ-016",
+   "name": {
+    "en": "Transport Bus",
+    "ar": "حافلة نقل"
+   },
+   "qty": 2,
+   "available": 2,
+   "location": "Dammam Yard",
+   "ownership": "leased",
+   "nextService": "2026-12-15",
+   "status": "available"
+  },
+  {
+   "id": "fl17",
+   "code": "EQ-017",
+   "name": {
+    "en": "Toyota Hilux",
+    "ar": "تويوتا هايلكس"
+   },
+   "qty": 7,
+   "available": 6,
+   "location": "Al Khobar Yard",
+   "ownership": "owned",
+   "nextService": "2026-12-19",
+   "status": "available"
+  },
+  {
+   "id": "fl18",
+   "code": "EQ-018",
+   "name": {
+    "en": "Isuzu Pickup",
+    "ar": "إيسوزو بيك أب"
+   },
+   "qty": 8,
+   "available": 6,
+   "location": "Dammam Yard",
+   "ownership": "owned",
+   "nextService": "2026-12-23",
+   "status": "maintenance"
+  },
+  {
+   "id": "fl19",
+   "code": "EQ-019",
+   "name": {
+    "en": "Employee Vehicles",
+    "ar": "سيارات الموظفين"
+   },
+   "qty": 10,
+   "available": 10,
+   "location": "Al Khobar Yard",
+   "ownership": "owned",
+   "nextService": "2026-12-27",
+   "status": "available"
+  },
+  {
+   "id": "fl20",
+   "code": "EQ-020",
+   "name": {
+    "en": "Jack Hammers",
+    "ar": "مطارق هدم"
+   },
+   "qty": 10,
+   "available": 9,
+   "location": "Dammam Yard",
+   "ownership": "owned",
+   "nextService": "2026-12-31",
+   "status": "available"
+  },
+  {
+   "id": "fl21",
+   "code": "EQ-021",
+   "name": {
+    "en": "Vibratory Roller Compactor",
+    "ar": "هراس اهتزازي"
+   },
+   "qty": 3,
+   "available": 1,
+   "location": "Al Khobar Yard",
+   "ownership": "leased",
+   "nextService": "2027-01-04",
+   "status": "available"
+  }
+ ]
+}

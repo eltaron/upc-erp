@@ -1,0 +1,9 @@
+# Apache served from the project folder (e.g. XAMPP: http://localhost/erb/upc/backend/)
+# → forward everything to public/ and keep the rest of the project unreachable.
+# Requires PHP 8.2+ in Apache. In production point the document root at public/ instead.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(\.env|composer\.(json|lock)|artisan|.*\.md)$ - [F,L]
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^((?!public/).*)$ public/$1 [L]
+</IfModule>

@@ -1,0 +1,12 @@
+{
+    "Not Found": "الصفحة غير موجودة",
+    "Forbidden": "غير مصرح لك بالوصول",
+    "Unauthorized": "يجب تسجيل الدخول",
+    "Page Expired": "انتهت صلاحية الصفحة — أعد تحميلها وحاول مرة أخرى",
+    "Too Many Requests": "طلبات كثيرة — حاول بعد قليل",
+    "Server Error": "حدث خطأ في الخادم",
+    "Service Unavailable": "الموقع في صيانة مؤقتة",
+    "Payment Required": "مطلوب الدفع",
+    "These credentials do not match our records.": "البريد أو كلمة المرور غير صحيحة.",
+    "Too many login attempts. Please try again in :seconds seconds.": "محاولات دخول كثيرة. حاول بعد :seconds ثانية."
+}
