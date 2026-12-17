@@ -17,7 +17,7 @@ class Activity extends Model
 
     protected function casts(): array
     {
-        return ['date' => 'date', 'done' => 'boolean'];
+        return ['date' => 'date', 'done' => 'boolean', 'completed_at' => 'datetime'];
     }
 
     public function deal(): BelongsTo
@@ -28,6 +28,16 @@ class Activity extends Model
     public function lead(): BelongsTo
     {
         return $this->belongsTo(CrmLead::class, 'crm_lead_id');
+    }
+
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Client::class);
+    }
+
+    public function contact(): BelongsTo
+    {
+        return $this->belongsTo(CrmContact::class, 'crm_contact_id');
     }
 
     public function owner(): BelongsTo

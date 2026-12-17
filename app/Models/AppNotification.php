@@ -29,6 +29,11 @@ class AppNotification extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Client::class);
+    }
+
     /** Notifications visible to a staff member (direct, by role, or broadcast). */
     public function scopeFor($q, User $user)
     {

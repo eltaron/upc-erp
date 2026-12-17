@@ -53,4 +53,19 @@ class Client extends Authenticatable
     {
         return $this->hasMany(ClientRequest::class);
     }
+
+    public function saleContracts(): HasMany
+    {
+        return $this->hasMany(SaleContract::class);
+    }
+
+    public function reservations(): HasMany
+    {
+        return $this->hasMany(Reservation::class);
+    }
+
+    public function leases(): HasMany
+    {
+        return $this->hasMany(Lease::class);
+    }
 }
