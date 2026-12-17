@@ -23,6 +23,13 @@ class Equipment extends Model
         return ['next_service' => 'date', 'show_on_website' => 'boolean'];
     }
 
+    protected $attributes = ['asset_type' => 'equipment'];
+
+    public function custodyRecords(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(CustodyRecord::class);
+    }
+
     public function scopeOnWebsite($q)
     {
         return $q->where('show_on_website', true)->orderBy('sort');

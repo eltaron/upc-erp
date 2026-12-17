@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** Payslip line in a payroll run. */
 class PayrollItem extends Model
 {
+    use BelongsToTenant;
+
     protected $table = 'payroll_items';
 
     protected $guarded = ['id'];

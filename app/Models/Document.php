@@ -17,7 +17,7 @@ class Document extends Model
 
     protected function casts(): array
     {
-        return ['shared' => 'boolean', 'date' => 'date'];
+        return ['shared' => 'boolean', 'shared_all' => 'boolean', 'date' => 'date'];
     }
 
     public function project(): BelongsTo

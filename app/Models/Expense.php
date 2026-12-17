@@ -17,12 +17,22 @@ class Expense extends Model
 
     protected function casts(): array
     {
-        return ['date' => 'date', 'amount' => 'decimal:2'];
+        return ['date' => 'date', 'amount' => 'decimal:2', 'paid_amount' => 'decimal:2'];
     }
 
     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class);
+    }
+
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class);
+    }
+
+    public function supplierPayments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(SupplierPayment::class);
     }
 
     public function user(): BelongsTo
