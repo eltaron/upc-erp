@@ -17,7 +17,7 @@ class Task extends Model
 
     protected function casts(): array
     {
-        return ['due_date' => 'date'];
+        return ['due_date' => 'date', 'completed_at' => 'datetime'];
     }
 
     public function project(): BelongsTo
@@ -28,5 +28,28 @@ class Task extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assignee_id');
+    }
+
+    /** Workforce assignee (engineer/worker/technician record). */
+    public function employee(): BelongsTo
+    {
+        return $this->belongsTo(Employee::class);
+    }
+
+    public function crew(): BelongsTo
+    {
+        return $this->belongsTo(Crew::class);
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function ($m) {
+            if ($m->status === 'done' && ! $m->completed_at) {
+                $m->completed_at = now();
+            }
+            if ($m->status !== 'done') {
+                $m->completed_at = null;
+            }
+        });
     }
 }
