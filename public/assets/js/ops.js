@@ -27,6 +27,14 @@
   const invOpt = A.rel('invoices', i => i.number);
   const rolesOpt = A.rel('roles', r => t(r.name));
   const portfolioOpt = A.rel('projects', p => t(p.title));
+  const contractsOpt = A.rel('contracts', c => (c.number ? c.number + ' · ' : '') + (c.title || ''));
+  const subOpt = A.rel('subcontractors', x => x.name);
+  const whOpt = A.rel('warehouses', w => w.name);
+  const devOpt = A.rel('developments', d => (d.code ? d.code + ' · ' : '') + d.name);
+  const unitOpt = A.rel('units', u => u.code + (u.name ? ' · ' + u.name : ''));
+  const brokerOpt = A.rel('brokers', b => b.name);
+  const saleOpt = A.rel('saleContracts', s => (s.number || ('#' + s.id)) + (s.unitCode ? ' · ' + s.unitCode : ''));
+  const leadOpt = A.rel('crmLeads', l => l.name || l.title || ('#' + l.id));
   OPS.opt = { jobsOpt, usersOpt, clientsOpt, empOpt, suppOpt, invOpt, rolesOpt, portfolioOpt };
   const X = OPS.X = {
     weather: [o('sunny', 'مشمس', 'Sunny'), o('hot', 'حار', 'Hot'), o('dusty', 'غبار', 'Dusty'), o('cloudy', 'غائم', 'Cloudy'), o('rainy', 'ممطر', 'Rainy')],
@@ -51,7 +59,11 @@
     tasks: [
       { k: 'title', l: L('المهمة', 'Task'), req: true, col: 12 },
       { k: 'jobId', l: L('المشروع', 'Project'), type: 'relation', options: jobsOpt },
-      { k: 'assignee', l: L('المسؤول', 'Assignee'), type: 'relation', options: usersOpt },
+      { k: 'assignee', l: L('المسؤول (حساب)', 'Assignee (account)'), type: 'relation', options: usersOpt },
+    { k: 'employeeId', l: L('الموظف المكلّف', 'Assigned employee'), type: 'relation', options: empOpt },
+    { k: 'crewId', l: L('الفريق المكلّف', 'Assigned crew'), type: 'relation', options: crewOpt },
+    { k: 'description', l: L('الوصف', 'Description'), type: 'textarea', hideInList: true },
+    { k: 'completionNotes', l: L('ملاحظات الإنجاز', 'Completion notes'), type: 'textarea', hideInList: true },
       { k: 'due', l: L('الاستحقاق', 'Due'), type: 'date' },
       { k: 'priority', l: L('الأولوية', 'Priority'), type: 'status', options: A.OPT.priority, req: true, def: 'medium' },
       { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: A.OPT.task, req: true, def: 'todo' }
@@ -203,7 +215,7 @@
       ],
       filters: [{ k: 'type', l: L('النوع', 'Type'), options: X.clientType }, { k: 'portal', l: L('البوابة', 'Portal'), options: [o('true', 'مفعّلة', 'Enabled'), o('false', 'غير مفعّلة', 'Disabled')], test: (r, v) => String(!!r.portal) === v }],
       kpis: rows => [{ icon: 'fa-solid fa-user-tie', label: L('العملاء', 'Clients'), value: rows.length, dark: true }, { icon: 'fa-solid fa-door-open', label: L('لديهم دخول للبوابة', 'With portal access'), value: rows.filter(r => r.portal).length }, { icon: 'fa-solid fa-diagram-project', label: L('مشاريع قيد التنفيذ', 'Active projects'), value: U.store.where('jobs', j => j.status === 'active' && j.clientId).length }, { icon: 'fa-solid fa-headset', label: L('طلبات مفتوحة', 'Open requests'), value: U.store.where('clientRequests', q => q.status !== 'closed').length }],
-      actions: [{ icon: 'fa-solid fa-arrow-up-right-from-square', title: L('فتح البوابة كعميل', 'Open portal as client'), show: r => r.portal, run: r => { window.open(U.url('erp/impersonate/' + r.id), '_blank'); } }] }),
+      actions: [{ icon: 'fa-solid fa-arrow-up-right-from-square', title: L('فتح البوابة كعميل', 'Open portal as client'), show: r => r.portal, run: r => U.reauthForm('erp/impersonate/' + r.id, 'IMPERSONATE') }] }),
 
     payments: () => ({ coll: 'payments', icon: 'fa-solid fa-money-check-dollar', title: L('المقبوضات', 'Payments received'), addText: L('سند قبض', 'New receipt'), sort: { k: 'date', dir: 'desc' },
       defaults: () => ({ number: OPS.nextNo('payments', 'RCPT-', 4), date: today(), method: 'transfer' }),
@@ -387,6 +399,279 @@
         { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: A.OPT.active }
       ],
       filters: [{ k: 'role', l: L('الدور', 'Role'), options: rolesOpt }, { k: 'status', l: L('الحالة', 'Status'), options: A.OPT.active }] }),
+    boq: () => ({ coll: 'boqItems', icon: 'fa-solid fa-list-ol', title: L('جدول الكميات BOQ', 'Bill of quantities'), addText: L('بند جديد', 'New BOQ item'), sort: { k: 'sort', dir: 'asc' },
+      defaults: () => ({ qty: 1, rate: 0 }),
+      fields: [
+        { k: 'code', l: L('الكود', 'Code'), ltr: true },
+        { k: 'section', l: L('القسم', 'Section') },
+        { k: 'desc', l: L('الوصف', 'Description'), req: true, col: 12 },
+        { k: 'jobId', l: L('المشروع', 'Project'), type: 'relation', options: jobsOpt, req: true },
+        { k: 'contractId', l: L('العقد', 'Contract'), type: 'relation', options: contractsOpt },
+        { k: 'unit', l: L('الوحدة', 'Unit') },
+        { k: 'qty', l: L('الكمية', 'Qty'), type: 'number', req: true },
+        { k: 'rate', l: L('السعر', 'Rate'), type: 'money', req: true },
+        { k: 'amount', l: L('المبلغ', 'Amount'), type: 'money', hideInForm: true }
+      ],
+      filters: [{ k: 'jobId', l: L('المشروع', 'Project'), options: jobsOpt }],
+      kpis: rows => [{ icon: 'fa-solid fa-list-ol', label: L('بنود BOQ', 'BOQ items'), value: rows.length, dark: true }, { icon: 'fa-solid fa-sack-dollar', label: L('إجمالي القيمة', 'Total value'), value: U.fmt.money(sum(rows, 'amount')) }] }),
+    'variation-orders': () => ({ coll: 'variationOrders', icon: 'fa-solid fa-code-branch', title: L('أوامر التغيير', 'Variation orders'), addText: L('أمر تغيير جديد', 'New variation'), sort: { k: 'id', dir: 'desc' },
+      defaults: () => ({ number: OPS.nextNo('variationOrders', 'VO-'), status: 'draft', amount: 0 }),
+      fields: [
+        { k: 'number', l: L('الرقم', 'Number'), ltr: true },
+        { k: 'title', l: L('العنوان', 'Title'), req: true, col: 12 },
+        { k: 'jobId', l: L('المشروع', 'Project'), type: 'relation', options: jobsOpt, req: true },
+        { k: 'contractId', l: L('العقد', 'Contract'), type: 'relation', options: contractsOpt },
+        { k: 'amount', l: L('المبلغ (+ إضافة / − حذف)', 'Amount (+ add / − omit)'), type: 'money', req: true },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: [o('draft', 'مسودة', 'Draft', 'mut'), o('submitted', 'مُقدّم', 'Submitted', 'warn'), o('approved', 'معتمد', 'Approved', 'ok'), o('rejected', 'مرفوض', 'Rejected', 'bad')] },
+        { k: 'desc', l: L('الوصف', 'Description'), type: 'textarea', hideInList: true }
+      ],
+      filters: [{ k: 'status', l: L('الحالة', 'Status'), options: [o('draft', 'مسودة', 'Draft'), o('submitted', 'مُقدّم', 'Submitted'), o('approved', 'معتمد', 'Approved'), o('rejected', 'مرفوض', 'Rejected')] }, { k: 'jobId', l: L('المشروع', 'Project'), options: jobsOpt }],
+      kpis: rows => [{ icon: 'fa-solid fa-code-branch', label: L('أوامر التغيير', 'Variations'), value: rows.length, dark: true }, { icon: 'fa-solid fa-circle-check', label: L('قيمة المعتمد', 'Approved value'), value: U.fmt.money(sum(rows.filter(r => r.status === 'approved'), 'amount')) }] }),
+    subcontractors: () => ({ coll: 'subcontractors', icon: 'fa-solid fa-helmet-safety', title: L('مقاولو الباطن', 'Subcontractors'), addText: L('مقاول باطن جديد', 'New subcontractor'), sort: { k: 'name', dir: 'asc' }, defaults: () => ({ status: 'active', rating: 4 }),
+      fields: [
+        { k: 'name', l: L('الاسم', 'Name'), req: true, col: 12 },
+        { k: 'trade', l: L('التخصص', 'Trade') },
+        { k: 'contact', l: L('المسؤول', 'Contact') },
+        { k: 'phone', l: L('الهاتف', 'Phone'), type: 'tel' },
+        { k: 'email', l: L('البريد', 'Email'), type: 'email' },
+        { k: 'rating', l: L('التقييم (1-5)', 'Rating (1-5)'), type: 'number' },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: A.OPT.active }
+      ],
+      filters: [{ k: 'status', l: L('الحالة', 'Status'), options: A.OPT.active }] }),
+    'subcontract-agreements': () => ({ coll: 'subcontractAgreements', icon: 'fa-solid fa-file-signature', title: L('عقود الباطن', 'Subcontract agreements'), addText: L('عقد باطن جديد', 'New agreement'), sort: { k: 'id', dir: 'desc' },
+      defaults: () => ({ number: OPS.nextNo('subcontractAgreements', 'SC-'), status: 'draft', retention: 10, start: today() }),
+      fields: [
+        { k: 'number', l: L('الرقم', 'Number'), ltr: true },
+        { k: 'title', l: L('العنوان', 'Title'), req: true, col: 12 },
+        { k: 'jobId', l: L('المشروع', 'Project'), type: 'relation', options: jobsOpt, req: true },
+        { k: 'subcontractorId', l: L('مقاول الباطن', 'Subcontractor'), type: 'relation', options: subOpt, req: true },
+        { k: 'value', l: L('القيمة', 'Value'), type: 'money' },
+        { k: 'retention', l: L('المحتجزات %', 'Retention %'), type: 'number' },
+        { k: 'start', l: L('البداية', 'Start'), type: 'date' },
+        { k: 'end', l: L('النهاية', 'End'), type: 'date' },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: A.OPT.contract }
+      ],
+      filters: [{ k: 'jobId', l: L('المشروع', 'Project'), options: jobsOpt }, { k: 'subcontractorId', l: L('مقاول الباطن', 'Subcontractor'), options: subOpt }],
+      kpis: rows => [{ icon: 'fa-solid fa-file-signature', label: L('عقود الباطن', 'Agreements'), value: rows.length, dark: true }, { icon: 'fa-solid fa-sack-dollar', label: L('إجمالي القيمة', 'Total value'), value: U.fmt.money(sum(rows, 'value')) }] }),
+    'progress-certificates': () => ({ coll: 'progressCertificates', icon: 'fa-solid fa-file-circle-check', title: L('المستخلصات', 'Progress certificates'), addText: L('مستخلص جديد', 'New certificate'), sort: { k: 'id', dir: 'desc' },
+      defaults: () => ({ number: OPS.nextNo('progressCertificates', 'IPC-'), status: 'draft', retention: 10, gross: 0, advanceRecovery: 0 }),
+      fields: [
+        { k: 'number', l: L('الرقم', 'Number'), ltr: true },
+        { k: 'jobId', l: L('المشروع', 'Project'), type: 'relation', options: jobsOpt, req: true },
+        { k: 'contractId', l: L('العقد', 'Contract'), type: 'relation', options: contractsOpt },
+        { k: 'periodStart', l: L('من', 'Period from'), type: 'date' },
+        { k: 'periodEnd', l: L('إلى', 'Period to'), type: 'date' },
+        { k: 'gross', l: L('القيمة الإجمالية', 'Gross amount'), type: 'money', req: true },
+        { k: 'retention', l: L('المحتجزات %', 'Retention %'), type: 'number' },
+        { k: 'advanceRecovery', l: L('استرداد الدفعة المقدمة', 'Advance recovery'), type: 'money' },
+        { k: 'net', l: L('الصافي المستحق', 'Net payable'), type: 'money', hideInForm: true },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: [o('draft', 'مسودة', 'Draft', 'mut'), o('submitted', 'مُقدّم', 'Submitted', 'warn'), o('certified', 'معتمد', 'Certified', 'info'), o('paid', 'مدفوع', 'Paid', 'ok'), o('rejected', 'مرفوض', 'Rejected', 'bad')] }
+      ],
+      filters: [{ k: 'jobId', l: L('المشروع', 'Project'), options: jobsOpt }],
+      kpis: rows => [{ icon: 'fa-solid fa-file-circle-check', label: L('المستخلصات', 'Certificates'), value: rows.length, dark: true }, { icon: 'fa-solid fa-sack-dollar', label: L('صافي المعتمد', 'Certified net'), value: U.fmt.money(sum(rows.filter(r => ['certified', 'paid'].includes(r.status)), 'net')) }] }),
+    warehouses: () => ({ coll: 'warehouses', icon: 'fa-solid fa-warehouse', title: L('المستودعات', 'Warehouses'), addText: L('مستودع جديد', 'New warehouse'), sort: { k: 'name', dir: 'asc' }, defaults: () => ({ status: 'active' }),
+      fields: [
+        { k: 'code', l: L('الكود', 'Code'), ltr: true },
+        { k: 'name', l: L('الاسم', 'Name'), req: true, col: 12 },
+        { k: 'location', l: L('الموقع', 'Location') },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: A.OPT.active }
+      ] }),
+    developments: () => ({ coll: 'developments', icon: 'fa-solid fa-building', title: L('المشاريع العقارية', 'Developments'), addText: L('مشروع جديد', 'New development'), sort: { k: 'id', dir: 'desc' }, defaults: () => ({ type: 'residential', status: 'selling' }),
+      fields: [
+        { k: 'code', l: L('الكود', 'Code'), ltr: true },
+        { k: 'name', l: L('الاسم', 'Name'), req: true, col: 12 },
+        { k: 'nameAr', l: L('الاسم بالعربي', 'Arabic name'), hideInList: true },
+        { k: 'location', l: L('الموقع', 'Location') },
+        { k: 'type', l: L('النوع', 'Type'), type: 'status', options: [o('residential', 'سكني', 'Residential', 'info'), o('commercial', 'تجاري', 'Commercial', 'or'), o('mixed', 'مختلط', 'Mixed', 'nv')] },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: [o('planning', 'تخطيط', 'Planning', 'mut'), o('under_construction', 'تحت الإنشاء', 'Under construction', 'warn'), o('selling', 'للبيع', 'Selling', 'ok'), o('completed', 'مكتمل', 'Completed', 'info')] },
+        { k: 'handover', l: L('التسليم', 'Handover'), type: 'date' },
+        { k: 'unitsCount', l: L('الوحدات', 'Units'), hideInForm: true },
+        { k: 'availableCount', l: L('المتاح', 'Available'), hideInForm: true },
+        { k: 'desc', l: L('الوصف', 'Description'), type: 'textarea', hideInList: true }
+      ],
+      kpis: rows => [{ icon: 'fa-solid fa-building', label: L('المشاريع', 'Developments'), value: rows.length, dark: true }, { icon: 'fa-solid fa-door-open', label: L('وحدات متاحة', 'Available units'), value: sum(rows, 'availableCount') }] }),
+    units: () => ({ coll: 'units', icon: 'fa-solid fa-door-open', title: L('الوحدات', 'Units'), addText: L('وحدة جديدة', 'New unit'), sort: { k: 'code', dir: 'asc' }, defaults: () => ({ type: 'apartment', status: 'available', currency: 'SAR', price: 0 }),
+      fields: [
+        { k: 'code', l: L('الكود', 'Code'), req: true, ltr: true },
+        { k: 'developmentId', l: L('المشروع', 'Development'), type: 'relation', options: devOpt },
+        { k: 'name', l: L('الاسم', 'Name') },
+        { k: 'type', l: L('النوع', 'Type'), type: 'status', options: [o('apartment', 'شقة', 'Apartment', 'info'), o('villa', 'فيلا', 'Villa', 'nv'), o('office', 'مكتب', 'Office', 'or'), o('shop', 'محل', 'Shop', 'warn'), o('land', 'أرض', 'Land', 'mut')] },
+        { k: 'floor', l: L('الدور', 'Floor'), type: 'number' },
+        { k: 'area', l: L('المساحة م²', 'Area sqm'), type: 'number' },
+        { k: 'rooms', l: L('الغرف', 'Rooms'), type: 'number' },
+        { k: 'bathrooms', l: L('الحمامات', 'Bathrooms'), type: 'number', hideInList: true },
+        { k: 'price', l: L('السعر', 'Price'), type: 'money' },
+        { k: 'currency', l: L('العملة', 'Currency'), ltr: true, hideInList: true },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: [o('available', 'متاحة', 'Available', 'ok'), o('reserved', 'محجوزة', 'Reserved', 'warn'), o('sold', 'مباعة', 'Sold', 'info'), o('rented', 'مؤجرة', 'Rented', 'nv'), o('blocked', 'محظورة', 'Blocked', 'bad')] }
+      ],
+      filters: [{ k: 'status', l: L('الحالة', 'Status'), options: [o('available', 'متاحة', 'Available'), o('reserved', 'محجوزة', 'Reserved'), o('sold', 'مباعة', 'Sold'), o('rented', 'مؤجرة', 'Rented'), o('blocked', 'محظورة', 'Blocked')] }, { k: 'developmentId', l: L('المشروع', 'Development'), options: devOpt }],
+      kpis: rows => [{ icon: 'fa-solid fa-door-open', label: L('الوحدات', 'Units'), value: rows.length, dark: true }, { icon: 'fa-solid fa-circle-check', label: L('متاحة', 'Available'), value: rows.filter(r => r.status === 'available').length }, { icon: 'fa-solid fa-sack-dollar', label: L('قيمة المتاح', 'Available value'), value: U.fmt.money(sum(rows.filter(r => r.status === 'available'), 'price')) }] }),
+    reservations: () => ({ coll: 'reservations', icon: 'fa-solid fa-bookmark', title: L('الحجوزات', 'Reservations'), addText: L('حجز جديد', 'New reservation'), sort: { k: 'id', dir: 'desc' }, defaults: () => ({ number: OPS.nextNo('reservations', 'RES-'), status: 'active', fee: 0, reservedAt: today(), expiresAt: addDays(today(), 14) }),
+      fields: [
+        { k: 'number', l: L('الرقم', 'Number'), ltr: true },
+        { k: 'unitId', l: L('الوحدة', 'Unit'), type: 'relation', options: unitOpt, req: true },
+        { k: 'clientId', l: L('العميل', 'Client'), type: 'relation', options: clientsOpt },
+        { k: 'leadId', l: L('عميل محتمل', 'Lead'), type: 'relation', options: leadOpt, hideInList: true },
+        { k: 'brokerId', l: L('الوسيط', 'Broker'), type: 'relation', options: brokerOpt },
+        { k: 'fee', l: L('رسوم الحجز', 'Reservation fee'), type: 'money' },
+        { k: 'reservedAt', l: L('تاريخ الحجز', 'Reserved'), type: 'date' },
+        { k: 'expiresAt', l: L('انتهاء الحجز', 'Expires'), type: 'date' },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: [o('active', 'نشط', 'Active', 'warn'), o('converted', 'تم البيع', 'Converted', 'ok'), o('cancelled', 'ملغي', 'Cancelled', 'bad'), o('expired', 'منتهي', 'Expired', 'mut')] }
+      ],
+      filters: [{ k: 'status', l: L('الحالة', 'Status'), options: [o('active', 'نشط', 'Active'), o('converted', 'تم البيع', 'Converted'), o('cancelled', 'ملغي', 'Cancelled'), o('expired', 'منتهي', 'Expired')] }],
+      actions: [{ icon: 'fa-solid fa-file-signature', title: L('تحويل إلى بيع', 'Convert to sale'), show: r => r.status === 'active', run: async r => {
+        if (!r.clientId) return U.alert(tr('يلزم عميل للتحويل', 'A client is required'), tr('اربط الحجز بعميل أولًا', 'Link the reservation to a client first'), 'warning');
+        const unit = U.store.find('units', r.unitId) || {};
+        const price = +unit.price || 0;
+        const resp = await fetch(window.UPC_BOOT.base + 'erp/api/real-estate/reservations/' + r.id + '/convert', { method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': window.UPC_BOOT.csrf },
+          body: JSON.stringify({ totalPrice: price, downPayment: Math.round(price * 0.2), installmentsCount: 12, installmentFrequency: 'monthly' }) });
+        if (resp.ok) { U.toast(tr('تم إنشاء عقد البيع والأقساط', 'Sale contract + installments created')); setTimeout(() => location.reload(), 600); }
+        else U.alert(tr('تعذّر التحويل', 'Conversion failed'), '', 'error');
+      } }],
+      kpis: rows => [{ icon: 'fa-solid fa-bookmark', label: L('حجوزات نشطة', 'Active reservations'), value: rows.filter(r => r.status === 'active').length, dark: true }, { icon: 'fa-solid fa-file-signature', label: L('تم تحويلها لبيع', 'Converted'), value: rows.filter(r => r.status === 'converted').length }] }),
+    'sale-contracts': () => ({ coll: 'saleContracts', icon: 'fa-solid fa-file-signature', title: L('عقود البيع', 'Sale contracts'), addText: L('عقد بيع جديد', 'New sale'), sort: { k: 'id', dir: 'desc' }, defaults: () => ({ number: OPS.nextNo('saleContracts', 'SALE-'), status: 'active', contractDate: today(), installmentsCount: 12, installmentFrequency: 'monthly', currency: 'SAR' }),
+      fields: [
+        { k: 'number', l: L('الرقم', 'Number'), ltr: true },
+        { k: 'unitId', l: L('الوحدة', 'Unit'), type: 'relation', options: unitOpt, req: true },
+        { k: 'clientId', l: L('المشتري', 'Buyer'), type: 'relation', options: clientsOpt, req: true },
+        { k: 'brokerId', l: L('الوسيط', 'Broker'), type: 'relation', options: brokerOpt },
+        { k: 'totalPrice', l: L('إجمالي السعر', 'Total price'), type: 'money', req: true },
+        { k: 'downPayment', l: L('الدفعة الأولى', 'Down payment'), type: 'money' },
+        { k: 'installmentsCount', l: L('عدد الأقساط', 'Installments'), type: 'number' },
+        { k: 'installmentFrequency', l: L('الدورية', 'Frequency'), type: 'select', options: [o('monthly', 'شهري', 'Monthly'), o('quarterly', 'ربع سنوي', 'Quarterly')], badge: false, hideInList: true },
+        { k: 'firstDueDate', l: L('أول استحقاق', 'First due'), type: 'date', hideInList: true },
+        { k: 'contractDate', l: L('تاريخ العقد', 'Contract date'), type: 'date' },
+        { k: 'paidTotal', l: L('المدفوع', 'Paid'), type: 'money', hideInForm: true },
+        { k: 'remaining', l: L('المتبقي', 'Remaining'), type: 'money', hideInForm: true },
+        { k: 'nextDueDate', l: L('الاستحقاق القادم', 'Next due'), type: 'date', hideInForm: true },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: [o('active', 'نشط', 'Active', 'ok'), o('completed', 'مكتمل', 'Completed', 'info'), o('cancelled', 'ملغي', 'Cancelled', 'bad')] }
+      ],
+      filters: [{ k: 'status', l: L('الحالة', 'Status'), options: [o('active', 'نشط', 'Active'), o('completed', 'مكتمل', 'Completed'), o('cancelled', 'ملغي', 'Cancelled')] }],
+      kpis: rows => [{ icon: 'fa-solid fa-file-signature', label: L('عقود البيع', 'Sales'), value: rows.length, dark: true }, { icon: 'fa-solid fa-sack-dollar', label: L('إجمالي المبيعات', 'Sales value'), value: U.fmt.money(sum(rows, 'totalPrice')) }, { icon: 'fa-solid fa-wallet', label: L('المتبقي للتحصيل', 'Remaining'), value: U.fmt.money(sum(rows, 'remaining')) }] }),
+    installments: () => ({ coll: 'installmentSchedules', icon: 'fa-solid fa-calendar-days', title: L('الأقساط', 'Installments'), addText: L('قسط جديد', 'New installment'), sort: { k: 'dueDate', dir: 'asc' },
+      fields: [
+        { k: 'saleContractId', l: L('عقد البيع', 'Sale contract'), type: 'relation', options: saleOpt, req: true },
+        { k: 'unitCode', l: L('الوحدة', 'Unit'), hideInForm: true, ltr: true },
+        { k: 'sequence', l: L('رقم القسط', 'Seq.'), type: 'number' },
+        { k: 'dueDate', l: L('الاستحقاق', 'Due date'), type: 'date', req: true },
+        { k: 'amount', l: L('المبلغ', 'Amount'), type: 'money', req: true },
+        { k: 'paidAmount', l: L('المدفوع منه', 'Paid'), type: 'money', hideInForm: true },
+        { k: 'remaining', l: L('المتبقي', 'Remaining'), type: 'money', hideInForm: true },
+        { k: 'displayStatus', l: L('الحالة', 'Status'), hideInForm: true, type: 'status', options: [o('pending', 'قادم', 'Pending', 'mut'), o('partial', 'جزئي', 'Partial', 'warn'), o('paid', 'مدفوع', 'Paid', 'ok'), o('overdue', 'متأخر', 'Overdue', 'bad')] }
+      ],
+      filters: [{ k: 'displayStatus', l: L('الحالة', 'Status'), options: [o('pending', 'قادم', 'Pending'), o('partial', 'جزئي', 'Partial'), o('paid', 'مدفوع', 'Paid'), o('overdue', 'متأخر', 'Overdue')] }],
+      kpis: rows => [{ icon: 'fa-solid fa-calendar-days', label: L('الأقساط', 'Installments'), value: rows.length, dark: true }, { icon: 'fa-solid fa-triangle-exclamation', label: L('متأخر', 'Overdue'), value: U.fmt.money(sum(rows.filter(r => r.displayStatus === 'overdue'), 'remaining')) }] }),
+    brokers: () => ({ coll: 'brokers', icon: 'fa-solid fa-user-tie', title: L('الوسطاء', 'Brokers'), addText: L('وسيط جديد', 'New broker'), sort: { k: 'name', dir: 'asc' }, defaults: () => ({ status: 'active', commissionType: 'percent', commissionPercent: 2.5 }),
+      fields: [
+        { k: 'name', l: L('الاسم', 'Name'), req: true, col: 12 },
+        { k: 'company', l: L('الشركة', 'Company') },
+        { k: 'phone', l: L('الهاتف', 'Phone'), type: 'tel' },
+        { k: 'email', l: L('البريد', 'Email'), type: 'email' },
+        { k: 'commissionType', l: L('نوع العمولة', 'Commission type'), type: 'select', options: [o('percent', 'نسبة %', 'Percent %'), o('flat', 'مبلغ ثابت', 'Flat amount')], badge: false },
+        { k: 'commissionPercent', l: L('النسبة %', 'Percent %'), type: 'number' },
+        { k: 'commissionFlat', l: L('المبلغ الثابت', 'Flat amount'), type: 'money' },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: A.OPT.active }
+      ] }),
+    commissions: () => ({ coll: 'commissions', icon: 'fa-solid fa-percent', title: L('العمولات', 'Commissions'), addText: L('عمولة جديدة', 'New commission'), sort: { k: 'id', dir: 'desc' }, defaults: () => ({ status: 'pending', currency: 'SAR' }),
+      fields: [
+        { k: 'brokerId', l: L('الوسيط', 'Broker'), type: 'relation', options: brokerOpt, req: true },
+        { k: 'saleContractId', l: L('عقد البيع', 'Sale contract'), type: 'relation', options: saleOpt },
+        { k: 'amount', l: L('المبلغ', 'Amount'), type: 'money', req: true },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: [o('pending', 'قيد الانتظار', 'Pending', 'warn'), o('approved', 'معتمدة', 'Approved', 'info'), o('paid', 'مدفوعة', 'Paid', 'ok')] },
+        { k: 'paidAt', l: L('تاريخ الدفع', 'Paid at'), type: 'date' }
+      ],
+      filters: [{ k: 'status', l: L('الحالة', 'Status'), options: [o('pending', 'قيد الانتظار', 'Pending'), o('approved', 'معتمدة', 'Approved'), o('paid', 'مدفوعة', 'Paid')] }],
+      actions: [{ icon: 'fa-solid fa-money-check-dollar', title: L('تعليم كمدفوعة', 'Mark paid'), show: r => r.status !== 'paid', run: r => { U.store.update('commissions', r.id, { status: 'paid' }); } }],
+      kpis: rows => [{ icon: 'fa-solid fa-percent', label: L('عمولات مستحقة', 'Payable'), value: U.fmt.money(sum(rows.filter(r => r.status !== 'paid'), 'amount')), dark: true }] }),
+    leases: () => ({ coll: 'leases', icon: 'fa-solid fa-key', title: L('عقود الإيجار', 'Leases'), addText: L('عقد إيجار جديد', 'New lease'), sort: { k: 'id', dir: 'desc' }, defaults: () => ({ number: OPS.nextNo('leases', 'LEASE-'), status: 'active', frequency: 'monthly', start: today(), currency: 'SAR' }),
+      fields: [
+        { k: 'number', l: L('الرقم', 'Number'), ltr: true },
+        { k: 'unitId', l: L('الوحدة', 'Unit'), type: 'relation', options: unitOpt, req: true },
+        { k: 'clientId', l: L('المستأجر', 'Tenant'), type: 'relation', options: clientsOpt, req: true },
+        { k: 'start', l: L('البداية', 'Start'), type: 'date' },
+        { k: 'end', l: L('النهاية', 'End'), type: 'date' },
+        { k: 'rent', l: L('الإيجار', 'Rent'), type: 'money', req: true },
+        { k: 'frequency', l: L('الدورية', 'Frequency'), type: 'select', options: [o('monthly', 'شهري', 'Monthly'), o('quarterly', 'ربع سنوي', 'Quarterly'), o('yearly', 'سنوي', 'Yearly')], badge: false },
+        { k: 'deposit', l: L('التأمين', 'Deposit'), type: 'money' },
+        { k: 'nextDueDate', l: L('الاستحقاق القادم', 'Next due'), type: 'date', hideInForm: true },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: [o('active', 'نشط', 'Active', 'ok'), o('ended', 'منتهي', 'Ended', 'mut'), o('cancelled', 'ملغي', 'Cancelled', 'bad')] }
+      ],
+      filters: [{ k: 'status', l: L('الحالة', 'Status'), options: [o('active', 'نشط', 'Active'), o('ended', 'منتهي', 'Ended'), o('cancelled', 'ملغي', 'Cancelled')] }],
+      kpis: rows => [{ icon: 'fa-solid fa-key', label: L('إيجارات نشطة', 'Active leases'), value: rows.filter(r => r.status === 'active').length, dark: true }] }),
+    'employee-skills': () => ({ coll: 'employeeSkills', icon: 'fa-solid fa-certificate', title: L('المهارات والشهادات', 'Skills & certifications'), addText: L('شهادة جديدة', 'New certification'), sort: { k: 'expiresOn', dir: 'asc' }, defaults: () => ({ status: 'active', level: 'intermediate' }),
+      fields: [
+        { k: 'employeeId', l: L('الموظف', 'Employee'), type: 'relation', options: empOpt, req: true },
+        { k: 'skill', l: L('المهارة / الشهادة', 'Skill / certification'), req: true },
+        { k: 'level', l: L('المستوى', 'Level'), type: 'status', options: [o('beginner', 'مبتدئ', 'Beginner', 'mut'), o('intermediate', 'متوسط', 'Intermediate', 'info'), o('advanced', 'متقدم', 'Advanced', 'ok'), o('expert', 'خبير', 'Expert', 'nv')] },
+        { k: 'certNumber', l: L('رقم الشهادة', 'Certificate no.'), ltr: true },
+        { k: 'issuedOn', l: L('تاريخ الإصدار', 'Issued'), type: 'date' },
+        { k: 'expiresOn', l: L('تاريخ الانتهاء', 'Expires'), type: 'date' },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: A.OPT.active }
+      ],
+      filters: [{ k: 'level', l: L('المستوى', 'Level'), options: [o('beginner', 'مبتدئ', 'Beginner'), o('intermediate', 'متوسط', 'Intermediate'), o('advanced', 'متقدم', 'Advanced'), o('expert', 'خبير', 'Expert')] }],
+      kpis: rows => [{ icon: 'fa-solid fa-certificate', label: L('شهادات', 'Certifications'), value: rows.length, dark: true }, { icon: 'fa-solid fa-triangle-exclamation', label: L('تنتهي خلال 60 يومًا', 'Expiring ≤60d'), value: rows.filter(r => r.expiringSoon).length }] }),
+    crews: () => ({ coll: 'crews', icon: 'fa-solid fa-people-group', title: L('فرق العمل', 'Crews'), addText: L('فريق جديد', 'New crew'), sort: { k: 'code', dir: 'asc' }, defaults: () => ({ status: 'active' }),
+      fields: [
+        { k: 'code', l: L('الكود', 'Code'), req: true, ltr: true },
+        { k: 'name', l: L('اسم الفريق', 'Crew name'), req: true },
+        { k: 'leaderEmployeeId', l: L('قائد الفريق', 'Crew leader'), type: 'relation', options: empOpt },
+        { k: 'projectId', l: L('المشروع / الموقع', 'Project / site'), type: 'relation', options: jobsOpt },
+        { k: 'trade', l: L('المهنة', 'Trade') },
+        { k: 'membersCount', l: L('الأعضاء', 'Members'), hideInForm: true },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: A.OPT.active }
+      ],
+      kpis: rows => [{ icon: 'fa-solid fa-people-group', label: L('فرق نشطة', 'Active crews'), value: rows.filter(r => r.status === 'active').length, dark: true }] }),
+    'crew-members': () => ({ coll: 'crewMembers', icon: 'fa-solid fa-user-group', title: L('أعضاء الفرق', 'Crew members'), addText: L('عضو جديد', 'New member'), sort: { k: 'id', dir: 'desc' },
+      fields: [
+        { k: 'crewId', l: L('الفريق', 'Crew'), type: 'relation', options: crewOpt, req: true },
+        { k: 'employeeId', l: L('الموظف', 'Employee'), type: 'relation', options: empOpt, req: true },
+        { k: 'role', l: L('الدور في الفريق', 'Role in crew') }
+      ] }),
+    assignments: () => ({ coll: 'employeeAssignments', icon: 'fa-solid fa-location-dot', title: L('إسناد المواقع', 'Site assignments'), addText: L('إسناد جديد', 'New assignment'), sort: { k: 'startsOn', dir: 'desc' }, defaults: () => ({ status: 'active', startsOn: today() }),
+      fields: [
+        { k: 'employeeId', l: L('الموظف', 'Employee'), type: 'relation', options: empOpt, req: true },
+        { k: 'projectId', l: L('المشروع / الموقع', 'Project / site'), type: 'relation', options: jobsOpt },
+        { k: 'crewId', l: L('الفريق', 'Crew'), type: 'relation', options: crewOpt },
+        { k: 'shiftId', l: L('الوردية', 'Shift'), type: 'relation', options: shiftOpt },
+        { k: 'roleOnSite', l: L('الدور في الموقع', 'Role on site') },
+        { k: 'startsOn', l: L('من', 'From'), type: 'date', req: true },
+        { k: 'endsOn', l: L('إلى', 'To'), type: 'date' },
+        { k: 'isCurrent', l: L('حالي؟', 'Current?'), hideInForm: true, render: r => r.isCurrent ? '<span class="bdg ok">' + tr('حالي', 'Current') + '</span>' : '—' },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: [o('active', 'نشط', 'Active', 'ok'), o('completed', 'مكتمل', 'Completed', 'mut'), o('cancelled', 'ملغي', 'Cancelled', 'bad')] }
+      ],
+      filters: [{ k: 'status', l: L('الحالة', 'Status'), options: [o('active', 'نشط', 'Active'), o('completed', 'مكتمل', 'Completed'), o('cancelled', 'ملغي', 'Cancelled')] }],
+      kpis: rows => [{ icon: 'fa-solid fa-location-dot', label: L('إسنادات حالية', 'Current assignments'), value: rows.filter(r => r.isCurrent).length, dark: true }] }),
+    shifts: () => ({ coll: 'shifts', icon: 'fa-solid fa-clock', title: L('الورديات', 'Shifts'), addText: L('وردية جديدة', 'New shift'), sort: { k: 'code', dir: 'asc' }, defaults: () => ({ status: 'active', startsAt: '07:00', endsAt: '15:00', graceMinutes: 10, overtimeMultiplier: 1.5 }),
+      fields: [
+        { k: 'code', l: L('الكود', 'Code'), req: true, ltr: true },
+        { k: 'name', l: L('اسم الوردية', 'Shift name'), req: true },
+        { k: 'startsAt', l: L('البداية', 'Starts'), ltr: true },
+        { k: 'endsAt', l: L('النهاية', 'Ends'), ltr: true },
+        { k: 'graceMinutes', l: L('دقائق السماح', 'Grace minutes'), type: 'number' },
+        { k: 'overtimeAfterMinutes', l: L('إضافي بعد (دقيقة)', 'Overtime after (min)'), type: 'number' },
+        { k: 'overtimeMultiplier', l: L('معامل الإضافي', 'Overtime multiplier'), type: 'number' },
+        { k: 'isNight', l: L('ليلية؟', 'Night?'), hideInForm: true, render: r => r.isNight ? '<span class="bdg nv">' + tr('ليلية', 'Night') + '</span>' : '—' },
+        { k: 'status', l: L('الحالة', 'Status'), type: 'status', options: A.OPT.active }
+      ] }),
+    custody: () => ({ coll: 'custodyRecords', icon: 'fa-solid fa-toolbox', title: L('عهد الأدوات وPPE', 'Tool & PPE custody'), addText: L('عهدة جديدة', 'New custody'), sort: { k: 'dueOn', dir: 'asc' }, defaults: () => ({ status: 'issued', itemType: 'tool', quantity: 1, issuedOn: today() }),
+      fields: [
+        { k: 'employeeId', l: L('الموظف', 'Employee'), type: 'relation', options: empOpt, req: true },
+        { k: 'itemName', l: L('الصنف', 'Item'), req: true },
+        { k: 'itemType', l: L('النوع', 'Type'), type: 'status', options: [o('tool', 'أداة', 'Tool', 'info'), o('ppe', 'مهمات وقاية PPE', 'PPE', 'warn'), o('equipment', 'معدة', 'Equipment', 'nv')] },
+        { k: 'equipmentId', l: L('المعدة المرتبطة', 'Linked equipment'), type: 'relation', options: equipOpt, hideInList: true },
+        { k: 'quantity', l: L('الكمية', 'Qty'), type: 'number' },
+        { k: 'issuedOn', l: L('تاريخ الصرف', 'Issued'), type: 'date' },
+        { k: 'dueOn', l: L('الاستحقاق / الاستبدال', 'Due / replacement'), type: 'date' },
+        { k: 'returnedOn', l: L('تاريخ الإرجاع', 'Returned'), type: 'date' },
+        { k: 'conditionOut', l: L('الحالة عند الصرف', 'Condition out'), hideInList: true },
+        { k: 'conditionIn', l: L('الحالة عند الإرجاع', 'Condition in'), hideInList: true },
+        { k: 'signatureNote', l: L('ملاحظة التوقيع', 'Signature note'), hideInList: true },
+        { k: 'displayStatus', l: L('الحالة', 'Status'), hideInForm: true, type: 'status', options: [o('issued', 'مصروفة', 'Issued', 'info'), o('overdue', 'متأخرة', 'Overdue', 'bad'), o('returned', 'مُرجعة', 'Returned', 'ok'), o('lost', 'مفقودة', 'Lost', 'bad'), o('damaged', 'تالفة', 'Damaged', 'warn')] },
+        { k: 'status', l: L('حالة السجل', 'Record status'), type: 'status', hideInList: true, options: [o('issued', 'مصروفة', 'Issued', 'info'), o('returned', 'مُرجعة', 'Returned', 'ok'), o('lost', 'مفقودة', 'Lost', 'bad'), o('damaged', 'تالفة', 'Damaged', 'warn')] }
+      ],
+      filters: [{ k: 'itemType', l: L('النوع', 'Type'), options: [o('tool', 'أداة', 'Tool'), o('ppe', 'PPE', 'PPE'), o('equipment', 'معدة', 'Equipment')] }, { k: 'displayStatus', l: L('الحالة', 'Status'), options: [o('issued', 'مصروفة', 'Issued'), o('overdue', 'متأخرة', 'Overdue'), o('returned', 'مُرجعة', 'Returned')] }],
+      kpis: rows => [{ icon: 'fa-solid fa-toolbox', label: L('عهد مصروفة', 'Issued'), value: rows.filter(r => r.status === 'issued').length, dark: true }, { icon: 'fa-solid fa-triangle-exclamation', label: L('متأخرة', 'Overdue'), value: rows.filter(r => r.overdue).length }] }),
     audit: () => ({ coll: 'auditLog', icon: 'fa-solid fa-clock-rotate-left', title: L('سجل النشاط', 'Activity log'), sub: L('كل عمليات الإضافة والتعديل والحذف داخل النظام (آخر 300 عملية).', 'Every create / update / delete in the system (last 300).'), create: false, edit: false, del: false, sort: { k: 'at', dir: 'desc' }, pageSize: 50,
       headActions: `<button class="bt dg" id="clearAudit"><i class="fa-solid fa-broom"></i><span>${tr('مسح السجل', 'Clear log')}</span></button>`,
       fields: [
@@ -475,7 +760,7 @@
       `<div class="tabs-line" role="tablist">${TABS.map(x => `<button data-tab="${x[0]}" class="${x[0] === tab ? 'on' : ''}"><i class="${x[1]} me-1"></i> ${tr(x[2], x[3])}${OPS.tabCount(x[0], j)}</button>`).join('')}</div><div id="tabBody"></div>`;
     U.qsa('[data-tab]').forEach(b => b.addEventListener('click', () => { OPS._tab = b.dataset.tab; OPS.project(); }));
     U.qs('#editJob').addEventListener('click', async () => { const v = await A.formModal({ title: tr('تعديل المشروع', 'Edit project'), icon: 'fa-solid fa-diagram-project', fields: OPS.jobFields(), record: j, size: 'xl' }); if (v) { U.store.update('jobs', j.id, v); U.toast(tr('تم الحفظ', 'Saved')); OPS.project(); } });
-    const ac = U.qs('#asClient'); ac && ac.addEventListener('click', () => { const c = U.store.find('clients', j.clientId) || {}; if (!c.portal) return U.toast(tr('هذا العميل لا يملك دخولاً للبوابة', 'This client has no portal access'), 'warning'); window.open(U.url('erp/impersonate/' + c.id + '?to=' + encodeURIComponent('project?id=' + j.id)), '_blank'); });
+    const ac = U.qs('#asClient'); ac && ac.addEventListener('click', () => { const c = U.store.find('clients', j.clientId) || {}; if (!c.portal) return U.toast(tr('هذا العميل لا يملك دخولاً للبوابة', 'This client has no portal access'), 'warning'); U.reauthForm('erp/impersonate/' + c.id, 'IMPERSONATE', { to: 'project?id=' + j.id }); });
     const body = U.qs('#tabBody');
     const fn = OPS.tabs[tab]; fn && fn(body, j);
   };
@@ -805,6 +1090,58 @@
     <tr class="tot"><td>${tr('الإجمالي', 'Gross')}</td><td class="n">${U.fmt.money(l.gross)}</td></tr><tr><td>${tr('التأمينات الاجتماعية', 'GOSI')}</td><td class="n">−${U.fmt.money(l.gosi)}</td></tr><tr class="tot"><td>${tr('صافي الراتب', 'Net pay')}</td><td class="n">${U.fmt.money(l.net)}</td></tr></tbody></table>`);
 
   /* ======================================================== REPORTS */
+
+  /* Finance reports: aging / payables / cost control / VAT (server endpoints) */
+  OPS.financeReports = () => {
+    const root = U.qs('#appContent');
+    root.innerHTML = `<div class="pn"><div class="pn-b">${tr('جارٍ تحميل التقارير…', 'Loading reports…')}</div></div>`;
+    const get = path => fetch(window.UPC_BOOT.base + 'erp/api/reports/' + path, { headers: { Accept: 'application/json' }, credentials: 'same-origin' }).then(r => r.json());
+    const money = v => U.fmt.money(+v || 0);
+    const table = (title, icon, cols, rows) => `<div class="pn mt-4"><div class="pn-h"><h3><i class="${icon}"></i>${title}</h3></div><div class="pn-b"><div class="table-responsive"><table class="table mb-0"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${cols.length}" class="muted">${tr('لا توجد بيانات', 'No data')}</td></tr>`}</tbody></table></div></div></div>`;
+    Promise.all([get('aging'), get('payables'), get('project-cost-control'), get('vat-summary')]).then(([aging, pay, cost, vat]) => {
+      root.innerHTML =
+        table(tr('أعمار الديون (مستحقات العملاء)', 'Receivables aging'), 'fa-solid fa-hourglass-half',
+          [tr('العميل', 'Client'), tr('جارٍ', 'Current'), '1-30', '31-60', '61-90', '+90', tr('الإجمالي', 'Total')],
+          (aging.clients || []).map(c => `<tr><td>${e(c.client || '—')}</td><td>${money(c.current)}</td><td>${money(c.d1_30)}</td><td>${money(c.d31_60)}</td><td>${money(c.d61_90)}</td><td>${money(c.d90_plus)}</td><td><b>${money(c.total)}</b></td></tr>`).join('')) +
+        table(tr('المستحقات للموردين', 'Payables'), 'fa-solid fa-truck-field',
+          [tr('المورد', 'Supplier'), tr('أوامر مفتوحة', 'Open POs'), tr('التزامات', 'Commitments'), tr('مستلم بانتظار الدفع', 'Received, awaiting payment')],
+          (pay.suppliers || []).map(x => `<tr><td>${e(x.supplier || '—')}</td><td>${x.openOrders}</td><td>${money(x.commitments)}</td><td>${money(x.receivedAwaitingPayment)}</td></tr>`).join('')) +
+        table(tr('ضبط تكاليف المشاريع', 'Project cost control'), 'fa-solid fa-diagram-project',
+          [tr('المشروع', 'Project'), tr('قيمة العقد', 'Contract'), tr('تغييرات معتمدة', 'Variations'), tr('القيمة المعدلة', 'Revised'), tr('مستخلصات معتمدة', 'Certified'), tr('مفوتر', 'Invoiced'), tr('مدفوع', 'Paid'), tr('مصروفات', 'Expenses'), tr('التزامات شراء', 'PO commitments')],
+          (cost.projects || []).map(x => `<tr><td>${e(x.code || '')} ${e(t(x.title))}</td><td>${money(x.contractValue)}</td><td>${money(x.approvedVariations)}</td><td><b>${money(x.revisedValue)}</b></td><td>${money(x.certified)}</td><td>${money(x.invoiced)}</td><td>${money(x.paid)}</td><td>${money(x.expenses)}</td><td>${money(x.poCommitments)}</td></tr>`).join('')) +
+        `<div class="pn mt-4"><div class="pn-h"><h3><i class="fa-solid fa-percent"></i>${tr('ملخص ضريبة القيمة المضافة', 'VAT summary')} (${e(vat.from)} → ${e(vat.to)})</h3></div><div class="pn-b">
+          <p>${tr('مبيعات خاضعة', 'Taxable sales')}: <b>${money(vat.taxableSales)}</b> · ${tr('ضريبة مخرجات', 'Output VAT')}: <b>${money(vat.outputVat)}</b> · ${tr('ضريبة مدخلات', 'Input VAT')}: <b>${money(vat.inputVat)}</b> · ${tr('الصافي المستحق', 'Net payable')}: <b>${money(vat.netVatPayable)}</b></p></div></div>`;
+    }).catch(() => { root.innerHTML = `<div class="pn"><div class="pn-b">${tr('تعذّر تحميل التقارير', 'Could not load reports')}</div></div>`; });
+  };
+
+  /* Real-estate reports: inventory / pipeline / collections / commissions / rent due */
+  OPS.realEstateReports = () => {
+    const root = U.qs('#appContent');
+    root.innerHTML = `<div class="pn"><div class="pn-b">${tr('جارٍ تحميل التقارير…', 'Loading reports…')}</div></div>`;
+    const get = path => fetch(window.UPC_BOOT.base + 'erp/api/real-estate/reports/' + path, { headers: { Accept: 'application/json' }, credentials: 'same-origin' }).then(r => r.json());
+    const money = v => U.fmt.money(+v || 0);
+    const table = (title, icon, cols, rows) => `<div class="pn mt-4"><div class="pn-h"><h3><i class="${icon}"></i>${title}</h3></div><div class="pn-b"><div class="table-responsive"><table class="table mb-0"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${cols.length}" class="muted">${tr('لا توجد بيانات', 'No data')}</td></tr>`}</tbody></table></div></div></div>`;
+    Promise.all([get('inventory'), get('pipeline'), get('collections'), get('commissions'), get('rent-due')]).then(([inv, pipe, col, comm, rent]) => {
+      root.innerHTML =
+        table(tr('المخزون العقاري حسب المشروع', 'Inventory by development'), 'fa-solid fa-building',
+          [tr('المشروع', 'Development'), tr('الإجمالي', 'Total'), tr('متاحة', 'Available'), tr('محجوزة', 'Reserved'), tr('مباعة', 'Sold'), tr('مؤجرة', 'Rented'), tr('قيمة المتاح', 'Available value')],
+          (inv.developments || []).map(d => `<tr><td>${e(d.development)}</td><td>${d.total}</td><td>${d.byStatus.available}</td><td>${d.byStatus.reserved}</td><td>${d.byStatus.sold}</td><td>${d.byStatus.rented}</td><td><b>${money(d.availableValue)}</b></td></tr>`).join('')) +
+        `<div class="pn mt-4"><div class="pn-h"><h3><i class="fa-solid fa-diagram-next"></i>${tr('مسار المبيعات', 'Sales pipeline')}</h3></div><div class="pn-b">
+          <p>${tr('حجوزات نشطة', 'Active reservations')}: <b>${pipe.reservationsByStatus.active}</b> · ${tr('تم تحويلها', 'Converted')}: <b>${pipe.reservationsByStatus.converted}</b> · ${tr('نسبة التحويل', 'Conversion')}: <b>${pipe.conversionRate ?? '—'}%</b> · ${tr('عقود بيع', 'Sales')}: <b>${pipe.salesCount}</b> · ${tr('قيمة المبيعات', 'Sales value')}: <b>${money(pipe.salesValue)}</b></p></div></div>` +
+        `<div class="pn mt-4"><div class="pn-h"><h3><i class="fa-solid fa-wallet"></i>${tr('التحصيلات', 'Collections')} (${e(col.month)})</h3></div><div class="pn-b">
+          <p>${tr('مستحق هذا الشهر', 'Due this month')}: <b>${money(col.dueThisMonth)}</b> · ${tr('المتبقي منه', 'Remaining')}: <b>${money(col.dueThisMonthRemaining)}</b> · ${tr('متأخر', 'Overdue')}: <b>${money(col.overdueTotal)}</b> (${col.overdueCount}) · ${tr('تم تحصيله هذا الشهر', 'Collected this month')}: <b>${money(col.collectedThisMonth)}</b> · ${tr('إجمالي المحصّل', 'Collected total')}: <b>${money(col.collectedTotal)}</b></p></div></div>` +
+        table(tr('الأقساط المتأخرة', 'Overdue installments'), 'fa-solid fa-triangle-exclamation',
+          [tr('الوحدة', 'Unit'), tr('العميل', 'Client'), tr('الاستحقاق', 'Due'), tr('المتبقي', 'Remaining')],
+          (col.overdue || []).map(x => `<tr><td class="en">${e(x.unitCode || '—')}</td><td>${e(x.clientName || '—')}</td><td>${U.fmt.date(x.dueDate)}</td><td><b>${money(x.remaining)}</b></td></tr>`).join('')) +
+        table(tr('عمولات الوسطاء', 'Broker commissions'), 'fa-solid fa-percent',
+          [tr('الوسيط', 'Broker'), tr('قيد الانتظار', 'Pending'), tr('معتمدة', 'Approved'), tr('مدفوعة', 'Paid')],
+          (comm.brokers || []).map(b => `<tr><td>${e(b.broker || '—')}</td><td>${money(b.pending)}</td><td>${money(b.approved)}</td><td>${money(b.paid)}</td></tr>`).join('')) +
+        table(tr('إيجارات مستحقة قريبًا', 'Rent due'), 'fa-solid fa-key',
+          [tr('الوحدة', 'Unit'), tr('المستأجر', 'Tenant'), tr('الإيجار', 'Rent'), tr('الدورية', 'Frequency'), tr('الاستحقاق القادم', 'Next due')],
+          (rent.leases || []).map(l => `<tr><td class="en">${e(l.unitCode || '—')}</td><td>${e(l.clientName || '—')}</td><td>${money(l.rent)}</td><td>${e(l.frequency)}</td><td>${l.nextDueDate ? U.fmt.date(l.nextDueDate) : '—'}</td></tr>`).join(''));
+    }).catch(() => { root.innerHTML = `<div class="pn"><div class="pn-b">${tr('تعذّر تحميل التقارير', 'Could not load reports')}</div></div>`; });
+  };
+
   OPS.reports = () => {
     const root = U.qs('#appContent');
     const REP = [
@@ -877,13 +1214,14 @@
         <div class="pn"><div class="pn-h"><h3><i class="fa-solid fa-database"></i>${tr('البيانات', 'Data')}</h3></div><div class="pn-b">
           <p class="muted" style="font-size:.85rem">${tr('كل البيانات محفوظة في قاعدة بيانات MySQL على الخادم. النسخة الاحتياطية الكاملة للخادم تتم عبر mysqldump؛ ويمكنك هنا تنزيل نسخة JSON من كل الجداول.', 'All data is stored in the server MySQL database. Full server backups use mysqldump; here you can download a JSON copy of every table.')}</p>
           <dl class="dl mb-3"><dt>${tr('إجمالي السجلات', 'Total records')}</dt><dd class="num">${U.fmt.num(st.records)}</dd><dt>${tr('الملفات المرفوعة', 'Uploaded files')}</dt><dd class="num">${U.fmt.num(st.uploads.files)} · ${U.fmt.num(Math.round(st.uploads.bytes / 1024))} KB</dd></dl>
-          <div class="d-grid gap-2"><a class="bt" href="${U.url('erp/system/backup')}"><i class="fa-solid fa-download"></i>${tr('تنزيل نسخة احتياطية JSON', 'Download JSON backup')}</a>
+          <div class="d-grid gap-2"><button class="bt" id="backupBtn"><i class="fa-solid fa-download"></i>${tr('تنزيل نسخة احتياطية مشفرة', 'Download encrypted backup')}</button>
           <button class="bt gh" id="clearCache"><i class="fa-solid fa-broom"></i>${tr('مسح ذاكرة التخزين المؤقت للنظام', 'Clear application cache')}</button></div>
         </div></div>
         <div class="pn"><div class="pn-h"><h3><i class="fa-solid fa-circle-info"></i>${tr('عن النظام', 'About')}</h3></div><div class="pn-b"><dl class="dl"><dt>${tr('الإصدار', 'Version')}</dt><dd class="en">UPC Platform 1.0 · Laravel ${e(st.app.laravel || '')} · PHP ${e(st.app.php || '')}</dd><dt>${tr('الخادم المقترح', 'Planned backend')}</dt><dd class="en">Laravel 12 · MySQL</dd><dt>${tr('المستخدم', 'Signed in')}</dt><dd>${e((A.user() || {}).name)}</dd></dl></div></div>
       </div></div>`;
     A.bindFormWidgets(root);
     U.qs('#cForm').addEventListener('submit', ev => { ev.preventDefault(); const v = A.readForm(ev.target, fields, c); if (!v) return; U.store.set('company', v); U.toast(tr('تم الحفظ', 'Saved')); });
-    U.qs('#clearCache').addEventListener('click', () => { const r = U.api('POST', 'erp/system/clear-cache'); r.ok ? U.toast(tr('تم مسح ذاكرة التخزين المؤقت', 'Cache cleared')) : U.apiFail(r); });
+    U.qs('#backupBtn').addEventListener('click', () => U.reauthForm('erp/system/backup', 'BACKUP'));
+    U.qs('#clearCache').addEventListener('click', () => { const creds = U.reauth('CLEAR'); if (!creds) return; const r = U.api('POST', 'erp/system/clear-cache', creds); r.ok ? U.toast(tr('تم مسح ذاكرة التخزين المؤقت', 'Cache cleared')) : U.apiFail(r); });
   };
 })(window.UPC);

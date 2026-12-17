@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BillingWebhookController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,3 +22,6 @@ Route::get('/lang/{locale}', function (string $locale) {
 
     return redirect()->to(request('back', url()->previous('/')))->withCookie(cookie()->forever('upc_lang', $locale));
 })->name('lang.switch');
+
+// Signed payment-gateway webhook (gateway-agnostic stub; HMAC verified)
+Route::post('/billing/webhook', BillingWebhookController::class)->name('billing.webhook');

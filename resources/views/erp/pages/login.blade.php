@@ -46,19 +46,7 @@
           <div id="lErr" class="{{ $errors->any() ? '' : 'd-none' }} mb-3" style="color:var(--bad);font-size:.85rem"><i class="fa-solid fa-circle-exclamation"></i> <span data-en="Invalid email or password">البريد أو كلمة المرور غير صحيحة</span></div>
           <button class="bt or" type="submit"><i class="fa-solid fa-right-to-bracket"></i><span data-en="Sign in">تسجيل الدخول</span></button>
         </form>
-        @unless (app()->isProduction())
-        <div class="auth-demo">
-          <b style="color:var(--navy)" data-en="Demo accounts:">حسابات تجريبية:</b><br>
-          <button data-demo="admin@ultra-progress.com" data-pass="admin123" data-en="Admin">مدير النظام</button>
-          <button data-demo="pm@ultra-progress.com" data-pass="pm123" data-en="Project manager">مدير مشاريع</button>
-          <button data-demo="sales@ultra-progress.com" data-pass="sales123" data-en="Sales / CRM">مبيعات CRM</button>
-          <button data-demo="finance@ultra-progress.com" data-pass="fin123" data-en="Accountant">محاسب</button>
-          <button data-demo="hr@ultra-progress.com" data-pass="hr123" data-en="HR">موارد بشرية</button>
-          <button data-demo="web@ultra-progress.com" data-pass="web123" data-en="Website editor">محرر الموقع</button>
-          <button data-demo="site@ultra-progress.com" data-pass="site123" data-en="Site engineer">مهندس موقع</button>
-          <button data-demo="worker@ultra-progress.com" data-pass="worker123" data-en="Site worker">عامل / فني</button>
-        </div>
-        @endunless
+        
       </div>
     </div>
   </div>

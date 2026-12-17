@@ -33,7 +33,7 @@ class PortalTest extends TestCase
             $this->assertNotContains($other->id, array_column($rows, 'clientId'), $res);
         }
         $docs = $this->api('GET', '/portal/api/documents')->json();
-        $this->assertTrue(collect($docs)->every(fn ($d) => $d['shared'] && in_array($d['clientId'], [$me->id, null], true)));
+        $this->assertTrue(collect($docs)->every(fn ($d) => $d['shared'] && ! array_key_exists('clientId', $d)));
 
         $this->assertCount(1, $this->api('GET', '/portal/api/clients')->json());
         $this->api('GET', '/portal/api/employees')->assertNotFound();      // no access to internal data

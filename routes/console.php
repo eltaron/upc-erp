@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -25,3 +26,6 @@ Artisan::command('mep:export', function () {
         ->values();
     $this->line(json_encode($rows, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 })->purpose('Export MEP projects (shared by the website MEP page and the MEP profile) as JSON');
+
+// Daily SaaS billing cycle: trial conversion, renewals, past-due marking
+Schedule::job(new \App\Jobs\RunBillingCycle)->dailyAt('02:00')->withoutOverlapping();

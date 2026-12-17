@@ -95,6 +95,33 @@
     U.store.insert('activities', { type: 'task', subject: tr('نقل الصفقة', 'Deal moved') + `: ${d.title} — ${lbl(d.stage)} ← ${lbl(stage)}`.replace('←', U.isAr() ? '←' : '→'), related: d.id, owner: me.id, date: new Date().toISOString().slice(0, 10), done: true, system: true });
   };
 
+  /* Sprint 6 server flows (validated + tenant-scoped endpoints) */
+  C.convertLead = async (lead) => {
+    const r = U.api('POST', 'erp/api/crm/leads/' + lead.id + '/convert', {});
+    if (!r.ok) { U.apiFail(r); return null; }
+    U.store.reload('deals'); U.store.reload('crmLeads');
+    return r.data.deal;
+  };
+  C.dealHistory = async (deal) => {
+    const r = U.api('GET', 'erp/api/crm/deals/' + deal.id + '/history');
+    if (!r.ok) { U.apiFail(r); return; }
+    const rows = (r.data.history || []).map(h => `<tr><td>${e(h.from || '—')} → ${e(h.to)}</td><td>${e(h.by || '')}</td><td>${e(h.at || '')}</td></tr>`).join('');
+    Swal.fire({ title: tr('سجل مراحل الصفقة', 'Deal stage history'), html: rows ? `<table class="tbl"><tbody>${rows}</tbody></table>` : tr('لا سجل بعد', 'No history yet'), confirmButtonText: tr('إغلاق', 'Close') });
+  };
+  C.dealQuotation = async (deal) => {
+    const r = U.api('POST', 'erp/api/crm/deals/' + deal.id + '/quotation', {});
+    if (!r.ok) { U.apiFail(r); return null; }
+    U.store.reload('quotations'); U.store.reload('deals');
+    U.toast(tr('تم إنشاء عرض السعر', 'Quotation created') + ' ' + (r.data.number || ''));
+    return r.data;
+  };
+  C.convertQuotation = async (q, clientId) => {
+    const r = U.api('POST', 'erp/api/crm/quotations/' + q.id + '/convert-invoice', clientId ? { clientId } : {});
+    if (!r.ok) { U.apiFail(r); return null; }
+    U.store.reload('invoices'); U.store.reload('quotations');
+    return r.data.invoice;
+  };
+
   /** Compact currency for KPI tiles (SAR 5.25M / 5.25 مليون ر.س) */
   C.moneyShort = v => new Intl.NumberFormat(U.isAr() ? 'ar-SA-u-nu-latn' : 'en-US', { style: 'currency', currency: 'SAR', notation: 'compact', maximumFractionDigits: 2 }).format(+v || 0);
   C.sum = (arr, k) => arr.reduce((s, x) => s + (+x[k] || 0), 0);

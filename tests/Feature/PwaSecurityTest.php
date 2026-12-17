@@ -50,7 +50,8 @@ class PwaSecurityTest extends TestCase
 
     public function test_demo_logins_hidden_in_production(): void
     {
-        $this->get('/erp/login')->assertSee('data-demo', false);
+        $this->get('/erp/login')->assertDontSee('data-demo', false);
+        $this->get('/portal/login')->assertDontSee('data-demo', false);
         $this->app->detectEnvironment(fn () => 'production');
         $this->get('/erp/login')->assertDontSee('data-demo', false);
         $this->get('/portal/login')->assertDontSee('data-demo', false);

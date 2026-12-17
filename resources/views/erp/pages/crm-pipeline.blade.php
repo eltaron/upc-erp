@@ -81,7 +81,11 @@
         filters: [{ k: 'stage', l: { ar: 'المرحلة', en: 'Stage' }, options: A.OPT.stage }, { k: 'source', l: { ar: 'المصدر', en: 'Source' }, options: C.SOURCES }],
         defaults: () => ({ stage: 'lead', probability: C.PROB.lead, owner: (A.user() || {}).id }),
         onSave: (rec, isNew) => { if (isNew && (rec.probability === '' || rec.probability == null)) U.store.update('deals', rec.id, { probability: C.PROB[rec.stage] }); },
-        actions: [{ icon: 'fa-solid fa-calendar-plus', title: { ar: 'نشاط', en: 'Activity' }, run: d => C.addActivity({ related: d.id, subject: d.title }) }]
+        actions: [
+          { icon: 'fa-solid fa-calendar-plus', title: { ar: 'نشاط', en: 'Activity' }, run: d => C.addActivity({ related: d.id, subject: d.title }) },
+          { icon: 'fa-solid fa-clock-rotate-left', title: { ar: 'سجل المراحل', en: 'Stage history' }, run: d => C.dealHistory(d) },
+          { icon: 'fa-solid fa-file-signature', title: { ar: 'عرض سعر من الصفقة', en: 'Quotation from deal' }, run: async d => { if (await C.dealQuotation(d)) A._render(); } }
+        ]
       });
       // datalist on company field whenever the edit modal opens
       document.addEventListener('shown.bs.modal', C.companyDatalist);

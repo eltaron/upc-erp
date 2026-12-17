@@ -138,15 +138,16 @@ class ErpTest extends TestCase
     public function test_data_url_uploads_are_stored_and_bad_types_dropped(): void
     {
         Storage::fake('public');
+        Storage::fake('local');
         $this->actingAs($this->staff());
         $png = 'data:image/png;base64,'.base64_encode(base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='));
         $res = $this->api('POST', '/erp/api/documents', ['title' => 'Plan', 'category' => 'drawing', 'file' => $png])->assertCreated();
         $path = $res->json('file');
-        $this->assertStringStartsWith('storage/uploads/documents/', $path);
-        Storage::disk('public')->assertExists(substr($path, strlen('storage/')));
+        $this->assertStringStartsWith('erp/files/uploads/tenant-', $path);
+        Storage::disk('local')->assertExists(substr($path, strlen('erp/files/')));
 
         $exe = 'data:application/x-msdownload;base64,'.base64_encode('MZ');
-        $this->api('POST', '/erp/api/documents', ['title' => 'Bad', 'file' => $exe])->assertCreated()->assertJsonPath('file', null);
+        $this->api('POST', '/erp/api/documents', ['title' => 'Bad', 'file' => $exe])->assertStatus(422);
     }
 
     public function test_attendance_office_and_project_sites(): void
@@ -169,24 +170,26 @@ class ErpTest extends TestCase
 
         // any other non-numeric value in a FK never reaches SQL
         $this->actingAs($this->staff('manager'));
-        $this->api('POST', '/erp/api/tasks', ['title' => 'T', 'jobId' => 'not-a-number'])->assertCreated()->assertJsonPath('jobId', null);
+        $this->api('POST', '/erp/api/tasks', ['title' => 'T', 'jobId' => 'not-a-number'])->assertStatus(422);
     }
 
     public function test_system_tools(): void
     {
         $this->actingAs($this->staff());
         $this->api('GET', '/erp/system/stats')->assertOk()->assertJsonStructure(['tables', 'records', 'uploads']);
-        $this->get('/erp/system/backup')->assertOk()->assertDownload();
-        $this->api('POST', '/erp/system/reset-site')->assertOk();
+        $this->get('/erp/system/backup')->assertStatus(405);
+        $this->api('POST', '/erp/system/backup', ['password' => 'wrong', 'confirm' => 'BACKUP'])->assertStatus(422);
+        $this->call('POST', '/erp/system/backup', ['password' => 'admin123', 'confirm' => 'BACKUP'])->assertOk()->assertDownload();
+        $this->api('POST', '/erp/system/reset-site', ['password' => 'admin123', 'confirm' => 'RESET'])->assertOk();
 
-        $this->actingAs($this->staff('sales'))->api('GET', '/erp/system/backup')->assertForbidden();
+        $this->actingAs($this->staff('sales'))->api('POST', '/erp/system/backup', ['password' => 'sales123', 'confirm' => 'BACKUP'])->assertForbidden();
     }
 
     public function test_impersonation_requires_permission_and_portal_access(): void
     {
         $client = $this->client();
-        $this->actingAs($this->staff('hr'))->get("/erp/impersonate/{$client->id}")->assertForbidden();
-        $this->actingAs($this->staff())->get("/erp/impersonate/{$client->id}?to=project?id=1")->assertRedirect(url('portal/project?id=1'));
+        $this->actingAs($this->staff('hr'))->post("/erp/impersonate/{$client->id}", ['password' => 'hr123', 'confirm' => 'IMPERSONATE'])->assertForbidden();
+        $this->actingAs($this->staff())->post("/erp/impersonate/{$client->id}", ['password' => 'admin123', 'confirm' => 'IMPERSONATE', 'to' => 'project?id=1'])->assertRedirect(url('portal/project?id=1'));
         $this->assertAuthenticatedAs($client, 'client');
         $this->assertDatabaseHas('activity_log', ['action' => 'impersonate', 'subject_id' => $client->id]);
     }

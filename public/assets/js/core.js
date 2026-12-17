@@ -47,6 +47,22 @@ window.UPC = window.UPC || {};
     /** Call any Laravel endpoint synchronously: U.api('POST', 'erp/system/reset-site') */
     U.api = (method, path, body) => req(method, /^https?:/.test(path) ? path : B.base + path, body);
     U.apiFail = r => fail(r);
+    /** Platform system tools: password re-auth + typed confirmation, POST form. */
+    U.reauth = (word) => {
+      const password = prompt(U.isAr() ? 'أدخل كلمة المرور للتأكيد' : 'Enter your password to confirm');
+      if (!password) return null;
+      const confirm = prompt((U.isAr() ? 'اكتب كلمة التأكيد: ' : 'Type the confirmation word: ') + word);
+      if (!confirm) return null;
+      return { password, confirm };
+    };
+    U.reauthForm = (path, word, extra) => {
+      const creds = U.reauth(word); if (!creds) return;
+      const f = document.createElement('form');
+      f.method = 'POST'; f.action = U.url(path); f.target = '_blank';
+      const fields = Object.assign({ _token: B.csrf || '' }, creds, extra || {});
+      Object.entries(fields).forEach(([k, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; f.appendChild(i); });
+      document.body.appendChild(f); f.submit(); f.remove();
+    };
     const fail = r => {
       if (r.status === 419 || r.status === 401) { location.reload(); return; }
       const errs = r.data && r.data.errors ? Object.values(r.data.errors).flat().join(' — ') : '';
