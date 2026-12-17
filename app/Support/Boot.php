@@ -62,7 +62,7 @@ class Boot
     public static function erp(): array
     {
         $u = auth('web')->user();
-        $user = $u ? ['id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role?->slug] : null;
+        $user = $u ? ['id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role?->slug, 'isPlatformAdmin' => $u->isPlatformAdmin(), 'platformUrl' => $u->isPlatformAdmin() ? route('platform.dashboard') : null] : null;
 
         return self::base('erp', $user, [], url('erp/api'), true) + [
             'logout' => route('erp.logout'),
@@ -90,6 +90,7 @@ class Boot
             'data' => $data,
             'lazy' => $lazy,
             'params' => [],
+            'tenant' => app(\App\Saas\TenantContext::class)->get()?->branding(),
         ];
     }
 
