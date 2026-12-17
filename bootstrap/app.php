@@ -28,7 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['platform.admin' => EnsurePlatformAdmin::class]);
-        $middleware->validateCsrfTokens(except: ['billing/webhook']);
+        $middleware->validateCsrfTokens(except: ['billing/webhook', 'gps/ping', 'webhooks/whatsapp', 'webhooks/telegram']);
         $middleware->web(append: [SetLocale::class, ResolveTenant::class, SessionSecurity::class, SecurityHeaders::class]);
 
         // Unauthenticated → the login page of the area being visited

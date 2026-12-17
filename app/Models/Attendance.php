@@ -25,7 +25,7 @@ class Attendance extends Model
 
     public const STATUSES = ['present', 'late', 'absent', 'leave', 'half_day'];
 
-    public const SOURCES = ['manual', 'supervisor', 'self'];
+    public const SOURCES = ['manual', 'supervisor', 'self', 'pwa'];
 
     public const APPROVALS = ['draft', 'approved', 'locked'];
 

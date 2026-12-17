@@ -25,3 +25,20 @@ Route::get('/lang/{locale}', function (string $locale) {
 
 // Signed payment-gateway webhook (gateway-agnostic stub; HMAC verified)
 Route::post('/billing/webhook', BillingWebhookController::class)->name('billing.webhook');
+
+// Sprint 13: GPS tracker ingestion (device key, no session)
+Route::post('/gps/ping', \App\Http\Controllers\GpsPingController::class)->middleware('throttle:120,1')->name('gps.ping');
+
+// Sprint 14: public e-signature link
+Route::controller(\App\Http\Controllers\SignController::class)->group(function () {
+    Route::get('/sign/{token}', 'show')->name('sign.show');
+    Route::post('/sign/{token}', 'sign')->middleware('throttle:10,1')->name('sign.sign');
+    Route::post('/sign/{token}/decline', 'decline')->middleware('throttle:10,1')->name('sign.decline');
+});
+
+// Sprint 18: messaging webhooks
+Route::controller(\App\Http\Controllers\MessagingWebhookController::class)->group(function () {
+    Route::get('/webhooks/whatsapp', 'whatsappVerify')->name('webhooks.whatsapp.verify');
+    Route::post('/webhooks/whatsapp', 'whatsapp')->name('webhooks.whatsapp');
+    Route::post('/webhooks/telegram', 'telegram')->name('webhooks.telegram');
+});

@@ -35,7 +35,9 @@ class Unit extends Model
 
     protected function casts(): array
     {
-        return ['area_sqm' => 'decimal:2', 'price' => 'decimal:2', 'floor' => 'integer'];
+        return ['area_sqm' => 'decimal:2', 'price' => 'decimal:2', 'floor' => 'integer',
+            'published_online' => 'boolean', 'deposit_percent' => 'decimal:2',
+            'deposit_amount' => 'decimal:2', 'tour_images' => 'array'];
     }
 
     protected static function booted(): void
@@ -76,6 +78,16 @@ class Unit extends Model
         if ($this->status !== $status && in_array($status, self::TRANSITIONS[$this->status] ?? [], true)) {
             $this->forceFill(['status' => $status])->save();
         }
+    }
+
+    /** Online booking deposit: fixed amount wins, else percent of price. */
+    public function depositAmount(): float
+    {
+        if ($this->deposit_amount !== null && (float) $this->deposit_amount > 0) {
+            return round((float) $this->deposit_amount, 2);
+        }
+
+        return round((float) $this->price * (float) ($this->deposit_percent ?? 5) / 100, 2);
     }
 
     public function development(): BelongsTo

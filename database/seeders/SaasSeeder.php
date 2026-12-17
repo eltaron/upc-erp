@@ -67,7 +67,7 @@ class SaasSeeder extends Seeder
         $pro = array_merge($basic, [
             'daily-reports', 'rfi', 'submittals', 'drawings', 'qaqc',
             'safety', 'meetings', 'fleet',
-            'employees', 'attendance', 'leaves', 'payroll', 'timesheets', 'contracting', 'real-estate', 'workforce',
+            'employees', 'attendance', 'leaves', 'payroll', 'timesheets', 'contracting', 'real-estate', 'workforce', 'pwa', 'online-booking', 'maintenance', 'equipment-tracking', 'ocr', 'e-signature', 'e-invoicing', 'accounting', 'ai-assistant', 'messaging', 'profiles', 'service-packages',
         ]);
 
         return [

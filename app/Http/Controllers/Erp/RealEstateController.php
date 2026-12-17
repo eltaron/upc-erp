@@ -95,6 +95,19 @@ class RealEstateController extends Controller
         return response()->json(['expired' => Reservation::expireDue()]);
     }
 
+    /** Confirm receipt of an online booking deposit (manual gateway). */
+    public function confirmDeposit(Request $request, int $id): JsonResponse
+    {
+        $this->guard($request, 'real-estate-reservations');
+        $data = $request->validate(['method' => 'nullable|string|max:30', 'reference' => 'nullable|string|max:120']);
+        $reservation = Reservation::query()->findOrFail($id);
+        app(\App\Saas\Payments\DepositCheckout::class)
+            ->markPaid($reservation, $data['method'] ?? 'transfer', $data['reference'] ?? null);
+
+        return response()->json(['id' => $reservation->id, 'depositStatus' => 'paid',
+            'holdExpiresAt' => $reservation->fresh()->hold_expires_at?->toIso8601String()]);
+    }
+
     /** Buyer statement for one sale contract. */
     public function statement(Request $request, int $id): JsonResponse
     {

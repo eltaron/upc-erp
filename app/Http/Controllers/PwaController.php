@@ -18,7 +18,7 @@ class PwaController extends Controller
     /** App shell precached on install (paths relative to public/) */
     private const SHELL = [
         'assets/css/fonts.css', 'assets/css/style.css', 'assets/css/pages.css', 'assets/css/app.css',
-        'assets/js/core.js', 'assets/js/main.js', 'assets/js/site-ui.js', 'assets/js/pages.js', 'assets/js/app.js', 'assets/js/pwa.js',
+        'assets/js/core.js', 'assets/js/main.js', 'assets/js/site-ui.js', 'assets/js/pages.js', 'assets/js/app.js', 'assets/js/pwa.js', 'assets/js/offline-queue.js',
         'vendor/bootstrap/bootstrap.rtl.min.css', 'vendor/bootstrap/bootstrap.min.css', 'vendor/bootstrap/bootstrap.bundle.min.js',
         'vendor/fontawesome/css/all.min.css', 'vendor/fontawesome/webfonts/fa-solid-900.woff2', 'vendor/fontawesome/webfonts/fa-regular-400.woff2', 'vendor/fontawesome/webfonts/fa-brands-400.woff2',
         'vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js', 'vendor/lenis/lenis.min.js', 'vendor/lenis/lenis.css',
@@ -55,6 +55,7 @@ class PwaController extends Controller
                 ['name' => 'مشاريعنا · Projects', 'url' => $base.'projects', 'icons' => [$icon('shortcut-96.png', '96x96')]],
                 ['name' => 'تواصل معنا · Contact', 'url' => $base.'contact', 'icons' => [$icon('shortcut-96.png', '96x96')]],
                 ['name' => 'بوابة العملاء · Client portal', 'url' => $base.'portal', 'icons' => [$icon('shortcut-96.png', '96x96')]],
+                ['name' => 'عملي · My work (offline)', 'url' => $base.'erp/my-work', 'icons' => [$icon('shortcut-96.png', '96x96')]],
                 ['name' => 'نظام ERP · Staff ERP', 'url' => $base.'erp', 'icons' => [$icon('shortcut-96.png', '96x96')]],
             ],
         ], 200, ['Content-Type' => 'application/manifest+json', 'Cache-Control' => 'public, max-age=3600'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

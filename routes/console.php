@@ -29,3 +29,6 @@ Artisan::command('mep:export', function () {
 
 // Daily SaaS billing cycle: trial conversion, renewals, past-due marking
 Schedule::job(new \App\Jobs\RunBillingCycle)->dailyAt('02:00')->withoutOverlapping();
+
+// Sprint 11: release unpaid online booking holds
+Schedule::call(fn () => \App\Models\Reservation::expireDueHolds())->hourly()->name('expire-booking-holds')->withoutOverlapping();

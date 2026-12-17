@@ -44,6 +44,9 @@ class DatabaseSeeder extends Seeder
             $this->call(PolishSeeder::class);
         }
 
+        // Sprint 19: UPC company profile + priced package per service
+        $this->call(ProfilesPackagesSeeder::class);
+
         // Sprint 8 workforce demo: engineers/workers/technicians, crews,
         // shifts, attendance, custody, skills (idempotent, additive)
         if ($demo) {

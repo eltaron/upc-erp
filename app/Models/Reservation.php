@@ -31,7 +31,8 @@ class Reservation extends Model
 
     protected function casts(): array
     {
-        return ['fee' => 'decimal:2', 'reserved_at' => 'date', 'expires_at' => 'date'];
+        return ['fee' => 'decimal:2', 'reserved_at' => 'date', 'expires_at' => 'date',
+            'deposit_amount' => 'decimal:2', 'deposit_paid_at' => 'datetime', 'hold_expires_at' => 'datetime'];
     }
 
     protected static function booted(): void
@@ -97,6 +98,19 @@ class Reservation extends Model
     {
         $due = static::query()->where('status', 'active')
             ->whereNotNull('expires_at')->where('expires_at', '<', now()->toDateString())->get();
+        foreach ($due as $r) {
+            $r->update(['status' => 'expired']);
+        }
+
+        return $due->count();
+    }
+
+    /** Expire online holds whose deposit was not paid in time. Returns count. */
+    public static function expireDueHolds(): int
+    {
+        $due = static::query()->where('status', 'active')
+            ->where('deposit_status', 'unpaid')
+            ->whereNotNull('hold_expires_at')->where('hold_expires_at', '<', now())->get();
         foreach ($due as $r) {
             $r->update(['status' => 'expired']);
         }

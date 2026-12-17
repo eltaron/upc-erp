@@ -41,6 +41,7 @@ return [
         ['ar' => 'الرئيسية', 'en' => 'Main', 'items' => [
             ['dashboard', 'fa-solid fa-gauge-high', 'لوحة التحكم', 'Dashboard'],
             ['notifications', 'fa-solid fa-bell', 'الإشعارات', 'Notifications'],
+            ['ai-assistant', 'fa-solid fa-robot', 'المساعد الذكي', 'AI assistant'],
         ]],
         ['ar' => 'إدارة الموقع (CMS)', 'en' => 'Website (CMS)', 'items' => [
             ['cms-settings', 'fa-solid fa-sliders', 'الهوية والإعدادات', 'Identity & settings'],
@@ -155,6 +156,7 @@ return [
             ['documents', 'fa-solid fa-folder-open', 'المستندات', 'Documents'],
             ['requests', 'fa-solid fa-headset', 'الطلبات والدعم', 'Requests & support'],
             ['notifications', 'fa-solid fa-bell', 'الإشعارات', 'Notifications'],
+            ['ai-assistant', 'fa-solid fa-robot', 'المساعد الذكي', 'AI assistant'],
             ['profile', 'fa-solid fa-user', 'الملف الشخصي', 'Profile'],
         ]],
     ],

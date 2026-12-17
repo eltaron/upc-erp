@@ -17,6 +17,7 @@ class PageController extends Controller
     /** Pages that are not menu modules but belong to one (for permissions) */
     private const ERP_PAGE_MODULE = [
         'project' => 'projects',
+        'ai-assistant' => 'dashboard',
         'boq' => 'contracting-boq',
         'variation-orders' => 'contracting-variations',
         'subcontractors' => 'contracting-subcontractors',

@@ -30,6 +30,13 @@ Route::middleware('auth:client')->group(function () {
     Route::post('/api/notifications-center/{id}/read', [PortalApiController::class, 'markNotificationRead'])->name('api.notifications.read');
     Route::get('/api/requests/{id}/timeline', [PortalApiController::class, 'requestTimeline'])->name('api.requests.timeline');
     Route::get('/documents/{id}/download', [PortalApiController::class, 'downloadDocument'])->name('documents.download');
+    // Sprint 12: owner after-sales maintenance
+    Route::prefix('api/maintenance')->name('api.maintenance.')->controller(\App\Http\Controllers\Portal\MaintenanceController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->middleware('throttle:20,1')->name('store');
+        Route::get('/{id}', 'show')->name('show');
+        Route::post('/{id}/rate', 'rate')->name('rate');
+    });
     Route::prefix('api')->controller(PortalApiController::class)->group(function () {
         Route::get('/{resource}', 'index');
         Route::post('/{resource}', 'store')->middleware('throttle:30,1');

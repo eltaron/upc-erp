@@ -12,6 +12,7 @@
 @endsection
 
 @push('scripts')
+<script src="{{ asset_v('assets/js/offline-queue.js') }}"></script>
 <script src="{{ asset_v('assets/js/workforce.js') }}"></script>
 <script>
 @verbatim
