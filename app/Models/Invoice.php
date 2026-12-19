@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasCurrency;
+use App\Models\Concerns\HasLineItems;
 use App\Models\Concerns\HasMeta;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,7 +13,7 @@ use Spatie\Translatable\HasTranslations;
 /** Client invoice (visible in the portal). */
 class Invoice extends Model
 {
-    use HasMeta, HasTranslations;
+    use HasCurrency, HasLineItems, HasMeta, HasTranslations;
 
     protected $table = 'invoices';
 
@@ -22,7 +24,7 @@ class Invoice extends Model
 
     protected function casts(): array
     {
-        return ['issue_date' => 'date', 'due_date' => 'date', 'amount' => 'decimal:2', 'vat' => 'decimal:2', 'total' => 'decimal:2', 'paid' => 'decimal:2'];
+        return ['issue_date' => 'date', 'due_date' => 'date', 'amount' => 'decimal:2', 'vat' => 'decimal:2', 'total' => 'decimal:2', 'paid' => 'decimal:2', 'subtotal' => 'decimal:2', 'discount' => 'decimal:2'];
     }
 
     public function client(): BelongsTo
@@ -33,6 +35,38 @@ class Invoice extends Model
     public function project(): BelongsTo
     {
         return $this->belongsTo(Project::class);
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(InvoiceItem::class)->orderBy('sort');
+    }
+
+    /**
+     * Recompute header totals from line items (no-op for header-only records).
+     * amount = subtotal − discount (excl. VAT), vat = Σ line tax, total = amount + vat.
+     */
+    public function recomputeFromItems(): bool
+    {
+        if (! ($t = $this->itemTotals())) {
+            return false;
+        }
+        $this->subtotal = $t['subtotal'];
+        $this->discount = $t['discount'];
+        $this->amount = round($t['subtotal'] - $t['discount'], 2);
+        $this->vat = $t['tax'];
+        $this->total = $t['total'];
+        if (! in_array($this->status, ['draft', 'cancelled'], true)) {
+            $this->status = match (true) {
+                $this->paid >= $this->total => 'paid',
+                $this->paid > 0 => 'partial',
+                $this->due_date && $this->due_date->isPast() => 'overdue',
+                default => 'unpaid',
+            };
+        }
+        $this->save();
+
+        return true;
     }
 
     public function payments(): HasMany

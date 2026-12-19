@@ -79,7 +79,7 @@ UPC.app.boot({ title: { ar: 'الهوية والإعدادات', en: 'Identity &
 
   U.qs('#resetSite').addEventListener('click', async () => {
     if (!(await U.confirm(tr('استعادة المحتوى الافتراضي؟', 'Restore default content?'), tr('لا يمكن التراجع عن هذا الإجراء.', 'This cannot be undone.'), { confirmButtonText: tr('نعم، استعادة', 'Yes, restore') }))) return;
-    const r = U.api('POST', 'erp/system/reset-site'); if (!r.ok) return U.apiFail(r);
+    const creds = U.reauth('RESET'); if (!creds) return; const r = U.api('POST', 'erp/system/reset-site', creds); if (!r.ok) return U.apiFail(r);
     C.SITE_KEYS.forEach(k => U.store.reload(k));
     U.toast(tr('تمت استعادة المحتوى الافتراضي', 'Default content restored'));
     A._render();

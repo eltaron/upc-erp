@@ -90,6 +90,31 @@ class Project extends Model
         return $this->hasMany(ClientRequest::class);
     }
 
+    public function boqItems(): HasMany
+    {
+        return $this->hasMany(BoqItem::class)->orderBy('sort');
+    }
+
+    public function variationOrders(): HasMany
+    {
+        return $this->hasMany(VariationOrder::class);
+    }
+
+    public function subcontractAgreements(): HasMany
+    {
+        return $this->hasMany(SubcontractAgreement::class);
+    }
+
+    public function progressCertificates(): HasMany
+    {
+        return $this->hasMany(ProgressCertificate::class);
+    }
+
+    public function contracts(): HasMany
+    {
+        return $this->hasMany(Contract::class);
+    }
+
     public function scopeActive($q)
     {
         return $q->where('status', 'active');

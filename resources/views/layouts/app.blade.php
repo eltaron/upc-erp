@@ -14,6 +14,7 @@
   <link rel="stylesheet" data-bs="{{ asset('vendor/bootstrap/bootstrap') }}{dir}.min.css" href="{{ asset('vendor/bootstrap/bootstrap'.(is_rtl() ? '.rtl' : '').'.min.css') }}">
   <link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
   <link rel="stylesheet" href="{{ asset_v('assets/css/app.css') }}">
+  @if (! empty($boot['tenant']['primaryColor']))<style>:root{--navy:{{ $boot['tenant']['primaryColor'] }}}</style>@endif
   @stack('styles')
   <script>window.UPC_BOOT = @json($boot);</script>
   <script src="{{ asset_v('assets/js/core.js') }}"></script>

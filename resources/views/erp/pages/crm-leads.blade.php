@@ -69,8 +69,7 @@
         { icon: 'fa-solid fa-arrow-right-arrow-left', title: { ar: 'تحويل إلى صفقة', en: 'Convert to deal' }, run: async x => {
           if (x.status === 'qualified') return U.toast(tr('تم تحويلها مسبقاً إلى صفقة', 'Already converted to a deal'), 'info');
           if (!(await U.confirm(tr('تحويل إلى صفقة؟', 'Convert to deal?'), x.name))) return;
-          const d = U.store.insert('deals', { title: x.name + ' — ' + tr('فرصة جديدة', 'New opportunity'), company: x.name, value: 0, stage: 'qualified', probability: C.PROB.qualified, owner: x.owner || me.id, close: new Date(Date.now() + 45 * 864e5).toISOString().slice(0, 10), source: 'excel-list', notes: [x.category, x.phone, x.notes].filter(Boolean).join(' · '), leadId: x.id });
-          U.store.update('crmLeads', x.id, { status: 'qualified', dealId: d.id });
+          const d = await C.convertLead(x); if (!d) return;
           Swal.fire({ icon: 'success', title: tr('تم إنشاء الصفقة', 'Deal created'), html: `<a href="crm-pipeline" class="bt or mt-2">${tr('فتح مسار الصفقات', 'Open pipeline')}</a>`, showConfirmButton: false, timer: 4000 });
         } },
         { icon: 'fa-solid fa-calendar-plus', title: { ar: 'تسجيل نشاط', en: 'Log activity' }, run: x => C.addActivity({ subject: x.name, type: 'call' }) }

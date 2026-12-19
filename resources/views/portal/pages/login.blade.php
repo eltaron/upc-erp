@@ -47,14 +47,7 @@
           <button class="bt or" type="submit"><i class="fa-solid fa-right-to-bracket"></i><span data-en="Sign in">تسجيل الدخول</span></button>
         </form>
         <p class="mt-3 mb-0" style="font-size:.88rem"><span class="muted" data-en="Not a client yet?">لست عميلاً بعد؟</span> <a href="{{ url('contact') }}" style="font-weight:600;color:var(--orange-ink)" data-en="Request a quote">اطلب عرض سعر</a></p>
-        @unless (app()->isProduction())
-        <div class="auth-demo">
-          <b style="color:var(--navy)" data-en="Demo client accounts (password client123):">حسابات عملاء تجريبية (كلمة المرور client123):</b><br>
-          <button data-demo="client@bunat.sa" data-pass="client123" data-en="Bunat Al-Emarah">بنات الإمارة</button>
-          <button data-demo="hamad@example.com" data-pass="client123" data-en="Hamad Al-Athath">حمد العثاث</button>
-          <button data-demo="salman@example.com" data-pass="client123" data-en="Salman Al-Balawi">سلمان البلوي</button>
-        </div>
-        @endunless
+        
       </div>
     </div>
   </div>

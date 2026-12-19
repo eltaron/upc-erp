@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SecurityHeaders
 {
-    private const PRIVATE = ['erp', 'erp/*', 'portal', 'portal/*', 'site-api/*'];
+    private const PRIVATE = ['erp', 'erp/*', 'portal', 'portal/*', 'platform', 'platform/*', 'site-api/*'];
 
     public function handle(Request $request, Closure $next): Response
     {
@@ -25,6 +25,7 @@ class SecurityHeaders
         $h->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $h->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
         $h->set('Cross-Origin-Opener-Policy', 'same-origin');
+        $h->set('Content-Security-Policy', "frame-ancestors 'self'; object-src 'none'; base-uri 'self'");
 
         if (app()->isProduction() && $request->isSecure()) {
             $h->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

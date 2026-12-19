@@ -57,7 +57,7 @@
           { icon: 'fa-solid fa-circle-check', label: { ar: 'منجزة', en: 'Done' }, value: rows.filter(TESTS.done).length }
         ]; },
         actions: [
-          { icon: 'fa-solid fa-check', title: { ar: 'تم الإنجاز', en: 'Mark done' }, run: x => { if (x.done) return U.toast(tr('غير متاح لهذا السجل', 'Not applicable for this record'), 'info'); U.store.update('activities', x.id, { done: true, doneAt: new Date().toISOString() }); U.toast(tr('تم إنجاز النشاط', 'Activity completed')); A._render(); } },
+          { icon: 'fa-solid fa-check', title: { ar: 'تم الإنجاز', en: 'Mark done' }, run: x => { if (x.done) return U.toast(tr('غير متاح لهذا السجل', 'Not applicable for this record'), 'info'); const rr = U.api('POST', 'erp/api/crm/activities/' + x.id + '/complete'); if (!rr.ok) return U.apiFail(rr); U.store.reload('activities'); U.toast(tr('تم إنجاز النشاط', 'Activity completed')); A._render(); } },
           { icon: 'fa-solid fa-rotate-left', title: { ar: 'إعادة فتح', en: 'Reopen' }, run: x => { if (!x.done || x.system) return U.toast(tr('غير متاح لهذا السجل', 'Not applicable for this record'), 'info'); U.store.update('activities', x.id, { done: false }); A._render(); } }
         ],
         onSave: () => A._render()

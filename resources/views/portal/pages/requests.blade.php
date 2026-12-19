@@ -44,6 +44,7 @@
         <h4 style="font-size:1.1rem">${e(r.subject)}</h4>
         <small class="muted mb-3 d-block">${j ? e(t(j.title)) + ' · ' : ''}${U.fmt.date(r.date)}</small>
         ${r.attachment ? `<a href="${e(r.attachment)}" target="_blank" class="mb-3 d-inline-block"><img src="${e(r.attachment)}" style="max-height:120px;border-radius:6px;border:1px solid var(--line)" alt=""></a>` : ''}
+        <div id="rpTimeline" class="mb-3"></div>
         <div class="chat flex-grow-1 mb-3">${msgs.map(m => `<div class="msg ${m.by === 'client' ? 'client' : 'staff'}"><b>${e(m.by === 'client' ? tr('أنت', 'You') : (m.name || 'UPC'))}</b>${e(m.text)}<small>${U.fmt.date(m.date)}</small></div>`).join('')}</div>
         ${r.status !== 'closed' ? `<form id="rpForm" class="mt-auto"><textarea class="fc mb-2" id="rpText" rows="3" placeholder="${tr('اكتب ردك…', 'Write a reply…')}" required></textarea>
           <div class="d-flex gap-2"><button class="bt or flex-grow-1" type="submit"><i class="fa-solid fa-paper-plane"></i>${tr('إرسال', 'Send')}</button><button class="bt gh" type="button" id="rpClose"><i class="fa-solid fa-circle-check"></i>${tr('إغلاق الطلب', 'Close request')}</button></div></form>`
@@ -58,6 +59,11 @@
       });
       const c = U.qs('#rpClose'); c && c.addEventListener('click', async () => { if (!(await U.confirm(tr('إغلاق الطلب؟', 'Close this request?'), tr('يمكنك إعادة فتحه لاحقاً.', 'You can reopen it later.')))) return; U.store.update('clientRequests', id, { status: 'closed' }); U.toast(tr('تم إغلاق الطلب', 'Request closed')); showReq(id); list(); });
       const ro = U.qs('#rpReopen'); ro && ro.addEventListener('click', () => { U.store.update('clientRequests', id, { status: 'open' }); A.notify({ ar: 'أعاد العميل فتح ' + r.number, en: 'Client reopened ' + r.number }, 'client-requests', 'fa-solid fa-rotate-left', 'manager'); showReq(id); list(); });
+      const tl = U.api('GET', 'portal/api/requests/' + id + '/timeline');
+      const tlEl = U.qs('#rpTimeline');
+      if (tlEl && tl.ok && tl.data) {
+        tlEl.innerHTML = `<b style="font-size:.85rem"><i class="fa-solid fa-timeline"></i> ${tr('الخط الزمني للحالة', 'Status timeline')}</b><ul class="list-x mt-1">${tl.data.timeline.map(ev => `<li><span class="li-ic"><i class="fa-solid ${ev.type === 'created' ? 'fa-plus' : ev.type === 'reply' ? 'fa-comment' : 'fa-flag'}"></i></span><div class="li-b"><b>${e(t(ev.label))}${ev.status ? ' · ' + e(ev.status) : ''}</b><small>${U.fmt.date(ev.at)}</small></div></li>`).join('')}</ul>`;
+      }
       panel = panel || new bootstrap.Offcanvas(U.qs('#reqPanel'));
       panel.show();
       const chat = U.qs('#rpBody .chat'); chat && setTimeout(() => (chat.lastElementChild || chat).scrollIntoView({ block: 'end' }), 300);

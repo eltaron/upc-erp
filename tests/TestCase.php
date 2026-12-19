@@ -8,7 +8,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 /**
- * Feature tests run against MySQL `upc_platform_test`, migrated + seeded once
+ * Feature tests run against in-memory SQLite, migrated + seeded once
  * (real brochure/CRM data + demo ERP data), each test wrapped in a transaction.
  */
 abstract class TestCase extends BaseTestCase

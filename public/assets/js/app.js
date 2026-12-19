@@ -35,7 +35,9 @@
         ['crm-contacts', 'fa-solid fa-address-book', 'جهات الاتصال', 'Contacts'],
         ['crm-companies', 'fa-solid fa-building', 'الشركات', 'Companies'],
         ['crm-activities', 'fa-solid fa-calendar-check', 'الأنشطة والمتابعات', 'Activities'],
-        ['quotations', 'fa-solid fa-file-signature', 'عروض الأسعار', 'Quotations']
+        ['quotations', 'fa-solid fa-file-signature', 'عروض الأسعار', 'Quotations'],
+        ['line-items', 'fa-solid fa-list-check', 'محرر البنود', 'Line-item editor'],
+        ['client-360', 'fa-solid fa-address-card', 'ملف العميل 360', 'Client 360']
       ] },
       { sec: { ar: 'المشاريع والموقع', en: 'Projects & site' }, items: [
         ['projects', 'fa-solid fa-diagram-project', 'المشاريع', 'Projects'],
@@ -47,7 +49,12 @@
         ['qaqc', 'fa-solid fa-clipboard-check', 'الجودة QA/QC', 'QA/QC'],
         ['safety', 'fa-solid fa-helmet-safety', 'السلامة HSE', 'HSE'],
         ['meetings', 'fa-solid fa-people-group', 'الاجتماعات', 'Meetings'],
-        ['documents', 'fa-solid fa-folder-open', 'المستندات', 'Documents']
+        ['documents', 'fa-solid fa-folder-open', 'المستندات', 'Documents'],
+        ['boq', 'fa-solid fa-list-ol', 'جدول الكميات BOQ', 'Bill of quantities'],
+        ['variation-orders', 'fa-solid fa-file-pen', 'أوامر التغيير', 'Variation orders'],
+        ['subcontractors', 'fa-solid fa-helmet-safety', 'مقاولو الباطن', 'Subcontractors'],
+        ['subcontract-agreements', 'fa-solid fa-file-contract', 'اتفاقيات الباطن', 'Subcontract agreements'],
+        ['progress-certificates', 'fa-solid fa-file-invoice', 'مستخلصات الأعمال', 'Progress certificates']
       ] },
       { sec: { ar: 'العملاء والبوابة', en: 'Clients & portal' }, items: [
         ['clients', 'fa-solid fa-user-tie', 'العملاء', 'Clients'],
@@ -58,20 +65,37 @@
         ['invoices', 'fa-solid fa-file-invoice-dollar', 'الفواتير', 'Invoices'],
         ['payments', 'fa-solid fa-money-check-dollar', 'المقبوضات', 'Payments'],
         ['expenses', 'fa-solid fa-receipt', 'المصروفات', 'Expenses'],
-        ['contracts', 'fa-solid fa-file-contract', 'العقود', 'Contracts']
+        ['contracts', 'fa-solid fa-file-contract', 'العقود', 'Contracts'],
+        ['finance-reports', 'fa-solid fa-chart-pie', 'تقارير مالية', 'Finance reports'],
+        ['supplier-payments', 'fa-solid fa-money-bill-transfer', 'مدفوعات الموردين', 'Supplier payments'],
+        ['billing', 'fa-solid fa-credit-card', 'اشتراك المنصة', 'Platform billing']
       ] },
       { sec: { ar: 'المشتريات والأصول', en: 'Procurement & assets' }, items: [
         ['suppliers', 'fa-solid fa-truck-field', 'الموردون', 'Suppliers'],
         ['purchase-orders', 'fa-solid fa-cart-shopping', 'أوامر الشراء', 'Purchase orders'],
         ['inventory', 'fa-solid fa-boxes-stacked', 'المخزون', 'Inventory'],
+        ['warehouses', 'fa-solid fa-warehouse', 'المستودعات', 'Warehouses'],
         ['fleet', 'fa-solid fa-truck-monster', 'المعدات والمركبات', 'Fleet & equipment']
+      ] },
+      { sec: { ar: 'العقارات', en: 'Real estate' }, items: [
+        ['developments', 'fa-solid fa-building', 'المشاريع العقارية', 'Developments'],
+        ['units', 'fa-solid fa-door-open', 'الوحدات', 'Units'],
+        ['reservations', 'fa-solid fa-calendar-check', 'الحجوزات', 'Reservations'],
+        ['sale-contracts', 'fa-solid fa-file-signature', 'عقود البيع والأقساط', 'Sale contracts'],
+        ['brokers', 'fa-solid fa-user-tie', 'الوسطاء', 'Brokers'],
+        ['commissions', 'fa-solid fa-percent', 'العمولات', 'Commissions'],
+        ['leases', 'fa-solid fa-key', 'عقود الإيجار', 'Leases'],
+        ['rent-ledger', 'fa-solid fa-book', 'دفتر الإيجارات', 'Rent ledger'],
+        ['late-fees', 'fa-solid fa-triangle-exclamation', 'رسوم التأخير', 'Late fees'],
+        ['real-estate-reports', 'fa-solid fa-chart-pie', 'تقارير عقارية', 'Real-estate reports']
       ] },
       { sec: { ar: 'الموارد البشرية', en: 'HR' }, items: [
         ['employees', 'fa-solid fa-id-badge', 'الموظفون', 'Employees'],
         ['attendance', 'fa-solid fa-user-clock', 'الحضور والانصراف', 'Attendance'],
         ['leaves', 'fa-solid fa-plane-departure', 'الإجازات', 'Leave requests'],
         ['payroll', 'fa-solid fa-money-bill-wave', 'الرواتب', 'Payroll'],
-        ['timesheets', 'fa-solid fa-business-time', 'ساعات العمل', 'Timesheets']
+        ['timesheets', 'fa-solid fa-business-time', 'ساعات العمل', 'Timesheets'],
+        ['hr-insights', 'fa-solid fa-chart-simple', 'تحليلات الموارد البشرية', 'HR insights']
       ] },
       { sec: { ar: 'النظام', en: 'System' }, items: [
         ['reports', 'fa-solid fa-chart-column', 'التقارير', 'Reports'],
@@ -88,6 +112,8 @@
         ['invoices', 'fa-solid fa-file-invoice-dollar', 'الفواتير والمدفوعات', 'Invoices & payments'],
         ['documents', 'fa-solid fa-folder-open', 'المستندات', 'Documents'],
         ['requests', 'fa-solid fa-headset', 'الطلبات والدعم', 'Requests & support'],
+        ['units', 'fa-solid fa-door-open', 'وحداتي وأقساطي', 'My units & installments'],
+        ['notifications', 'fa-solid fa-bell', 'الإشعارات', 'Notifications'],
         ['profile', 'fa-solid fa-user', 'الملف الشخصي', 'Profile']
       ] },
       { sec: { ar: 'الشركة', en: 'Company' }, items: [
@@ -101,12 +127,28 @@
   /* ======================================================== PERMISSIONS */
   A.user = () => U.session.get(document.body.dataset.scope || 'erp');
   A.role = () => { const u = A.user(); return u && U.store.find('roles', u.role); };
+  // Pages whose permission module differs from the page slug (mirrors PageController).
+  A.PAGE_MODULE = {
+    'line-items': 'quotations', 'client-360': 'clients', 'supplier-payments': 'payments',
+    'rent-ledger': 'real-estate-leases', 'late-fees': 'real-estate-installments',
+    'hr-insights': 'employees', 'payslip': 'payroll', 'billing': 'dashboard',
+    'boq': 'contracting-boq', 'variation-orders': 'contracting-variations',
+    'subcontractors': 'contracting-subcontractors', 'subcontract-agreements': 'contracting-subcontractors',
+    'progress-certificates': 'contracting-certificates', 'warehouses': 'inventory',
+    'finance-reports': 'finance', 'developments': 'real-estate-units', 'units': 'real-estate-units',
+    'reservations': 'real-estate-reservations', 'sale-contracts': 'real-estate-sales',
+    'brokers': 'real-estate-brokers', 'commissions': 'real-estate-brokers', 'leases': 'real-estate-leases',
+    'real-estate-reports': 'real-estate-units'
+  };
   A.can = page => {
     if (document.body.dataset.scope === 'portal') return true;
     const r = A.role(); if (!r) return false;
     const m = r.modules || [];
+    const mod = A.PAGE_MODULE[page] || page;
     // exact module, wildcard, or a group prefix ('crm' grants 'crm-leads', 'cms' grants 'cms-media'…)
-    return m.includes('*') || m.includes(page) || m.some(x => page.startsWith(x + '-'));
+    return m.includes('*') || m.includes(mod) || m.includes(page)
+      || m.some(x => mod.startsWith(x + '-') || page.startsWith(x + '-'))
+      || (mod.includes('-') && m.includes(mod.split('-')[0]));
   };
 
   /* ======================================================== SHELL */
@@ -117,17 +159,20 @@
     const u = A.user() || {};
     const secState = (() => { try { return JSON.parse(localStorage.getItem('upc.sb.' + scope) || '{}'); } catch (x) { return {}; } })();
     const nav = A.NAV[scope].map((s, si) => {
-      const items = s.items.filter(it => scope === 'portal' || A.can(it[0]));
+      const items = s.items.filter(it => scope === 'portal' || it[0] === '../platform' || A.can(it[0]));
       if (!items.length) return '';
       return `<div class="sb-sec ${secState[si] ? 'closed' : ''}" data-si="${si}"><button type="button">${e(t(s.sec))}<i class="fa-solid fa-chevron-down"></i></button><div class="sb-links">
         ${items.map(it => { const n = it[4] ? it[4]() : 0; return `<a href="${navHref(scope, it[0])}" class="${it[0] === page || (page === 'index' && it[0] === 'dashboard') ? 'active' : ''}" title="${e(label(it))}"><i class="${it[1]}"></i><span>${e(label(it))}</span>${n ? `<em class="nb">${n}</em>` : ''}</a>`; }).join('')}
       </div></div>`;
     }).join('');
+    const platformNav = (scope === 'erp' && u.isPlatformAdmin)
+      ? `<div class="sb-sec"><button type="button">${tr('المنصة', 'Platform')}<i class="fa-solid fa-chevron-down"></i></button><div class="sb-links"><a href="${navHref(scope, '../platform')}" title="${tr('إدارة المنصة', 'Platform Admin')}"><i class="fa-solid fa-server"></i><span>${tr('إدارة المنصة', 'Platform Admin')}</span></a></div></div>`
+      : '';
     const sub = scope === 'portal' ? tr('بوابة العملاء', 'Client Portal') : 'ERP · CRM · CMS';
     const roleName = scope === 'portal' ? tr('عميل', 'Client') : t((A.role() || {}).name);
     return `
       <div class="sb-brand"><img src="${U.url('assets/img/brand/logo-light.png')}" alt="UPC"><div><b>UPC</b><small>${sub}</small></div></div>
-      <nav class="sb-nav">${nav}</nav>
+      <nav class="sb-nav">${nav}${platformNav}</nav>
       <div class="sb-foot"><span class="av">${e(U.fmt.initials(u.name))}</span><div class="who"><b>${e(u.name || '')}</b><small>${e(roleName)}</small></div>
         <button class="out" id="logoutBtn" title="${tr('تسجيل الخروج', 'Sign out')}"><i class="fa-solid fa-right-from-bracket"></i></button></div>`;
   }
@@ -145,6 +190,7 @@
           <div class="dd-menu" style="min-width:220px">
             <a class="dd-link" href="${scope === 'portal' ? 'profile' : 'settings'}"><i class="fa-solid fa-user"></i>${tr('الحساب', 'Account')}</a>
             <a class="dd-link" href="${U.url('')}"><i class="fa-solid fa-globe"></i>${tr('الموقع العام', 'Public website')}</a>
+            ${scope === 'erp' && u.isPlatformAdmin ? `<a class="dd-link" href="${U.url('platform')}"><i class="fa-solid fa-server"></i>${tr('إدارة المنصة', 'Platform Admin')}</a>` : ''}
             <a class="dd-link" href="#" data-logout><i class="fa-solid fa-right-from-bracket"></i>${tr('تسجيل الخروج', 'Sign out')}</a>
           </div></div>
       </div>`;
@@ -183,8 +229,8 @@
     if (!A._docBound) { A._docBound = true; document.addEventListener('click', ev => { if (!ev.target.closest('.dd')) U.qsa('.dd.open').forEach(o => o.classList.remove('open')); }); }
     function renderNotif() {
       const m = U.qs('#notifMenu'); if (!m) return; m.innerHTML = notifMenu();
-      U.qs('#markAll', m).addEventListener('click', ev => { ev.stopPropagation(); U.store.set('notifications', U.store.all('notifications').map(n => Object.assign(n, { read: true }))); renderNotif(); const d = U.qs('#notifDd .dot'); d && d.remove(); });
-      U.qsa('[data-nid]', m).forEach(a => a.addEventListener('click', () => U.store.update('notifications', a.dataset.nid, { read: true })));
+      U.qs('#markAll', m).addEventListener('click', ev => { ev.stopPropagation(); U.api('POST', 'erp/api/notifications-center/read-all'); U.store.reload('notifications'); renderNotif(); const d = U.qs('#notifDd .dot'); d && d.remove(); });
+      U.qsa('[data-nid]', m).forEach(a => a.addEventListener('click', () => U.api('POST', 'erp/api/notifications-center/' + a.dataset.nid + '/read')));
     }
     if (scope === 'erp') globalSearch();
   }
@@ -206,10 +252,21 @@
     ];
     let idx = -1;
     const run = () => {
-      const q = inp.value.trim().toLowerCase(); idx = -1;
+      const q = inp.value.trim(); idx = -1;
       if (q.length < 2) { res.classList.remove('show'); return; }
+      // Server search first: tenant-scoped + permission-filtered (clients, contacts,
+      // projects, units, invoices, deals, employees). Local scan is the fallback.
+      const r = U.api('GET', 'erp/api/search?q=' + encodeURIComponent(q));
+      if (r.ok && r.data && Array.isArray(r.data.results)) {
+        res.innerHTML = r.data.results.length
+          ? r.data.results.map(x => `<a href="${e(x.href)}"><i class="${e(x.icon)}"></i><span>${e(x.title)}</span><small>${e(x.subtitle || '')}</small></a>`).join('')
+          : `<div class="empty py-4"><b>${tr('لا نتائج', 'No results')}</b></div>`;
+        res.classList.add('show');
+        return;
+      }
+      const ql = q.toLowerCase();
       const out = [];
-      sources.forEach(([c, ic, a, b, href, page]) => { if (!A.can(page)) return; U.store.all(c).forEach(r => { if (out.length > 40) return; const s = (a(r) + ' ' + (b(r) || '')).toLowerCase(); if (s.includes(q)) out.push(`<a href="${e(href(r))}"><i class="${ic}"></i><span>${e(a(r))}</span><small>${e(b(r) || '')}</small></a>`); }); });
+      sources.forEach(([c, ic, a, b, href, page]) => { if (!A.can(page)) return; U.store.all(c).forEach(r2 => { if (out.length > 40) return; const s = (a(r2) + ' ' + (b(r2) || '')).toLowerCase(); if (s.includes(ql)) out.push(`<a href="${e(href(r2))}"><i class="${ic}"></i><span>${e(a(r2))}</span><small>${e(b(r2) || '')}</small></a>`); }); });
       res.innerHTML = out.length ? out.slice(0, 30).join('') : `<div class="empty py-4"><b>${tr('لا نتائج', 'No results')}</b></div>`;
       res.classList.add('show');
     };
@@ -284,7 +341,7 @@
     lead: [O('new', 'جديد', 'New', 'info'), O('contacted', 'تم التواصل', 'Contacted', 'or'), O('responded', 'تفاعل', 'Responded', 'ok'), O('qualified', 'مؤهل', 'Qualified', 'nv'), O('unqualified', 'غير مؤهل', 'Unqualified', 'mut')],
     stage: [O('lead', 'فرصة', 'Lead', 'mut'), O('qualified', 'مؤهلة', 'Qualified', 'info'), O('proposal', 'عرض سعر', 'Proposal', 'or'), O('negotiation', 'تفاوض', 'Negotiation', 'warn'), O('won', 'مكسوبة', 'Won', 'ok'), O('lost', 'خاسرة', 'Lost', 'bad')],
     quote: [O('draft', 'مسودة', 'Draft', 'mut'), O('sent', 'مُرسل', 'Sent', 'info'), O('negotiation', 'تفاوض', 'Negotiation', 'warn'), O('accepted', 'مقبول', 'Accepted', 'ok'), O('rejected', 'مرفوض', 'Rejected', 'bad'), O('expired', 'منتهي', 'Expired', 'mut')],
-    po: [O('pending', 'بانتظار الاعتماد', 'Pending', 'warn'), O('approved', 'معتمد', 'Approved', 'info'), O('ordered', 'تم الطلب', 'Ordered', 'or'), O('received', 'مُستلم', 'Received', 'ok'), O('cancelled', 'ملغى', 'Cancelled', 'mut')],
+    po: [O('pending', 'بانتظار الاعتماد', 'Pending', 'warn'), O('approved', 'معتمد', 'Approved', 'info'), O('ordered', 'تم الطلب', 'Ordered', 'or'), O('partial', 'استلام جزئي', 'Partially received', 'warn'), O('received', 'مُستلم', 'Received', 'ok'), O('cancelled', 'ملغى', 'Cancelled', 'mut')],
     attend: [O('present', 'حاضر', 'Present', 'ok'), O('late', 'متأخر', 'Late', 'warn'), O('absent', 'غائب', 'Absent', 'bad'), O('leave', 'إجازة', 'On leave', 'info')],
     inquiry: [O('new', 'جديدة', 'New', 'bad'), O('read', 'مقروءة', 'Read', 'mut'), O('converted', 'تحولت لفرصة', 'Converted', 'ok'), O('archived', 'مؤرشفة', 'Archived', 'mut')],
     contract: [O('active', 'ساري', 'Active', 'ok'), O('draft', 'مسودة', 'Draft', 'mut'), O('closed', 'مغلق', 'Closed', 'info'), O('terminated', 'منتهي', 'Terminated', 'bad')],

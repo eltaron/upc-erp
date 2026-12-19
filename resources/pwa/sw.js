@@ -148,3 +148,11 @@ async function trim(cacheName, max) {
   const keys = await cache.keys();
   for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
 }
+
+// Sprint 10: Background Sync — ask open clients to flush the offline queue
+self.addEventListener('sync', event => {
+  if (event.tag === 'upc-offline-sync') {
+    event.waitUntil(self.clients.matchAll({ type: 'window' }).then(clients =>
+      clients.forEach(c => c.postMessage({ type: 'UPC_FLUSH_OFFLINE' }))));
+  }
+});

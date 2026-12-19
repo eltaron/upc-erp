@@ -79,10 +79,27 @@ UPC.app.boot({ title: { ar: 'لوحة التحكم', en: 'Dashboard' } }).then(c
     const act = { create: tr('أضاف', 'created'), update: tr('عدّل', 'updated'), delete: tr('حذف', 'deleted') };
     blocks.push(panel('c12', 'fa-solid fa-clock-rotate-left', tr('آخر النشاطات', 'Recent activity'), log.length ? `<ul class="list-x">${log.map(l => li('fa-solid fa-pen-to-square', `${e(l.user)} ${act[l.action] || l.action}`, `${e(l.coll)} · ${e(String(l.label || '').slice(0, 40))} · ${U.fmt.ago(l.at)}`)).join('')}</ul>` : A.empty(tr('لا نشاط بعد', 'No activity yet'), 'fa-solid fa-clock-rotate-left'), 'audit'));
   }
+  // Server KPI widgets (Sprint 6): permission/plan-filtered by /erp/api/dashboard/kpis
+  let serverKpis = [];
+  const kr = U.api('GET', 'erp/api/dashboard/kpis');
+  if (kr.ok && kr.data) {
+    const k = kr.data.kpis || {}, M = v => U.fmt.money(v);
+    if (k.receivables) serverKpis.push(
+      { icon: 'fa-solid fa-triangle-exclamation', label: { ar: 'مستحقات متأخرة', en: 'Overdue receivables' }, value: M(k.receivables.overdue), sub: `${k.receivables.overdueCount} ${tr('فاتورة', 'invoices')}` },
+      { icon: 'fa-solid fa-money-check-dollar', label: { ar: 'تحصيلات الشهر', en: 'Collections this month' }, value: M(k.receivables.collectionsThisMonth) });
+    if (k.pipeline) serverKpis.push({ icon: 'fa-solid fa-scale-balanced', label: { ar: 'مسار مرجّح', en: 'Weighted pipeline' }, value: M(k.pipeline.weightedValue), sub: `${tr('مكسوب هذا الشهر', 'Won this month')}: ${M(k.pipeline.wonThisMonth)}` });
+    if (k.realEstate) serverKpis.push(
+      { icon: 'fa-solid fa-door-open', label: { ar: 'وحدات متاحة', en: 'Units available' }, value: `${k.realEstate.unitsAvailable}<small>/ ${k.realEstate.unitsTotal}</small>` },
+      { icon: 'fa-solid fa-key', label: { ar: 'إيجارات تنتهي (60 يوم)', en: 'Leases expiring (60d)' }, value: k.realEstate.leasesExpiringSoon, sub: `${tr('أقساط متأخرة', 'Overdue installments')}: ${M(k.realEstate.installmentsOverdue)}` });
+    if (k.hr) serverKpis.push({ icon: 'fa-solid fa-id-card', label: { ar: 'تنبيهات مستندات HR', en: 'HR document alerts' }, value: k.hr.expiryAlerts, sub: `<a href="hr-insights">${tr('عرض التحليلات', 'HR insights')}</a>` });
+    if (k.activities) serverKpis.push({ icon: 'fa-solid fa-calendar-check', label: { ar: 'أنشطة متأخرة / اليوم', en: 'Activities overdue / today' }, value: `${k.activities.overdue}<small>/ ${k.activities.today}</small>` });
+    if (k.contracts) serverKpis.push({ icon: 'fa-solid fa-file-contract', label: { ar: 'عقود تنتهي (60 يوم)', en: 'Contracts expiring (60d)' }, value: k.contracts.expiringSoon });
+  }
   const u = A.user() || {};
   root.innerHTML = `
     <div class="pn navy dash-hello"><div><h1>${greet}${tr('، ', ', ')}${e(u.name || '')}</h1><p>${e(dateStr)} · ${e(t((A.role() || {}).name))}</p></div><div class="qa">${qa}</div></div>
     ${kpis.length ? A.kpis(kpis) : ''}
+    ${serverKpis.length ? A.kpis(serverKpis) : ''}
     <div class="dash-grid">${blocks.join('')}</div>`;
 
   /* charts */

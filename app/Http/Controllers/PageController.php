@@ -15,7 +15,37 @@ use Illuminate\View\View;
 class PageController extends Controller
 {
     /** Pages that are not menu modules but belong to one (for permissions) */
-    private const ERP_PAGE_MODULE = ['project' => 'projects'];
+    private const ERP_PAGE_MODULE = [
+        'project' => 'projects',
+        'ai-assistant' => 'dashboard',
+        'boq' => 'contracting-boq',
+        'variation-orders' => 'contracting-variations',
+        'subcontractors' => 'contracting-subcontractors',
+        'subcontract-agreements' => 'contracting-subcontracts',
+        'progress-certificates' => 'contracting-certificates',
+        'warehouses' => 'inventory',
+        'finance-reports' => 'finance',
+        'developments' => 'real-estate-developments',
+        'units' => 'real-estate-units',
+        'reservations' => 'real-estate-reservations',
+        'sale-contracts' => 'real-estate-sales',
+        'installments' => 'real-estate-installments',
+        'brokers' => 'real-estate-brokers',
+        'commissions' => 'real-estate-brokers',
+        'leases' => 'real-estate-leases',
+        'real-estate-reports' => 'real-estate-reports',
+        'line-items' => 'quotations',
+        'client-360' => 'clients',
+        'supplier-payments' => 'payments',
+        'rent-ledger' => 'real-estate-leases',
+        'late-fees' => 'real-estate-installments',
+        'hr-insights' => 'employees',
+        'workforce' => 'workforce', 'my-work' => 'workforce', 'my-crew' => 'workforce',
+        'crews' => 'workforce-crews', 'crew-members' => 'workforce-crews',
+        'assignments' => 'workforce-assignments', 'shifts' => 'workforce-shifts',
+        'employee-skills' => 'workforce-skills', 'custody' => 'workforce-custody',
+        'payslip' => 'payroll',
+    ];
 
     private const PORTAL_ALIASES = ['dashboard' => 'index'];
 

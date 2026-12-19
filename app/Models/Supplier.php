@@ -19,4 +19,19 @@ class Supplier extends Model
     {
         return $this->hasMany(PurchaseOrder::class);
     }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(SupplierPayment::class)->latest('date');
+    }
+
+    /** Open balance: PO totals + approved expenses − payments made. */
+    public function openBalance(): float
+    {
+        $pos = (float) $this->purchaseOrders()->whereNotIn('status', ['cancelled', 'draft'])->get()->sum(fn ($po) => $po->effectiveTotal());
+        $exp = (float) Expense::where('supplier_id', $this->id)->where('status', 'approved')->sum('amount');
+        $paid = (float) $this->payments()->sum('amount');
+
+        return round($pos + $exp - $paid, 2);
+    }
 }

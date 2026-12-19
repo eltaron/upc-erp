@@ -59,7 +59,8 @@
       actions: [
         { icon: 'fa-solid fa-print', title: { ar: 'طباعة', en: 'Print' }, run: q => printQuote(q) },
         { icon: 'fa-solid fa-paper-plane', title: { ar: 'تعيين كمُرسل', en: 'Mark sent' }, run: q => { if (q.status !== 'draft') return U.toast(tr('غير متاح لهذا السجل', 'Not applicable for this record'), 'info'); U.store.update('quotations', q.id, { status: 'sent', sentAt: today() }); U.toast(tr('تم التحديث', 'Updated')); } },
-        { icon: 'fa-solid fa-file-invoice-dollar', title: { ar: 'تحويل إلى فاتورة', en: 'Convert to invoice' }, run: q => q.invoiceId ? U.toast(tr('تم تحويله إلى فاتورة مسبقاً', 'Already invoiced'), 'info') : q.status !== 'accepted' ? U.toast(tr('يجب أن يكون العرض مقبولاً أولاً', 'The quote must be accepted first'), 'warning') : toInvoice(q) }
+        { icon: 'fa-solid fa-list-check', title: { ar: 'محرر البنود', en: 'Line-item editor' }, run: q => { location.href = 'line-items?type=quotations&id=' + q.id; } },
+        { icon: 'fa-solid fa-file-invoice-dollar', title: { ar: 'تحويل إلى فاتورة', en: 'Convert to invoice' }, run: q => (q.invoiceId || q.convertedInvoiceId) ? U.toast(tr('تم تحويله إلى فاتورة مسبقاً', 'Already invoiced'), 'info') : toInvoice(q) }
       ]
     });
 
@@ -74,10 +75,9 @@
           { k: 'dueDate', l: { ar: 'تاريخ الاستحقاق', en: 'Due date' }, type: 'date', req: true }
         ] });
       if (!v) return;
-      const n = U.store.all('invoices').map(i => +(String(i.number).match(/-(\d+)$/) || [])[1] || 0);
-      const amount = +v.amount || 0, total = Math.round(amount * (1 + vat / 100));
-      const inv = U.store.insert('invoices', { number: `INV-${new Date().getFullYear()}-${String(Math.max(0, ...n) + 1).padStart(3, '0')}`, clientId: v.clientId, jobId: v.jobId, desc: { ar: q.subject, en: q.subject }, amount, vat: total - amount, total, paid: 0, issueDate: today(), dueDate: v.dueDate, status: 'unpaid', quotationId: q.id });
-      U.store.update('quotations', q.id, { invoiceId: inv.id });
+      const rr = U.api('POST', 'erp/api/crm/quotations/' + q.id + '/convert-invoice', { clientId: +v.clientId, jobId: v.jobId ? +v.jobId : null, dueDate: v.dueDate });
+      if (!rr.ok) { U.apiFail(rr); return; }
+      const inv = rr.data.invoice; const total = inv.total;
       Swal.fire({ icon: 'success', title: tr('تم إنشاء الفاتورة', 'Invoice created'), html: `<b class="en">${e(inv.number)}</b> — ${U.fmt.money(total)}<br><a href="invoices?q=${encodeURIComponent(inv.number)}" class="bt or mt-3">${tr('فتح الفواتير', 'Open invoices')}</a>`, showConfirmButton: false });
       r.draw();
     }

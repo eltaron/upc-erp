@@ -15,6 +15,12 @@
   P.invoices = () => U.store.all('invoices').filter(i => String(i.clientId) === String(P.me()));
   P.payments = () => U.store.all('payments').filter(p => String(p.clientId) === String(P.me()));
   P.requests = () => U.store.all('clientRequests').filter(r => String(r.clientId) === String(P.me()));
+  // Real estate (server-scoped to the signed-in buyer/tenant)
+  P.units = () => U.store.all('units');
+  P.sales = () => U.store.all('saleContracts').filter(s => String(s.clientId) === String(P.me()));
+  P.leases = () => U.store.all('leases').filter(l => String(l.clientId) === String(P.me()));
+  P.schedule = saleId => U.store.all('installmentSchedules').filter(r => String(r.saleContractId) === String(saleId))
+    .slice().sort((a, b) => String(a.dueDate).localeCompare(String(b.dueDate)));
   P.docs = () => U.store.all('documents').filter(d => d.shared && (String(d.clientId) === String(P.me()) || (!d.clientId && !d.jobId)));
   P.nextReqNo = () => 'REQ-' + (Math.max(1000, ...U.store.all('clientRequests').map(r => parseInt(String(r.number).replace(/\D/g, ''), 10) || 0)) + 1);
   P.balance = inv => Math.max(0, (+inv.total || 0) - (+inv.paid || 0));
