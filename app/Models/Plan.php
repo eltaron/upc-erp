@@ -10,6 +10,16 @@ class Plan extends Model
 {
     protected $guarded = ['id'];
 
+    /** Sellable account packages (Sprint 21); legacy tiers have account_type = null. */
+    public const ACCOUNT_TYPES = ['engineer', 'contracting', 'real-estate', 'combined'];
+
+    public const ACCOUNT_TYPE_LABELS = [
+        'engineer' => ['ar' => 'حساب مهندس', 'en' => 'Engineer account'],
+        'contracting' => ['ar' => 'شركة مقاولات', 'en' => 'Contracting company'],
+        'real-estate' => ['ar' => 'شركة عقارات', 'en' => 'Real-estate company'],
+        'combined' => ['ar' => 'مقاولات وعقارات معاً', 'en' => 'Contracting + Real estate'],
+    ];
+
     protected function casts(): array
     {
         return [
@@ -18,7 +28,26 @@ class Plan extends Model
             'price_monthly' => 'decimal:2',
             'is_active' => 'boolean',
             'trial_days' => 'integer',
+            'features' => 'array',
         ];
+    }
+
+    /** The public account packages shown on the UPC-SaaS landing/catalog. */
+    public function scopeAccountPackages($query)
+    {
+        return $query->whereNotNull('account_type')->where('is_active', true)
+            ->with('prices')->orderBy('sort')->orderBy('id');
+    }
+
+    public function displayName(): string
+    {
+        return app()->getLocale() === 'ar' && $this->name_ar ? $this->name_ar : $this->name;
+    }
+
+    public function displayDescription(): ?string
+    {
+        return app()->getLocale() === 'ar' && $this->description_ar
+            ? $this->description_ar : $this->description;
     }
 
     public function subscriptions(): HasMany

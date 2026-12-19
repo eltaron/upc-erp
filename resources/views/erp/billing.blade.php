@@ -37,7 +37,7 @@
   @if ($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif
 
   <div class="stat-grid">
-    <div class="stat-card"><b>{{ $subscription?->plan?->name ?? '—' }}</b><span>{{ tr('الخطة الحالية', 'Current plan') }}</span></div>
+    <div class="stat-card"><b>{{ $subscription?->plan?->displayName() ?? '—' }}</b><span>{{ tr('الباقة الحالية', 'Current package') }}@if($tenant->account_type) · {{ tr(\App\Models\Plan::ACCOUNT_TYPE_LABELS[$tenant->account_type]['ar'] ?? $tenant->account_type, \App\Models\Plan::ACCOUNT_TYPE_LABELS[$tenant->account_type]['en'] ?? $tenant->account_type) }}@endif</span></div>
     <div class="stat-card"><b>{{ $subscription?->status ?? '—' }}</b><span>{{ tr('حالة الاشتراك', 'Subscription status') }}</span></div>
     <div class="stat-card"><b>{{ $subscription?->plan ? number_format($subscription->plan->priceForTenant($tenant)['amount'], 2).' '.$subscription->plan->priceForTenant($tenant)['currency'] : '—' }}</b><span>{{ tr('السعر الشهري', 'Monthly price') }}</span></div>
     <div class="stat-card"><b>{{ ($subscription?->current_period_end ?? $subscription?->trial_ends_at)?->format('Y-m-d') ?? '—' }}</b><span>{{ tr('نهاية الفترة / التجربة', 'Period / trial end') }}</span></div>
@@ -51,6 +51,52 @@
       @if (! $row['unlimited'])<div class="bar mt-1"><i style="width:{{ $row['percent'] }}%"></i></div>@endif</div>
     @endforeach
   </div></div></div>
+
+
+  <div class="pn mb-3"><div class="pn-h"><h3>{{ tr('مقاعد الأدوار (المستخدمون حسب الدور)', 'Role seats (users per role)') }}</h3></div>
+  <div class="p-3">
+    @if (! $seats['restricted'])
+      <p class="muted mb-2">{{ tr('لا يوجد توزيع مقاعد محدد لهذا الحساب؛ يسري حد مستخدمي الباقة فقط.', 'No seat allocation set for this account; only the package user limit applies.') }}</p>
+    @endif
+    <form method="post" action="{{ route('erp.billing.seats.update') }}">@csrf
+      <div class="row g-3">
+      @foreach ($seats['rows'] as $row)
+        <div class="col-md-3"><label class="fl">{{ $row['label'] }} — {{ $row['used'] }} / {{ $row['allowed'] ?? '∞' }}@if($row['full']) <span class="badge-soft badge-bad">{{ tr('مكتمل', 'Full') }}</span>@endif</label>
+        <input class="fc" type="number" min="0" max="1000" name="role_seats[{{ $row['type'] }}]"
+          value="{{ old('role_seats.'.$row['type'], $row['allowed'] ?? $row['used']) }}" @disabled(! $canManage || $tenant->isEngineerAccount())></div>
+      @endforeach
+      </div>
+      @if ($tenant->isEngineerAccount())
+        <p class="muted mt-2 mb-0">{{ tr('حساب المهندس فردي: مستخدم واحد فقط. رقِّ لباقة شركة لإضافة فريق.', 'Engineer accounts are single-user. Upgrade to a company package to add a team.') }}</p>
+      @elseif ($canManage)
+        <button class="bt mt-3" type="submit">{{ tr('حفظ المقاعد', 'Save seats') }}</button>
+        <small class="muted">{{ tr('مجموع المقاعد لا يتجاوز حد مستخدمي الباقة.', 'Total seats may not exceed the package user limit.') }}</small>
+      @endif
+    </form>
+  </div></div>
+
+  @unless ($tenant->isEngineerAccount())
+  <div class="pn mb-3"><div class="pn-h"><h3>{{ tr('نوع الشركة والتخصصات', 'Company type & specializations') }}</h3></div>
+  <form method="post" action="{{ route('erp.billing.company-profile.update') }}" class="p-3 row g-3">@csrf
+    <div class="col-md-4"><label class="fl">{{ tr('نوع الشركة', 'Company type') }}</label>
+      <select class="fc" name="company_type" required @disabled(! $canManage)>
+        <option value="">{{ tr('اختر…', 'Choose…') }}</option>
+        @foreach ($companyTypes as $value => $label)
+          <option value="{{ $value }}" @selected(old('company_type', $tenant->company_type) === $value)>{{ tr($label['ar'], $label['en']) }}</option>
+        @endforeach
+      </select></div>
+    <div class="col-md-8"><label class="fl">{{ tr('التخصصات', 'Specializations') }}</label>
+      <div class="d-flex flex-wrap gap-2">
+      @foreach ($specializationPresets as $spec)
+        <label class="badge-soft"><input type="checkbox" name="specializations[]" value="{{ $spec }}"
+          @checked(in_array($spec, old('specializations', $tenant->specializations ?? []), true)) @disabled(! $canManage)> {{ $spec }}</label>
+      @endforeach
+      </div>
+      <input class="fc mt-2" name="specializations_other" placeholder="{{ tr('تخصصات أخرى مفصولة بفواصل', 'Other specializations, comma-separated') }}" @disabled(! $canManage)>
+      <small class="muted">{{ tr('تظهر في البروفايل العام للشركة.', 'Shown on the company public profile.') }}</small></div>
+    @if ($canManage)<div class="col-12"><button class="bt" type="submit">{{ tr('حفظ', 'Save') }}</button></div>@endif
+  </form></div>
+  @endunless
 
   <div class="pn mb-3"><div class="pn-h"><h3>{{ tr('فواتير الاشتراك', 'Subscription invoices') }}</h3></div>
   <div class="table-responsive"><table class="table mb-0"><thead><tr>

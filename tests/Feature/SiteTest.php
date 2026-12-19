@@ -11,16 +11,24 @@ class SiteTest extends TestCase
 {
     public function test_public_pages_render_with_boot_data(): void
     {
-        foreach (['/', '/about', '/services', '/mep', '/projects', '/credentials', '/clients', '/contact', '/eng-nour'] as $url) {
+        // Sprint 21: `/` is the UPC-SaaS landing; the UPC company site
+        // (old home at /company) keeps its boot-data pages.
+        $this->get('/')->assertOk()->assertSee('UPC-SaaS');
+        foreach (['/company', '/about', '/services', '/mep', '/projects', '/credentials', '/clients', '/contact', '/eng-nour'] as $url) {
             $this->get($url)->assertOk()->assertSee('window.UPC_BOOT', false)->assertSee('manifest.webmanifest', false);
         }
     }
 
     public function test_seo_meta_structured_data_and_llms_txt(): void
     {
+        // Sprint 21 landing SEO (product), company SEO lives on /company now.
         $home = $this->get('/')->assertOk();
-        $home->assertSee('<link rel="canonical"', false)->assertSee('og:image" content="'.asset('assets/img/og/company.jpg'), false)
-            ->assertSee('twitter:card', false)->assertSee('"@type":"GeneralContractor"', false);
+        $home->assertSee('<link rel="canonical"', false)
+            ->assertSee('twitter:card', false)->assertSee('"@type":"SoftwareApplication"', false)
+            ->assertSee('UPC-SaaS');
+        $this->get('/company')->assertOk()
+            ->assertSee('og:image" content="'.asset('assets/img/og/company.jpg'), false)
+            ->assertSee('"@type":"GeneralContractor"', false);
 
         $this->get('/mep')->assertOk()->assertSee('"@type":"FAQPage"', false)->assertSee('og/mep.jpg', false)->assertSee('<details class="faq-item"', false);
         $this->get('/projects/ajdan-island')->assertOk()->assertSee('"@type":"CreativeWork"', false)->assertSee('og:type" content="article"', false);

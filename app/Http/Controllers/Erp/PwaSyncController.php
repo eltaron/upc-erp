@@ -31,7 +31,7 @@ class PwaSyncController extends Controller
     private function guardPlan(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('pwa') && ! $tenant->entitledTo('workforce')) {
+        if ($tenant && ! $tenant->entitledTo('pwa')) {
             abort(403, tr('تطبيق العمال غير مشمول في خطة الاشتراك الحالية', 'The worker PWA is not included in your current plan'));
         }
     }

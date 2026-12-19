@@ -38,13 +38,19 @@ class AuthController extends Controller
             throw ValidationException::withMessages(['email' => tr('محاولات كثيرة، حاول بعد دقيقة', 'Too many attempts — try again in a minute')]);
         }
 
-        if (! Auth::guard($cfg['guard'])->attempt($credentials + $cfg['extra'], $request->boolean('remember'))) {
+        if ($area === 'erp') {
+            $user = $this->attemptStaffLogin($credentials, $request->boolean('remember'));
+            if (! $user) {
+                RateLimiter::hit($throttleKey, 60);
+                throw ValidationException::withMessages(['email' => tr('البريد أو كلمة المرور غير صحيحة', 'Invalid email or password')]);
+            }
+        } elseif (! Auth::guard($cfg['guard'])->attempt($credentials + $cfg['extra'], $request->boolean('remember'))) {
             RateLimiter::hit($throttleKey, 60);
             throw ValidationException::withMessages(['email' => tr('البريد أو كلمة المرور غير صحيحة', 'Invalid email or password')]);
         }
         RateLimiter::clear($throttleKey);
 
-        $user = Auth::guard($cfg['guard'])->user();
+        $user ??= Auth::guard($cfg['guard'])->user();
 
         // Optional TOTP 2FA (staff): hold the login until the code is verified.
         if ($area === 'erp' && $user->two_factor_confirmed_at) {
@@ -60,6 +66,9 @@ class AuthController extends Controller
         $user->forceFill(['last_login_at' => now()])->saveQuietly();
 
         if ($area === 'erp') {
+            if ($user->tenant_id && ($slug = \App\Models\Tenant::whereKey($user->tenant_id)->value('slug'))) {
+                $request->session()->put('tenant_slug', $slug);
+            }
             ActivityLog::create(['user_id' => $user->id, 'action' => 'login', 'label' => $user->email, 'ip' => $request->ip()]);
         } else {
             ActivityLog::create(['client_id' => $user->id, 'tenant_id' => $user->tenant_id,
@@ -70,10 +79,36 @@ class AuthController extends Controller
         return redirect()->intended(route($cfg['home']));
     }
 
+    /**
+     * Staff sign-in across tenants (Sprint 21): a newly approved customer
+     * signs in on the main domain, where the resolved tenant is still the
+     * default one — so the lookup must not be tenant-scoped. When the same
+     * email exists in several tenants, the resolved tenant's account wins;
+     * with no match in the resolved tenant and several elsewhere, sign-in
+     * is refused (use your company subdomain) rather than guessing.
+     */
+    private function attemptStaffLogin(array $credentials, bool $remember): ?\App\Models\User
+    {
+        $candidates = \App\Models\User::withoutTenantScope()
+            ->where('email', $credentials['email'])
+            ->where('status', 'active')
+            ->get();
+        $contextTenantId = app(\App\Saas\TenantContext::class)->id();
+        $user = $candidates->firstWhere('tenant_id', $contextTenantId)
+            ?? ($candidates->count() === 1 ? $candidates->first() : null);
+
+        if (! $user || ! \Illuminate\Support\Facades\Hash::check($credentials['password'], $user->password)) {
+            return null;
+        }
+        Auth::guard('web')->login($user, $remember);
+
+        return $user;
+    }
+
     public function logout(Request $request, string $area): RedirectResponse
     {
         Auth::guard(self::AREAS[$area]['guard'])->logout();
-        $request->session()->forget(['auth_session_version_'.self::AREAS[$area]['guard'], 'impersonation']);
+        $request->session()->forget(['auth_session_version_'.self::AREAS[$area]['guard'], 'impersonation', 'tenant_slug']);
         $request->session()->regenerateToken();
 
         return redirect()->route("$area.login");

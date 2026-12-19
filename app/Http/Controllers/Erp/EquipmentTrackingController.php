@@ -21,7 +21,7 @@ class EquipmentTrackingController extends Controller
     private function guard(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('equipment-tracking') && ! $tenant->entitledTo('fleet')) {
+        if ($tenant && ! $tenant->entitledTo('equipment-tracking')) {
             abort(403, tr('تتبع المعدات غير مشمول في خطة الاشتراك', 'Equipment tracking is not included in your plan'));
         }
     }

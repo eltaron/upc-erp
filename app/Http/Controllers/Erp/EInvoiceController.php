@@ -19,7 +19,7 @@ class EInvoiceController extends Controller
     private function guard(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('e-invoicing') && ! $tenant->entitledTo('finance')) {
+        if ($tenant && ! $tenant->entitledTo('e-invoicing')) {
             abort(403, tr('الفوترة الإلكترونية غير مشمولة في خطة الاشتراك', 'E-invoicing is not included in your plan'));
         }
     }

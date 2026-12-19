@@ -70,6 +70,15 @@ class PageController extends Controller
         if (! $request->user()->canAccess($module)) {
             return response()->view('erp.forbidden', ['boot' => Boot::erp(), 'module' => $module], 403);
         }
+        // Sprint 22: the tenant's package must include the module too —
+        // a full-access role never opens modules outside the package.
+        // (ai-assistant keeps its dashboard role check above, but its
+        // entitlement is the ai-assistant module itself.)
+        $entitlementModule = $page === 'ai-assistant' ? 'ai-assistant' : $module;
+        $tenant = app(\App\Saas\TenantContext::class)->get();
+        if ($tenant && ! $tenant->entitledTo($entitlementModule)) {
+            return response()->view('erp.forbidden', ['boot' => Boot::erp(), 'module' => $entitlementModule], 403);
+        }
 
         return view($view, ['boot' => Boot::erp()]);
     }

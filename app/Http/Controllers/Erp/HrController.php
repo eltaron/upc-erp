@@ -22,7 +22,7 @@ class HrController extends Controller
             || $request->user()->canAccess('attendance')
             || $request->user()->canAccess('leaves'), 403);
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('employees') && ! $tenant->entitledTo('payroll')) {
+        if ($tenant && ! $tenant->entitledTo($module)) {
             abort(403, tr('هذه الوحدة غير مشمولة في خطة الاشتراك الحالية', 'This module is not included in your current plan'));
         }
     }

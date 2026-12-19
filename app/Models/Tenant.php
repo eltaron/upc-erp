@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Saas\SiteTheme;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -13,7 +14,8 @@ class Tenant extends Model
 
     protected function casts(): array
     {
-        return ['meta' => 'array', 'vat_rate' => 'decimal:2'];
+        return ['meta' => 'array', 'vat_rate' => 'decimal:2',
+            'specializations' => 'array', 'role_seats' => 'array', 'site_published' => 'boolean'];
     }
 
     /** Branding shown in ERP/portal/site boot data. */
@@ -28,7 +30,58 @@ class Tenant extends Model
             'vatRate' => (float) ($this->vat_rate ?? config('upc.vat_rate', 15)),
             'timezone' => $this->timezone ?: config('app.timezone'),
             'locale' => $this->locale ?: 'ar',
+            // Sprint 22: package identity shown on the tenant site / ERP.
+            'accountType' => $this->account_type,
+            'companyType' => $this->company_type,
+            'companyTypeLabel' => $this->companyTypeLabel(),
+            'specializations' => array_values((array) ($this->specializations ?? [])),
+            // Sprint 23: public site identity.
+            'theme' => $this->siteTheme(),
+            'siteUrl' => $this->siteUrl(),
+            'sitePublished' => $this->isSitePublished(),
         ];
+    }
+
+    /** Chosen public-site theme slug (default by account type). */
+    public function siteTheme(): string
+    {
+        return SiteTheme::normalize($this->theme, $this->account_type);
+    }
+
+    public function siteUrl(): string
+    {
+        return url('/site/'.$this->slug);
+    }
+
+    /** Public pages are live only when published and not suspended. */
+    public function isSitePublished(): bool
+    {
+        return ! $this->isSuspended() && ($this->site_published ?? true);
+    }
+
+    /** The tenant's public profile (slug match preferred). */
+    public function publicProfile(): ?Profile
+    {
+        return Profile::withoutTenantScope()
+            ->where('tenant_id', $this->id)->where('published', true)
+            ->orderByRaw('CASE WHEN slug = ? THEN 0 ELSE 1 END', [$this->slug])
+            ->orderBy('id')->first();
+    }
+
+    public function isEngineerAccount(): bool
+    {
+        return $this->account_type === 'engineer';
+    }
+
+    /** Localized company-type label (null for engineer accounts / unset). */
+    public function companyTypeLabel(): ?string
+    {
+        if (! $this->company_type) {
+            return null;
+        }
+        $label = SignupRequest::COMPANY_TYPES[$this->company_type] ?? null;
+
+        return $label ? tr($label['ar'], $label['en']) : $this->company_type;
     }
 
     public function billingInvoices(): HasMany

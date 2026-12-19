@@ -112,7 +112,8 @@ class ErpTest extends TestCase
 
         $this->assertSame('+966 50 111 2222', Setting::read('contact.phone'));
         $this->assertSame('عنوان *جديد*', Setting::read('hero.title.ar'));
-        $this->get('/')->assertSee('+966 50 111 2222', false);   // footer/boot data of the live site
+        // Sprint 21: `/` is the SaaS landing; company boot data is on /company.
+        $this->get('/company')->assertSee('+966 50 111 2222', false);   // footer/boot data of the live site
 
         $this->api('PUT', '/erp/api/company/value', ['value' => ['vatRate' => 15]])->assertForbidden();   // company = System settings module
     }

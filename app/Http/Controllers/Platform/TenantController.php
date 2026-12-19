@@ -5,9 +5,12 @@ namespace App\Http\Controllers\Platform;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\Plan;
+use App\Models\SignupRequest;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Saas\CompanyProfile;
 use App\Saas\ProvisionTenantService;
+use App\Saas\SeatService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -18,11 +21,32 @@ class TenantController extends Controller
     public function index(Request $request): View
     {
         $tenants = Tenant::query()
-            ->with('subscription.plan')
+            ->with('subscription.plan.prices')
             ->when($request->filled('q'), fn ($q) => $q->where(fn ($w) => $w
                 ->where('name', 'like', '%'.$request->q.'%')
                 ->orWhere('slug', 'like', '%'.$request->q.'%')))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            // Sprint 24 filters: account type (incl. legacy = no package
+            // type), market (column, or currency-inferred for old rows),
+            // and current package (latest subscription's plan).
+            ->when($request->filled('account_type'), function ($q) use ($request) {
+                $request->account_type === 'legacy'
+                    ? $q->where(fn ($w) => $w->whereNull('account_type')
+                        ->orWhereNotIn('account_type', Plan::ACCOUNT_TYPES))
+                    : $q->where('account_type', $request->account_type);
+            })
+            ->when($request->filled('market'), function ($q) use ($request) {
+                $currency = config('saas.markets.'.strtoupper($request->market).'.currency');
+                $q->where(fn ($w) => $w->where('market', strtoupper($request->market))
+                    ->orWhere(fn ($legacy) => $legacy->whereNull('market')
+                        ->when($currency, fn ($c) => $c->where('currency', $currency))));
+            })
+            ->when($request->filled('plan_id'), fn ($q) => $q->whereIn('id',
+                \App\Models\Subscription::query()
+                    ->select('tenant_id')
+                    ->where('plan_id', $request->plan_id)
+                    ->whereIn('id', \App\Models\Subscription::query()
+                        ->selectRaw('MAX(id)')->groupBy('tenant_id'))))
             ->latest()
             ->paginate(15)
             ->withQueryString();
@@ -30,7 +54,22 @@ class TenantController extends Controller
         $userCounts = User::withoutTenantScope()->selectRaw('tenant_id, COUNT(*) as c')
             ->groupBy('tenant_id')->pluck('c', 'tenant_id');
 
-        return view('platform.tenants.index', compact('tenants', 'userCounts'));
+        // Per-row seats usage + MRR contribution (page-sized, 15 rows).
+        $seatsByTenant = [];
+        $mrrByTenant = [];
+        foreach ($tenants as $tenant) {
+            $seatsByTenant[$tenant->id] = SeatService::summary($tenant);
+            $mrrByTenant[$tenant->id] = \App\Saas\PlatformInsights::mrrFor($tenant->subscription);
+        }
+
+        return view('platform.tenants.index', [
+            'tenants' => $tenants,
+            'userCounts' => $userCounts,
+            'seatsByTenant' => $seatsByTenant,
+            'mrrByTenant' => $mrrByTenant,
+            'plans' => Plan::orderBy('sort')->orderBy('id')->get(),
+            'markets' => config('saas.markets', []),
+        ]);
     }
 
     public function create(): View
@@ -67,7 +106,7 @@ class TenantController extends Controller
 
     public function show(Tenant $tenant): View
     {
-        $tenant->load(['subscription.plan', 'subscriptions.plan']);
+        $tenant->load(['subscription.plan.prices', 'subscriptions.plan']);
 
         return view('platform.tenants.show', [
             'tenant' => $tenant,
@@ -76,8 +115,17 @@ class TenantController extends Controller
             'users' => User::withoutTenantScope()->with('role')->where('tenant_id', $tenant->id)->orderBy('name')->get(),
             'plans' => Plan::where('is_active', true)->orderBy('sort')->get(),
             'usage' => \App\Saas\QuotaService::summary($tenant),
+            'seats' => SeatService::summary($tenant),
+            'companyTypes' => SignupRequest::COMPANY_TYPES,
+            'specializationPresets' => SignupRequest::SPECIALIZATIONS,
             'numbering' => \App\Saas\DocumentNumbering::allFor($tenant),
             'billingInvoices' => \App\Models\BillingInvoice::where('tenant_id', $tenant->id)->latest()->take(10)->get(),
+            // Sprint 24 detail aggregates: public site/profile/theme,
+            // billing totals, MRR contribution.
+            'profile' => $tenant->publicProfile(),
+            'themeLabel' => \App\Saas\SiteTheme::label($tenant->siteTheme()),
+            'billingTotals' => \App\Saas\PlatformInsights::tenantBillingTotals($tenant),
+            'mrr' => \App\Saas\PlatformInsights::mrrFor($tenant->subscription),
         ]);
     }
 
@@ -106,6 +154,26 @@ class TenantController extends Controller
 
         return redirect()->route('platform.tenants.show', $tenant)
             ->with('success', tr('تم تحديث الشركة.', 'Tenant updated.'));
+    }
+
+    /** Platform admin adjusts any tenant's role-seat allocation. */
+    public function updateSeats(Request $request, Tenant $tenant): RedirectResponse
+    {
+        // Platform may allocate above the plan user limit (e.g. ahead of
+        // an upgrade); the plan quota still gates actual user creation.
+        $seats = SeatService::validateAllocation(
+            $tenant, CompanyProfile::validatedSeats($request), enforcePlanLimit: false);
+        $tenant->update(['role_seats' => $seats]);
+
+        return back()->with('success', tr('تم تحديث مقاعد الأدوار.', 'Role seats updated.'));
+    }
+
+    /** Platform admin edits any tenant's company type + specializations. */
+    public function updateCompanyProfile(Request $request, Tenant $tenant): RedirectResponse
+    {
+        $tenant->update(CompanyProfile::validated($request, $tenant));
+
+        return back()->with('success', tr('تم تحديث نوع الشركة والتخصصات.', 'Company type and specializations updated.'));
     }
 
     public function suspend(Tenant $tenant): RedirectResponse

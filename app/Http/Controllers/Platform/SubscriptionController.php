@@ -49,7 +49,8 @@ class SubscriptionController extends Controller
         if ((int) $data['plan_id'] !== (int) $subscription->plan_id) {
             $subscription->update(['status' => 'cancelled']);
             Subscription::create(['tenant_id' => $subscription->tenant_id] + $data);
-            $message = tr('تم تغيير الخطة مع حفظ سجل الاشتراك السابق.', 'Plan changed; previous subscription kept in history.');
+            $this->syncTenantPackage($subscription->tenant, Plan::findOrFail($data['plan_id']));
+            $message = tr('تم تغيير الباقة وتحديث الصلاحيات مع حفظ سجل الاشتراك السابق.', 'Package changed and entitlements updated; previous subscription kept in history.');
         } else {
             $subscription->update($data);
             $message = tr('تم تحديث الاشتراك.', 'Subscription updated.');
@@ -61,9 +62,31 @@ class SubscriptionController extends Controller
     /** Assign a subscription to a tenant that has none (from tenant detail). */
     public function storeForTenant(Request $request, Tenant $tenant): RedirectResponse
     {
-        Subscription::create(['tenant_id' => $tenant->id] + $this->validated($request));
+        $data = $this->validated($request);
+        Subscription::create(['tenant_id' => $tenant->id] + $data);
+        $this->syncTenantPackage($tenant, Plan::findOrFail($data['plan_id']));
 
         return back()->with('success', tr('تم إسناد الاشتراك.', 'Subscription assigned.'));
+    }
+
+    /**
+     * Sprint 22 package change: moving a tenant between account-type
+     * plans updates its account type (and therefore module entitlements
+     * via the new plan, seat rules and company-field visibility).
+     * Engineer packages force the single admin seat; moving away from
+     * engineer keeps the existing allocation for the admin to expand.
+     */
+    private function syncTenantPackage(Tenant $tenant, Plan $plan): void
+    {
+        if (! $plan->account_type) {
+            return; // legacy tier: account type untouched
+        }
+        $attributes = ['account_type' => $plan->account_type];
+        if ($plan->account_type === 'engineer') {
+            $attributes['role_seats'] = \App\Saas\SeatService::normalize(['admin' => 1]);
+            $attributes['company_type'] = null;
+        }
+        $tenant->update($attributes);
     }
 
     private function validated(Request $request): array

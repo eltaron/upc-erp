@@ -37,8 +37,13 @@ class TenancyTest extends TestCase
     public function test_seeded_data_belongs_to_tenant_one_with_plans(): void
     {
         $tenant = Tenant::where('slug', 'upc')->firstOrFail();
-        $this->assertSame('enterprise', $tenant->plan()?->slug);
-        $this->assertSame(3, Plan::count());
+        // Sprint 25: UPC is a complete "combined" account (contracting +
+        // real estate), same tier as the legacy enterprise plan.
+        $this->assertSame('combined', $tenant->plan()?->slug);
+        $this->assertSame('combined', $tenant->account_type);
+        // 3 legacy tiers (basic/pro/enterprise) + 4 Sprint 21 account packages
+        $this->assertSame(7, Plan::count());
+        $this->assertSame(4, Plan::accountPackages()->count());
         $this->assertTrue($this->staff()->isPlatformAdmin());
         $this->assertDatabaseMissing('invoices', ['tenant_id' => null]);
         $this->assertDatabaseMissing('users', ['tenant_id' => null]);

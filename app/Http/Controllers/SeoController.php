@@ -62,13 +62,25 @@ class SeoController extends Controller
 
     public function sitemap(): Response
     {
-        $urls = collect(['site.home' => 1.0, 'site.about' => .8, 'site.services' => .9, 'site.mep' => .9, 'site.projects' => .9, 'site.credentials' => .7, 'site.clients' => .6, 'site.contact' => .7])
+        $urls = collect(['site.home' => 1.0, 'saas.packages.index' => .9, 'saas.signup' => .8, 'site.company' => .8, 'site.about' => .8, 'site.services' => .9, 'site.mep' => .9, 'site.projects' => .9, 'site.credentials' => .7, 'site.clients' => .6, 'site.contact' => .7])
             ->map(fn ($priority, $route) => ['loc' => route($route), 'priority' => $priority, 'lastmod' => null]);
 
         PortfolioProject::published()->get(['slug', 'updated_at'])->each(function ($p) use ($urls) {
             $urls->push(['loc' => route('site.project', $p->slug), 'priority' => .6, 'lastmod' => $p->updated_at?->toAtomString()]);
         });
         $urls->push(['loc' => route('profiles.nour'), 'priority' => .5, 'lastmod' => null]);
+        // Sprint 21: the four account package pages
+        if (\Illuminate\Support\Facades\Schema::hasTable('plans')) {
+            \App\Models\Plan::accountPackages()->get()->each(fn ($plan) => $urls->push(
+                ['loc' => route('saas.packages.show', $plan->slug), 'priority' => .8, 'lastmod' => $plan->updated_at?->toAtomString()]));
+        }
+
+        // Sprint 23: published tenant public sites
+        if (\Illuminate\Support\Facades\Schema::hasColumn('tenants', 'site_published')) {
+            \App\Models\Tenant::where('status', '!=', 'suspended')->where('site_published', true)
+                ->get(['slug', 'updated_at'])->each(fn ($t) => $urls->push(
+                    ['loc' => route('site.tenant', $t->slug), 'priority' => .6, 'lastmod' => $t->updated_at?->toAtomString()]));
+        }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'."\n";
         foreach ($urls as $u) {

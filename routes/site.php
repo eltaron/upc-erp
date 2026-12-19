@@ -1,13 +1,28 @@
 <?php
 
 use App\Http\Controllers\Site\InquiryController;
+use App\Http\Controllers\Site\SaasController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\UnitBookingController;
 use Illuminate\Support\Facades\Route;
 
+/*
+| Sprint 21: `/` is the UPC-SaaS product landing page. The UPC company
+| website stays fully reachable (/company = its old home, plus
+| /about, /services, /projects, /eng-nour, /profile/upc …).
+*/
+Route::controller(SaasController::class)->group(function () {
+    Route::get('/', 'landing')->name('site.home');
+    Route::get('/saas/packages', 'packages')->name('saas.packages.index');
+    Route::get('/saas/packages/{slug}', 'package')->name('saas.packages.show');
+    Route::get('/saas/signup', 'signupForm')->name('saas.signup');
+    Route::post('/saas/signup', 'signupStore')->middleware('throttle:10,1')->name('saas.signup.store');
+    Route::get('/saas/signup/success', 'signupSuccess')->name('saas.signup.success');
+});
+
 /* Public website — names: site.* (matching config('upc.site_nav')) */
 Route::name('site.')->controller(PageController::class)->group(function () {
-    Route::get('/', 'show')->name('home');
+    Route::get('/company', 'show')->defaults('page', 'home')->name('company');
     foreach (['about', 'services', 'mep', 'projects', 'credentials', 'clients', 'contact'] as $page) {
         Route::get("/$page", 'show')->defaults('page', $page)->name($page);
     }
@@ -27,6 +42,10 @@ Route::controller(UnitBookingController::class)->group(function () {
     Route::get('/units/{unit}', 'show')->name('site.units.show');
     Route::post('/units/{unit}/reserve', 'reserve')->middleware('throttle:10,1')->name('site.units.reserve');
 });
+
+// Sprint 23: public website for every tenant account
+Route::get('/site/{slug}', [\App\Http\Controllers\Site\TenantSiteController::class, 'show'])
+    ->where('slug', '[a-z0-9\-]+')->name('site.tenant');
 
 // Sprint 19: public profiles/CV + service packages
 Route::controller(\App\Http\Controllers\Site\ProfileController::class)->group(function () {

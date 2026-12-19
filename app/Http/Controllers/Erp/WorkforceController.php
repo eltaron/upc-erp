@@ -31,11 +31,11 @@ use Illuminate\Validation\ValidationException;
  */
 class WorkforceController extends Controller
 {
-    /** Plan gate: workforce is a Pro module (legacy HR modules also pass). */
+    /** Plan gate (Sprint 22 strict): workforce is a contracting/combined module; plain HR (employees) does not open it. */
     private function guardPlan(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('workforce') && ! $tenant->entitledTo('employees')) {
+        if ($tenant && ! $tenant->entitledTo('workforce')) {
             abort(403, tr('وحدة القوى العاملة غير مشمولة في خطة الاشتراك الحالية', 'The workforce module is not included in your current plan'));
         }
     }

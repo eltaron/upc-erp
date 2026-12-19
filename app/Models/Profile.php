@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasMeta;
+use App\Saas\SiteTheme;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -22,6 +23,12 @@ class Profile extends Model
             'published' => 'boolean'];
     }
 
+    /** Owning tenant (company type / specializations for public display). */
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class);
+    }
+
     public function employee(): BelongsTo
     {
         return $this->belongsTo(Employee::class);
@@ -35,5 +42,14 @@ class Profile extends Model
     public function publicUrl(): string
     {
         return url('/profile/'.$this->slug);
+    }
+
+    /** Theme for the public profile page (own → tenant → type default). */
+    public function siteTheme(): string
+    {
+        return SiteTheme::normalize(
+            $this->theme ?: $this->tenant?->theme,
+            $this->type === 'engineer' ? 'engineer' : $this->tenant?->account_type,
+        );
     }
 }

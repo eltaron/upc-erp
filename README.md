@@ -6,14 +6,18 @@ application. Each customer company (tenant) gets its own public website,
 client portal, ERP/CRM/CMS workspace, workforce app and online sales
 channels — with strict tenant isolation on every record.
 
-UPC itself is tenant #1 (`upc`, Enterprise plan) and runs its own
-projects, clients and workforce inside the product.
+UPC itself is tenant #1 (`upc`, **Combined** account — contracting +
+real estate, since it runs both) with a complete public site
+(`/site/upc`, `/profile/upc`); Eng. Nour El-Den Ghanem Yousef is a
+complete **Engineer** account (`eng-nour`, `/site/eng-nour`,
+`/profile/eng-nour`, CV) seeded locally from his existing profile data.
 
 ## Areas
 
 | Area | URL | Who |
 |---|---|---|
-| Public website (per tenant) | `/`, `/about`, `/services`, `/projects`, `/units`, `/packages`, `/profile/{slug}` | Visitors / buyers |
+| UPC-SaaS product site | `/` (landing), `/saas/packages`, `/saas/packages/{slug}`, `/saas/signup` | Prospects |
+| Public website (per tenant) | `/company`, `/about`, `/services`, `/projects`, `/units`, `/packages`, `/profile/{slug}` | Visitors / buyers |
 | Client portal | `/portal/…` | Clients & unit owners (guard `client`) |
 | ERP + CRM + CMS | `/erp/…` | Company staff (guard `web`, role modules) |
 | Platform Admin | `/platform/…` | SaaS operator (`is_platform_admin`) |
@@ -43,9 +47,12 @@ php artisan storage:link
 php artisan serve --port=8010
 ```
 
-Open http://127.0.0.1:8010 (website), `/erp` (ERP), `/portal` (portal),
-`/platform` (SaaS admin), `/units` (online booking), `/packages`
-(service packages), `/profile/upc` (company profile).
+Open http://127.0.0.1:8010 (UPC-SaaS landing), `/saas/packages`
+(account packages), `/saas/signup` (signup request, approved in
+`/platform/signup-requests`), `/company` (UPC company website), `/erp`
+(ERP), `/portal` (portal), `/platform` (SaaS admin), `/units` (online
+booking), `/packages` (service packages), `/profile/upc` (company
+profile).
 
 **Seed data:** local/staging seeding loads the company/demo dataset
 (the client's starting data) plus SaaS plans and tenant #1. Production
@@ -64,6 +71,15 @@ Production (MySQL): see `.env.production.example` and `DEPLOY.md`.
   (`App\Models\Concerns\BelongsToTenant`). Resolution order: subdomain
   of `SAAS_BASE_DOMAIN` → `X-Tenant-Slug` header → session →
   `SAAS_DEFAULT_TENANT` (see `config/saas.php`).
+- **Account packages (Sprint 21):** the sellable catalog is four account
+  types — Engineer (حساب مهندس), Contracting company (شركة مقاولات),
+  Real-estate company (شركة عقارات), Combined (مقاولات وعقارات معاً) —
+  shown on the UPC-SaaS landing (`/`) and `/saas/packages`. Public signup
+  (`/saas/signup`) creates a pending request; platform approval
+  (`/platform/signup-requests`) provisions the tenant + subscription +
+  admin (signs in with the signup password) + public profile
+  (`/profile/{slug}`). Legacy Basic / Pro / Enterprise tiers remain for
+  existing tenants.
 - **Plans & entitlements:** Basic / Pro / Enterprise with dual-market
   pricing (before VAT): Saudi Arabia SAR 199/499/999 monthly, Egypt
   EGP 1,499/2,999/5,999 monthly. Regional prices live in `plan_prices`
@@ -73,9 +89,17 @@ Production (MySQL): see `.env.production.example` and `DEPLOY.md`.
   falls back to the default market, then the legacy plan price. Module
   entitlements and quotas (users, clients, projects, units, storage)
   are enforced server-side.
-- **Platform Admin** (`/platform`): tenants (provision, suspend,
-  trial extension), plans, subscriptions with history, cross-tenant
-  users, MRR dashboard, billing operations.
+- **Platform Admin** (`/platform`): control center — dashboard
+  aggregates, signup-request queue (approve/reject), tenants with
+  account-type/market/plan filters, plans, subscriptions, billing,
+  cross-tenant users, and revenue/growth reports (`/platform/reports`).
+- **Public sites & themes (Sprint 23):** every account gets
+  `/site/{slug}` + `/profile/{slug}` (+ `/cv` for engineers) in one of
+  three themes (`upc`, `eng-nour`, `modern`), controlled by the account
+  admin from `/erp/site-panel` (theme, colors, logo, contact, socials,
+  services/packages, publish toggle). Suspended/unpublished → 404.
+  Role seats chosen at signup are enforced per role; package modules
+  and quotas are enforced server-side (Sprint 22).
 - **Provisioning:**
   `php artisan saas:provision-tenant "Acme Contracting" acme --admin-email=owner@acme.example --plan=pro --market=EG`
 - **Subscription billing:** invoices/payments, trial conversion,

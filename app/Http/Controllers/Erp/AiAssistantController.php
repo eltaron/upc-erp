@@ -15,7 +15,7 @@ class AiAssistantController extends Controller
     private function guard(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('ai-assistant') && ! $tenant->entitledTo('dashboard')) {
+        if ($tenant && ! $tenant->entitledTo('ai-assistant')) {
             abort(403, tr('المساعد الذكي غير مشمول في خطة الاشتراك', 'AI assistant is not included in your plan'));
         }
     }

@@ -52,5 +52,11 @@ class DatabaseSeeder extends Seeder
         if ($demo) {
             $this->call(WorkforceSeeder::class);
         }
+
+        // Sprint 25: Eng. Nour complete engineer account (demo password,
+        // local/staging only — same gating as the other demo accounts)
+        if ($demo) {
+            $this->call(EngNourSeeder::class);
+        }
     }
 }

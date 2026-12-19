@@ -21,7 +21,7 @@ class OcrController extends Controller
     private function guard(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('ocr') && ! $tenant->entitledTo('finance')) {
+        if ($tenant && ! $tenant->entitledTo('ocr')) {
             abort(403, tr('وحدة OCR غير مشمولة في خطة الاشتراك', 'OCR is not included in your plan'));
         }
     }

@@ -15,7 +15,7 @@ class SignatureController extends Controller
     private function guard(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('e-signature') && ! $tenant->entitledTo('contracts')) {
+        if ($tenant && ! $tenant->entitledTo('e-signature')) {
             abort(403, tr('التوقيع الإلكتروني غير مشمول في خطة الاشتراك', 'E-signature is not included in your plan'));
         }
     }

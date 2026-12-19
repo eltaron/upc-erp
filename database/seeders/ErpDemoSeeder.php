@@ -34,6 +34,9 @@ use Database\Seeders\Concerns\ReadsSeedData;
 use Illuminate\Database\Seeder;
 
 /**
+ * Sprint 25: idempotent — natural-key updateOrCreate throughout, so
+ * re-running db:seed never duplicates or crashes.
+ *
  * DEMO operational data (clients from the brochure track record; amounts,
  * employees and documents are illustrative). Run only in local/staging.
  */
@@ -88,13 +91,13 @@ class ErpDemoSeeder extends Seeder
             Payment::updateOrCreate(['number' => $r['number']], ['invoice_id' => $this->idOf('invoice', $r['invoiceId']), 'client_id' => $c($r['clientId']), 'amount' => $r['amount'], 'method' => $r['method'], 'date' => $r['date']]);
         }
         foreach ($d['expenses'] as $r) {
-            Expense::create(['date' => $r['date'], 'category' => $r['category'], 'description' => $r['desc'], 'amount' => $r['amount'], 'project_id' => $p($r['jobId']), 'status' => $r['status']]);
+            Expense::updateOrCreate(['date' => $r['date'].' 00:00:00', 'description' => $r['desc']], ['category' => $r['category'], 'amount' => $r['amount'], 'project_id' => $p($r['jobId']), 'status' => $r['status']]);
         }
         foreach ($d['contracts'] as $r) {
             Contract::updateOrCreate(['number' => $r['number']], ['title' => $r['title'], 'client_id' => $c($r['clientId']), 'project_id' => $p($r['jobId']), 'value' => $r['value'], 'retention_percent' => $r['retention'], 'start_date' => $r['start'], 'end_date' => $r['end'], 'status' => $r['status']]);
         }
         foreach ($d['documents'] as $r) {
-            Document::create(['title' => $r['title'], 'category' => $r['category'], 'project_id' => $p($r['jobId']), 'client_id' => $c($r['clientId']), 'shared' => $r['shared'], 'path' => $r['file'] ?: null, 'size' => $r['size'], 'date' => $r['date']]);
+            Document::updateOrCreate(['title' => $r['title']], ['category' => $r['category'], 'project_id' => $p($r['jobId']), 'client_id' => $c($r['clientId']), 'shared' => $r['shared'], 'path' => $r['file'] ?: null, 'size' => $r['size'], 'date' => $r['date']]);
         }
         foreach ($d['clientRequests'] as $r) {
             $req = ClientRequest::updateOrCreate(['number' => $r['number']], ['client_id' => $c($r['clientId']), 'project_id' => $p($r['jobId']), 'type' => $r['type'], 'subject' => $r['subject'], 'body' => $r['body'], 'priority' => $r['priority'], 'status' => $r['status'], 'created_at' => $r['date']]);
@@ -110,21 +113,27 @@ class ErpDemoSeeder extends Seeder
             $this->remember('employee', $r['id'], $e->id);
         }
         foreach ($d['attendance'] as $r) {
-            Attendance::updateOrCreate(['employee_id' => $this->idOf('employee', $r['employeeId']), 'date' => $r['date']], ['check_in' => $r['checkIn'] ?: null, 'check_out' => $r['checkOut'] ?: null, 'status' => $r['status'], 'project_id' => $p($r['site'])]);
+            // whereDate: the date cast stores 'Y-m-d 00:00:00', so a plain
+            // updateOrCreate lookup by 'Y-m-d' would miss and duplicate.
+            $attendance = Attendance::where('employee_id', $this->idOf('employee', $r['employeeId']))
+                ->whereDate('date', $r['date'])->first() ?? new Attendance;
+            $attendance->fill(['employee_id' => $this->idOf('employee', $r['employeeId']), 'date' => $r['date'],
+                'check_in' => $r['checkIn'] ?: null, 'check_out' => $r['checkOut'] ?: null,
+                'status' => $r['status'], 'project_id' => $p($r['site'])])->save();
         }
         foreach ($d['leaves'] as $r) {
-            LeaveRequest::create(['employee_id' => $this->idOf('employee', $r['employeeId']), 'type' => $r['type'], 'from_date' => $r['from'], 'to_date' => $r['to'], 'days' => $r['days'], 'status' => $r['status'], 'reason' => $r['reason']]);
+            LeaveRequest::updateOrCreate(['employee_id' => $this->idOf('employee', $r['employeeId']), 'from_date' => $r['from'].' 00:00:00', 'to_date' => $r['to'].' 00:00:00'], ['type' => $r['type'], 'days' => $r['days'], 'status' => $r['status'], 'reason' => $r['reason']]);
         }
         foreach ($d['payroll'] as $r) {
             PayrollRun::updateOrCreate(['month' => $r['month']], ['gross' => $r['gross'], 'deductions' => $r['deductions'], 'net' => $r['gross'] - $r['deductions'], 'status' => $r['status']]);
         }
         foreach ($d['timesheets'] as $r) {
-            Timesheet::create(['employee_id' => $this->idOf('employee', $r['employeeId']), 'week_start' => $r['week'], 'project_id' => $p($r['jobId']), 'hours' => $r['hours'], 'overtime' => $r['overtime'], 'status' => $r['status']]);
+            Timesheet::updateOrCreate(['employee_id' => $this->idOf('employee', $r['employeeId']), 'week_start' => $r['week'].' 00:00:00'], [ 'project_id' => $p($r['jobId']), 'hours' => $r['hours'], 'overtime' => $r['overtime'], 'status' => $r['status']]);
         }
 
         // Procurement & stock
         foreach ($d['suppliers'] as $r) {
-            $s = Supplier::create(['name' => $r['name'], 'category' => $r['category'], 'contact_person' => $r['contact'], 'phone' => $r['phone'], 'email' => $r['email'] ?: null, 'rating' => $r['rating'], 'status' => $r['status']]);
+            $s = Supplier::updateOrCreate(['name' => $r['name']], ['category' => $r['category'], 'contact_person' => $r['contact'], 'phone' => $r['phone'], 'email' => $r['email'] ?: null, 'rating' => $r['rating'], 'status' => $r['status']]);
             $this->remember('supplier', $r['id'], $s->id);
         }
         foreach ($d['purchaseOrders'] as $r) {
@@ -136,44 +145,44 @@ class ErpDemoSeeder extends Seeder
 
         // Site operations
         foreach ($d['tasks'] as $r) {
-            Task::create(['title' => $r['title'], 'project_id' => $p($r['jobId']), 'assignee_id' => $u($r['assignee']), 'due_date' => $r['due'], 'priority' => $r['priority'], 'status' => $r['status']]);
+            Task::updateOrCreate(['title' => $r['title']], ['project_id' => $p($r['jobId']), 'assignee_id' => $u($r['assignee']), 'due_date' => $r['due'], 'priority' => $r['priority'], 'status' => $r['status']]);
         }
         foreach ($d['dailyReports'] as $r) {
-            DailyReport::create(['date' => $r['date'], 'project_id' => $p($r['jobId']), 'engineer_id' => $u($r['engineer']), 'manpower' => $r['manpower'], 'weather' => $r['weather'], 'work' => $r['work'], 'issues' => $r['issues'], 'progress' => $r['progress']]);
+            DailyReport::updateOrCreate(['date' => $r['date'].' 00:00:00', 'project_id' => $p($r['jobId'])], [ 'engineer_id' => $u($r['engineer']), 'manpower' => $r['manpower'], 'weather' => $r['weather'], 'work' => $r['work'], 'issues' => $r['issues'], 'progress' => $r['progress']]);
         }
         foreach ($d['rfis'] as $r) {
-            Rfi::create(['number' => $r['number'], 'project_id' => $p($r['jobId']), 'subject' => $r['subject'], 'addressed_to' => $r['to'], 'date' => $r['date'], 'due_date' => $r['due'], 'status' => $r['status']]);
+            Rfi::updateOrCreate(['number' => $r['number']], ['project_id' => $p($r['jobId']), 'subject' => $r['subject'], 'addressed_to' => $r['to'], 'date' => $r['date'], 'due_date' => $r['due'], 'status' => $r['status']]);
         }
         foreach ($d['submittals'] as $r) {
-            Submittal::create(['number' => $r['number'], 'project_id' => $p($r['jobId']), 'title' => $r['title'], 'revision' => $r['rev'], 'date' => $r['date'], 'status' => $r['status']]);
+            Submittal::updateOrCreate(['number' => $r['number']], ['project_id' => $p($r['jobId']), 'title' => $r['title'], 'revision' => $r['rev'], 'date' => $r['date'], 'status' => $r['status']]);
         }
         foreach ($d['drawings'] as $r) {
-            Drawing::create(['number' => $r['number'], 'project_id' => $p($r['jobId']), 'title' => $r['title'], 'revision' => $r['rev'], 'discipline' => $r['discipline'], 'status' => $r['status'], 'path' => $r['file'] ?: null]);
+            Drawing::updateOrCreate(['number' => $r['number']], ['project_id' => $p($r['jobId']), 'title' => $r['title'], 'revision' => $r['rev'], 'discipline' => $r['discipline'], 'status' => $r['status'], 'path' => $r['file'] ?: null]);
         }
         foreach ($d['qaqc'] as $r) {
-            QualityRecord::create(['number' => $r['number'], 'project_id' => $p($r['jobId']), 'type' => $r['type'], 'title' => $r['title'], 'date' => $r['date'], 'result' => $r['result'], 'inspector_id' => $u($r['inspector'])]);
+            QualityRecord::updateOrCreate(['number' => $r['number']], ['project_id' => $p($r['jobId']), 'type' => $r['type'], 'title' => $r['title'], 'date' => $r['date'], 'result' => $r['result'], 'inspector_id' => $u($r['inspector'])]);
         }
         foreach ($d['safety'] as $r) {
-            SafetyRecord::create(['number' => $r['number'], 'project_id' => $p($r['jobId']), 'type' => $r['type'], 'title' => $r['title'], 'date' => $r['date'], 'severity' => $r['severity'], 'status' => $r['status']]);
+            SafetyRecord::updateOrCreate(['number' => $r['number']], ['project_id' => $p($r['jobId']), 'type' => $r['type'], 'title' => $r['title'], 'date' => $r['date'], 'severity' => $r['severity'], 'status' => $r['status']]);
         }
         foreach ($d['meetings'] as $r) {
-            Meeting::create(['title' => $r['title'], 'project_id' => $p($r['jobId']), 'date' => $r['date'], 'time' => $r['time'], 'place' => $r['place'], 'attendees' => $r['attendees'], 'status' => $r['status']]);
+            Meeting::updateOrCreate(['title' => $r['title'], 'date' => $r['date'].' 00:00:00'], ['project_id' => $p($r['jobId']), 'time' => $r['time'], 'place' => $r['place'], 'attendees' => $r['attendees'], 'status' => $r['status']]);
         }
 
         // CRM pipeline (contacts / leads come from CrmSeeder)
         foreach ($d['deals'] as $r) {
-            $deal = Deal::create(['title' => $r['title'], 'company' => $r['company'], 'value' => $r['value'], 'stage' => $r['stage'], 'probability' => $r['probability'], 'owner_id' => $u($r['owner']), 'close_date' => $r['close'], 'source' => $r['source']]);
+            $deal = Deal::updateOrCreate(['title' => $r['title']], ['company' => $r['company'], 'value' => $r['value'], 'stage' => $r['stage'], 'probability' => $r['probability'], 'owner_id' => $u($r['owner']), 'close_date' => $r['close'], 'source' => $r['source']]);
             $this->remember('deal', $r['id'], $deal->id);
         }
         foreach ($d['activities'] as $r) {
-            Activity::create(['type' => $r['type'], 'subject' => $r['subject'], 'deal_id' => $this->idOf('deal', $r['related']), 'owner_id' => $u($r['owner']), 'date' => $r['date'], 'done' => $r['done']]);
+            Activity::updateOrCreate(['subject' => $r['subject']], ['type' => $r['type'], 'deal_id' => $this->idOf('deal', $r['related']), 'owner_id' => $u($r['owner']), 'date' => $r['date'], 'done' => $r['done']]);
         }
         foreach ($d['quotations'] as $r) {
             Quotation::updateOrCreate(['number' => $r['number']], ['client_name' => $r['client'], 'subject' => $r['subject'], 'amount' => $r['amount'], 'date' => $r['date'], 'valid_until' => $r['validUntil'], 'status' => $r['status']]);
         }
 
         foreach ($d['notifications'] as $r) {
-            AppNotification::create(['icon' => $r['icon'], 'title' => $r['title'], 'link' => $r['link'], 'role_slug' => $r['to'] ?: null, 'read_at' => $r['read'] ? now() : null, 'created_at' => $r['date']]);
+            AppNotification::updateOrCreate(['link' => $r['link'], 'role_slug' => $r['to'] ?: null], ['icon' => $r['icon'], 'title' => $r['title'], 'read_at' => $r['read'] ? now() : null, 'created_at' => $r['date']]);
         }
     }
 }
