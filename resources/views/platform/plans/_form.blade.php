@@ -5,6 +5,9 @@
   <div class="col-md-6"><label class="fl">Slug *</label><input class="fc" name="slug" dir="ltr" value="{{ old('slug', $plan->slug) }}" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" required></div>
   <div class="col-md-3"><label class="fl">{{ tr('السعر الشهري', 'Monthly price') }} *</label><input class="fc" type="number" step="0.01" min="0" name="price_monthly" value="{{ old('price_monthly', $plan->price_monthly) }}" required></div>
   <div class="col-md-3"><label class="fl">{{ tr('العملة', 'Currency') }} *</label><input class="fc" name="currency" dir="ltr" maxlength="3" value="{{ old('currency', $plan->currency ?? 'SAR') }}" required></div>
+  @foreach (config('saas.markets', []) as $marketCode => $marketConfig)
+  <div class="col-md-3"><label class="fl">{{ tr('السعر الشهري', 'Monthly price') }} — {{ tr($marketConfig['name_ar'], $marketConfig['name']) }} ({{ $marketConfig['currency'] }})</label><input class="fc" type="number" step="0.01" min="0" name="prices[{{ $marketCode }}]" value="{{ old('prices.'.$marketCode, $plan->exists ? $plan->priceFor($marketCode)?->price_monthly : '') }}" placeholder="{{ tr('فارغ = سعر افتراضي', 'Blank = fallback') }}"></div>
+  @endforeach
   <div class="col-md-3"><label class="fl">{{ tr('أيام التجربة', 'Trial days') }} *</label><input class="fc" type="number" min="0" max="365" name="trial_days" value="{{ old('trial_days', $plan->trial_days ?? 14) }}" required></div>
   <div class="col-md-3"><label class="fl">{{ tr('الترتيب', 'Sort') }}</label><input class="fc" type="number" min="0" name="sort" value="{{ old('sort', $plan->sort ?? 0) }}"></div>
   <div class="col-md-3"><label class="fl">{{ tr('حد المستخدمين', 'User limit') }}</label><input class="fc" type="number" min="1" name="limit_users" value="{{ old('limit_users', $plan->limits['users'] ?? '') }}" placeholder="∞"></div>

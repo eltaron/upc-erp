@@ -46,6 +46,26 @@ class Tenant extends Model
         return $this->hasMany(NumberingSequence::class);
     }
 
+    /** Tenant's pricing market code (SA/EG); inferred from currency if unset. */
+    public function marketCode(): string
+    {
+        if (! empty($this->market)) {
+            return strtoupper($this->market);
+        }
+        foreach (config('saas.markets', []) as $code => $market) {
+            if (strtoupper($this->currency ?? '') === strtoupper($market['currency'] ?? '')) {
+                return strtoupper($code);
+            }
+        }
+
+        return strtoupper(config('saas.default_market', 'SA'));
+    }
+
+    public function marketConfig(): array
+    {
+        return config('saas.markets.'.$this->marketCode(), []);
+    }
+
     public function isSuspended(): bool
     {
         return $this->status === 'suspended';

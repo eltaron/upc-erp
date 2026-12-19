@@ -14,7 +14,7 @@
 <th>{{ tr('نهاية التجربة', 'Trial ends') }}</th><th>{{ tr('نهاية الفترة', 'Period end') }}</th><th></th></tr></thead><tbody>
 @forelse ($subscriptions as $sub)
 <tr><td><a href="{{ route('platform.tenants.show', $sub->tenant) }}">{{ $sub->tenant?->name }}</a></td>
-<td>{{ $sub->plan?->name }}<br><small class="muted">{{ number_format($sub->plan?->price_monthly ?? 0, 0) }} {{ $sub->plan?->currency }}</small></td>
+<td>{{ $sub->plan?->name }}<br><small class="muted">@if ($sub->plan){{ number_format($sub->plan->priceForTenant($sub->tenant)['amount'], 0) }} {{ $sub->plan->priceForTenant($sub->tenant)['currency'] }}@endif</small></td>
 <td><span class="badge-soft {{ $sub->status === 'active' ? 'badge-ok' : ($sub->status === 'trial' ? 'badge-info' : 'badge-warn') }}">{{ $sub->status }}</span></td>
 <td>{{ $sub->trial_ends_at?->format('Y-m-d') ?? '—' }}</td><td>{{ $sub->current_period_end?->format('Y-m-d') ?? '—' }}</td>
 <td><a class="bt gh sm" href="{{ route('platform.subscriptions.edit', $sub) }}">{{ tr('تعديل', 'Edit') }}</a></td></tr>

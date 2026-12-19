@@ -28,7 +28,13 @@ class ProvisionTenantService
         ?string $adminEmail = null,
         ?string $adminName = null,
         ?string $adminPassword = null,
+        ?string $market = null,
     ): array {
+        $market = strtoupper($market ?: config('saas.default_market', 'SA'));
+        $marketConfig = config("saas.markets.{$market}");
+        if (! $marketConfig) {
+            throw new InvalidArgumentException("Unknown market [{$market}].");
+        }
         $slug = Str::slug($slug);
         if ($slug === '' || Tenant::where('slug', $slug)->exists()) {
             throw new InvalidArgumentException("Tenant [$slug] already exists or is invalid.");
@@ -45,14 +51,16 @@ class ProvisionTenantService
         $adminPassword = $adminPassword ?: Str::password(14);
         $trialDays = (int) ($plan->trial_days ?? config('saas.trial_days', 14));
 
-        return DB::transaction(function () use ($name, $slug, $plan, $adminEmail, $adminName, $adminPassword, $generated, $trialDays) {
+        return DB::transaction(function () use ($name, $slug, $plan, $adminEmail, $adminName, $adminPassword, $generated, $trialDays, $market, $marketConfig) {
             $tenant = Tenant::create([
                 'name' => $name,
                 'display_name' => $name,
                 'slug' => $slug,
                 'status' => 'active',
-                'currency' => $plan->currency ?: config('upc.currency', 'SAR'),
-                'vat_rate' => config('upc.vat_rate', 15),
+                'market' => $market,
+                'currency' => $marketConfig['currency'],
+                'vat_rate' => $marketConfig['vat_rate'],
+                'timezone' => $marketConfig['timezone'],
             ]);
 
             Subscription::create([

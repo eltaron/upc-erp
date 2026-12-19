@@ -21,6 +21,17 @@ return [
     'tenant_header' => env('SAAS_TENANT_HEADER', 'X-Tenant-Slug'),
     'trial_days' => (int) env('SAAS_TRIAL_DAYS', 14),
 
+    // Dual-market pricing (approved 2026-12-19). Regional plan prices
+    // live in plan_prices; a tenant's market decides which price +
+    // currency its subscription invoices use. Prices are before VAT.
+    'default_market' => env('SAAS_DEFAULT_MARKET', 'SA'),
+    'markets' => [
+        'SA' => ['name' => 'Saudi Arabia', 'name_ar' => 'السعودية', 'currency' => 'SAR',
+            'vat_rate' => 15, 'timezone' => 'Asia/Riyadh'],
+        'EG' => ['name' => 'Egypt', 'name_ar' => 'مصر', 'currency' => 'EGP',
+            'vat_rate' => 14, 'timezone' => 'Africa/Cairo'],
+    ],
+
     // WhatsApp + Telegram messaging (Sprint 18); empty credentials = stub
     'messaging' => [
         'whatsapp' => [

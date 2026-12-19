@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Plan;
+use App\Models\PlanPrice;
 use App\Models\Subscription;
 use App\Models\Tenant;
 use App\Models\User;
@@ -24,10 +25,29 @@ class SaasSeeder extends Seeder
             $p['slug'] => Plan::updateOrCreate(['slug' => $p['slug']], $p),
         ]);
 
+        // Dual-market pricing (approved): SA SAR + EG EGP, before VAT.
+        $regional = [
+            'basic' => ['SA' => 199, 'EG' => 1499],
+            'pro' => ['SA' => 499, 'EG' => 2999],
+            'enterprise' => ['SA' => 999, 'EG' => 5999],
+        ];
+        foreach ($regional as $slug => $markets) {
+            foreach ($markets as $market => $amount) {
+                PlanPrice::updateOrCreate(
+                    ['plan_id' => $plans[$slug]->id, 'market' => $market],
+                    ['currency' => config("saas.markets.{$market}.currency"), 'price_monthly' => $amount]
+                );
+            }
+        }
+
         $tenant = Tenant::updateOrCreate(
             ['slug' => config('saas.default_tenant', 'upc')],
             ['name' => env('SAAS_DEFAULT_TENANT_NAME', 'UPC'), 'status' => 'active']
         );
+
+        if (empty($tenant->market)) {
+            $tenant->update(['market' => config('saas.default_market', 'SA')]);
+        }
 
         Subscription::updateOrCreate(
             ['tenant_id' => $tenant->id],

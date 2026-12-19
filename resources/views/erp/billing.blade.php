@@ -39,7 +39,7 @@
   <div class="stat-grid">
     <div class="stat-card"><b>{{ $subscription?->plan?->name ?? '—' }}</b><span>{{ tr('الخطة الحالية', 'Current plan') }}</span></div>
     <div class="stat-card"><b>{{ $subscription?->status ?? '—' }}</b><span>{{ tr('حالة الاشتراك', 'Subscription status') }}</span></div>
-    <div class="stat-card"><b>{{ $subscription ? number_format((float) $subscription->plan?->price_monthly, 2).' '.$subscription->plan?->currency : '—' }}</b><span>{{ tr('السعر الشهري', 'Monthly price') }}</span></div>
+    <div class="stat-card"><b>{{ $subscription?->plan ? number_format($subscription->plan->priceForTenant($tenant)['amount'], 2).' '.$subscription->plan->priceForTenant($tenant)['currency'] : '—' }}</b><span>{{ tr('السعر الشهري', 'Monthly price') }}</span></div>
     <div class="stat-card"><b>{{ ($subscription?->current_period_end ?? $subscription?->trial_ends_at)?->format('Y-m-d') ?? '—' }}</b><span>{{ tr('نهاية الفترة / التجربة', 'Period / trial end') }}</span></div>
   </div>
 
