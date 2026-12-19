@@ -27,7 +27,7 @@ class UnitBookingController extends Controller
     private function guardPlan(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('online-booking') && ! $tenant->entitledTo('real-estate')) {
+        if ($tenant && ! $tenant->entitledTo('online-booking')) {
             abort(404);
         }
     }

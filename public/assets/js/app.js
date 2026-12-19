@@ -68,7 +68,8 @@
         ['contracts', 'fa-solid fa-file-contract', 'العقود', 'Contracts'],
         ['finance-reports', 'fa-solid fa-chart-pie', 'تقارير مالية', 'Finance reports'],
         ['supplier-payments', 'fa-solid fa-money-bill-transfer', 'مدفوعات الموردين', 'Supplier payments'],
-        ['billing', 'fa-solid fa-credit-card', 'اشتراك المنصة', 'Platform billing']
+        ['billing', 'fa-solid fa-credit-card', 'اشتراك المنصة', 'Platform billing'],
+        ['site-panel', 'fa-solid fa-globe', 'لوحة موقعي', 'My site panel']
       ] },
       { sec: { ar: 'المشتريات والأصول', en: 'Procurement & assets' }, items: [
         ['suppliers', 'fa-solid fa-truck-field', 'الموردون', 'Suppliers'],
@@ -131,7 +132,7 @@
   A.PAGE_MODULE = {
     'line-items': 'quotations', 'client-360': 'clients', 'supplier-payments': 'payments',
     'rent-ledger': 'real-estate-leases', 'late-fees': 'real-estate-installments',
-    'hr-insights': 'employees', 'payslip': 'payroll', 'billing': 'dashboard',
+    'hr-insights': 'employees', 'payslip': 'payroll', 'billing': 'dashboard', 'site-panel': 'settings',
     'boq': 'contracting-boq', 'variation-orders': 'contracting-variations',
     'subcontractors': 'contracting-subcontractors', 'subcontract-agreements': 'contracting-subcontractors',
     'progress-certificates': 'contracting-certificates', 'warehouses': 'inventory',
@@ -140,9 +141,18 @@
     'brokers': 'real-estate-brokers', 'commissions': 'real-estate-brokers', 'leases': 'real-estate-leases',
     'real-estate-reports': 'real-estate-units'
   };
+  // Sprint 22: package entitlements from boot data (null = unrestricted).
+  A.planAllows = page => {
+    const plan = (window.UPC_BOOT || {}).plan;
+    if (!plan || !Array.isArray(plan.modules)) return true;
+    const mod = page === 'ai-assistant' ? 'ai-assistant' : (A.PAGE_MODULE[page] || page);
+    return plan.modules.includes(mod) || plan.modules.includes(page)
+      || plan.modules.some(x => mod.startsWith(x + '-') || page.startsWith(x + '-'));
+  };
   A.can = page => {
     if (document.body.dataset.scope === 'portal') return true;
     const r = A.role(); if (!r) return false;
+    if (!A.planAllows(page)) return false;
     const m = r.modules || [];
     const mod = A.PAGE_MODULE[page] || page;
     // exact module, wildcard, or a group prefix ('crm' grants 'crm-leads', 'cms' grants 'cms-media'…)

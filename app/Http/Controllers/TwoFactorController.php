@@ -101,6 +101,9 @@ class TwoFactorController extends Controller
         Auth::guard('web')->login($user, (bool) $request->session()->pull('pending_2fa_remember'));
         $request->session()->regenerate();
         $request->session()->put('auth_session_version_web', (int) ($user->session_version ?? 1));
+        if ($user->tenant_id && ($slug = \App\Models\Tenant::whereKey($user->tenant_id)->value('slug'))) {
+            $request->session()->put('tenant_slug', $slug);
+        }
         $user->forceFill(['last_login_at' => now()])->saveQuietly();
         ActivityLog::create(['user_id' => $user->id, 'action' => 'login-2fa', 'label' => $user->email, 'ip' => $request->ip()]);
 

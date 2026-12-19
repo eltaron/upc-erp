@@ -64,9 +64,21 @@ class Boot
         $u = auth('web')->user();
         $user = $u ? ['id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role?->slug, 'isPlatformAdmin' => $u->isPlatformAdmin(), 'platformUrl' => $u->isPlatformAdmin() ? route('platform.dashboard') : null] : null;
 
+        $tenant = app(\App\Saas\TenantContext::class)->get();
+        $plan = $tenant?->plan();
+
         return self::base('erp', $user, [], url('erp/api'), true) + [
             'logout' => route('erp.logout'),
             'sortable' => self::sortable(),
+            // Sprint 22: package entitlements for the ERP menu — the JS
+            // shell hides modules outside the tenant's package.
+            // modules = null means unrestricted (no plan / '*').
+            'plan' => $plan ? [
+                'slug' => $plan->slug,
+                'name' => $plan->displayName(),
+                'accountType' => $plan->account_type,
+                'modules' => in_array('*', $plan->modules ?? [], true) ? null : array_values($plan->modules ?? []),
+            ] : null,
         ];
     }
 

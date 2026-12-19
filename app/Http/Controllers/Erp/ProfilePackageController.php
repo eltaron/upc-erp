@@ -14,11 +14,12 @@ use Illuminate\Support\Str;
 /** Sprint 19 — staff management of profiles, service packages and orders. */
 class ProfilePackageController extends Controller
 {
-    private function guard(): void
+    /** Sprint 22 strict: profiles and service-packages are separate entitlements. */
+    private function guard(string $module = 'profiles'): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('profiles') && ! $tenant->entitledTo('cms')) {
-            abort(403, tr('البروفايلات والباقات غير مشمولة في خطة الاشتراك', 'Profiles/packages are not included in your plan'));
+        if ($tenant && ! $tenant->entitledTo($module)) {
+            abort(403, tr('هذه الوحدة غير مشمولة في خطة الاشتراك الحالية', 'This module is not included in your current plan'));
         }
     }
 
@@ -67,7 +68,7 @@ class ProfilePackageController extends Controller
 
     public function packages(): JsonResponse
     {
-        $this->guard();
+        $this->guard('service-packages');
 
         return response()->json(['data' => ServicePackage::query()->orderBy('sort')->get()
             ->map(fn ($p) => ['id' => $p->id, 'slug' => $p->slug, 'name' => $p->name, 'nameAr' => $p->name_ar,
@@ -77,7 +78,7 @@ class ProfilePackageController extends Controller
 
     public function storePackage(Request $request): JsonResponse
     {
-        $this->guard();
+        $this->guard('service-packages');
         $data = $request->validate([
             'name' => 'required|string|max:160', 'nameAr' => 'nullable|string|max:160',
             'slug' => 'nullable|string|max:80', 'description' => 'nullable|string|max:2000',
@@ -101,7 +102,7 @@ class ProfilePackageController extends Controller
 
     public function orders(): JsonResponse
     {
-        $this->guard();
+        $this->guard('service-packages');
 
         return response()->json(['data' => PackageOrder::query()->with('package:id,name')
             ->orderByDesc('id')->limit(200)->get()
@@ -114,7 +115,7 @@ class ProfilePackageController extends Controller
     /** Confirm order payment: marks order + its invoice paid. */
     public function confirmOrderPaid(int $id): JsonResponse
     {
-        $this->guard();
+        $this->guard('service-packages');
         $order = PackageOrder::query()->with('invoice')->findOrFail($id);
         abort_if($order->status === 'paid', 422, tr('الطلب مدفوع بالفعل', 'Order already paid'));
         $order->forceFill(['status' => 'paid', 'paid_at' => now()])->save();

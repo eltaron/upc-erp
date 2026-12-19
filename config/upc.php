@@ -45,6 +45,7 @@ return [
         ]],
         ['ar' => 'إدارة الموقع (CMS)', 'en' => 'Website (CMS)', 'items' => [
             ['cms-settings', 'fa-solid fa-sliders', 'الهوية والإعدادات', 'Identity & settings'],
+            ['site-panel', 'fa-solid fa-globe', 'لوحة موقعي', 'My site panel'],
             ['cms-home', 'fa-solid fa-house', 'محتوى الصفحة الرئيسية', 'Homepage content'],
             ['cms-projects', 'fa-solid fa-city', 'مشاريع الموقع', 'Website projects'],
             ['cms-services', 'fa-solid fa-gears', 'الخدمات', 'Services'],

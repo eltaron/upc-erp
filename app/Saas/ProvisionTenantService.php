@@ -3,6 +3,7 @@
 namespace App\Saas;
 
 use App\Models\Plan;
+use App\Models\Profile;
 use App\Models\Role;
 use App\Models\Subscription;
 use App\Models\Tenant;
@@ -19,7 +20,12 @@ use InvalidArgumentException;
 class ProvisionTenantService
 {
     /**
-     * @return array{tenant: Tenant, admin: User, password: string, generated_password: bool}
+     * @param  string|null  $adminPasswordHash  pre-hashed password (signup approval);
+     *                                          takes precedence over $adminPassword and
+     *                                          is never returned to the caller
+     * @param  array  $tenantAttributes  extra tenant columns (account_type,
+     *                                   company_type, specializations, role_seats)
+     * @return array{tenant: Tenant, admin: User, password: ?string, generated_password: bool}
      */
     public function provision(
         string $name,
@@ -29,6 +35,8 @@ class ProvisionTenantService
         ?string $adminName = null,
         ?string $adminPassword = null,
         ?string $market = null,
+        ?string $adminPasswordHash = null,
+        array $tenantAttributes = [],
     ): array {
         $market = strtoupper($market ?: config('saas.default_market', 'SA'));
         $marketConfig = config("saas.markets.{$market}");
@@ -47,12 +55,23 @@ class ProvisionTenantService
         }
 
         $adminEmail = $adminEmail ?: "admin@{$slug}.example";
-        $generated = ! $adminPassword;
-        $adminPassword = $adminPassword ?: Str::password(14);
+        $generated = ! $adminPassword && ! $adminPasswordHash;
+        // A pre-hashed password is stored as-is (the User 'hashed' cast
+        // leaves already-hashed values untouched) and never echoed back.
+        $storedPassword = $adminPasswordHash ?: ($adminPassword ?: Str::password(14));
+        $returnedPassword = $adminPasswordHash ? null : $storedPassword;
         $trialDays = (int) ($plan->trial_days ?? config('saas.trial_days', 14));
 
-        return DB::transaction(function () use ($name, $slug, $plan, $adminEmail, $adminName, $adminPassword, $generated, $trialDays, $market, $marketConfig) {
-            $tenant = Tenant::create([
+        return DB::transaction(function () use ($name, $slug, $plan, $adminEmail, $adminName, $storedPassword, $returnedPassword, $generated, $trialDays, $market, $marketConfig, $tenantAttributes) {
+            // Sprint 23: default public-site theme by account type
+            // (engineer → eng-nour, company → upc) unless explicitly set.
+            $accountType = $tenantAttributes['account_type'] ?? $plan->account_type;
+            $tenantAttributes['account_type'] ??= $accountType;
+            $tenantAttributes['theme'] = SiteTheme::normalize(
+                $tenantAttributes['theme'] ?? null, $accountType);
+            $tenantAttributes['site_published'] ??= true;
+
+            $tenant = Tenant::create($tenantAttributes + [
                 'name' => $name,
                 'display_name' => $name,
                 'slug' => $slug,
@@ -99,16 +118,33 @@ class ProvisionTenantService
                 'tenant_id' => $tenant->id,
                 'name' => $adminName ?: $name.' Admin',
                 'email' => $adminEmail,
-                'password' => $adminPassword,
+                'password' => $storedPassword,
                 'status' => 'active',
                 'role_id' => $adminRole->id,
                 'is_platform_admin' => false,
             ]);
 
+            // Sprint 23: every account gets themed public pages from day
+            // one (/site/{slug} + /profile/{slug}); slug is globally unique
+            // for profiles, so only claim it when free.
+            if (! Profile::withoutTenantScope()->where('slug', $slug)->exists()) {
+                Profile::withoutTenantScope()->create([
+                    'tenant_id' => $tenant->id,
+                    'user_id' => $admin->id,
+                    'type' => $accountType === 'engineer' ? 'engineer' : 'company',
+                    'slug' => $slug,
+                    'name' => $name,
+                    'headline' => Plan::ACCOUNT_TYPE_LABELS[$accountType]['ar'] ?? null,
+                    'email' => $adminEmail,
+                    'theme' => $tenant->theme,
+                    'published' => true,
+                ]);
+            }
+
             return [
                 'tenant' => $tenant,
                 'admin' => $admin,
-                'password' => $adminPassword,
+                'password' => $returnedPassword,
                 'generated_password' => $generated,
             ];
         });

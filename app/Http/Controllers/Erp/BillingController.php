@@ -6,7 +6,10 @@ use App\Erp\SettingsBridge;
 use App\Http\Controllers\Controller;
 use App\Models\BillingInvoice;
 use App\Saas\DocumentNumbering;
+use App\Models\SignupRequest;
+use App\Saas\CompanyProfile;
 use App\Saas\QuotaService;
+use App\Saas\SeatService;
 use App\Saas\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -28,6 +31,10 @@ class BillingController extends Controller
             'invoices' => BillingInvoice::where('tenant_id', $tenant->id)
                 ->with(['plan', 'payments'])->latest()->paginate(15),
             'usage' => QuotaService::summary($tenant),
+            // Sprint 22: current package + role seats + company profile.
+            'seats' => SeatService::summary($tenant),
+            'companyTypes' => SignupRequest::COMPANY_TYPES,
+            'specializationPresets' => SignupRequest::SPECIALIZATIONS,
             'company' => (array) SettingsBridge::get('company'),
             'numbering' => DocumentNumbering::allFor($tenant),
             'canManage' => $request->user()->canAccess('settings'),
@@ -47,10 +54,57 @@ class BillingController extends Controller
             'plan' => $plan ? $plan->only(['id', 'name', 'slug']) + [
                 'price_monthly' => $price['amount'], 'currency' => $price['currency'],
                 'price_market' => $price['market'], 'price_fallback' => $price['fallback'],
+                'account_type' => $plan->account_type, 'name_ar' => $plan->name_ar,
+                'modules' => $plan->modules,
             ] : null,
+            'account_type' => $tenant->account_type,
+            'company_type' => $tenant->company_type,
+            'specializations' => $tenant->specializations,
+            'seats' => SeatService::summary($tenant),
             'subscription' => $tenant->subscription?->only(['id', 'status', 'trial_ends_at', 'current_period_start', 'current_period_end']),
             'usage' => QuotaService::summary($tenant),
         ]);
+    }
+
+    /**
+     * Tenant admin adjusts own role-seat allocation. Total seats may not
+     * exceed the package user limit; engineer accounts stay single-user.
+     */
+    public function updateSeats(Request $request): RedirectResponse|JsonResponse
+    {
+        abort_unless($request->user()->canAccess('settings'), 403);
+        $tenant = app(TenantContext::class)->get();
+        abort_unless($tenant, 404);
+
+        $seats = SeatService::validateAllocation(
+            $tenant, CompanyProfile::validatedSeats($request), enforcePlanLimit: true);
+        $tenant->update(['role_seats' => $seats]);
+
+        if ($request->wantsJson()) {
+            return response()->json(['seats' => SeatService::summary($tenant->fresh())]);
+        }
+
+        return back()->with('success', tr('تم تحديث مقاعد الأدوار.', 'Role seats updated.'));
+    }
+
+    /** Tenant admin edits own company type + specializations. */
+    public function updateCompanyProfile(Request $request): RedirectResponse|JsonResponse
+    {
+        abort_unless($request->user()->canAccess('settings'), 403);
+        $tenant = app(TenantContext::class)->get();
+        abort_unless($tenant, 404);
+
+        $tenant->update(CompanyProfile::validated($request, $tenant));
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'company_type' => $tenant->company_type,
+                'company_type_label' => $tenant->companyTypeLabel(),
+                'specializations' => $tenant->specializations,
+            ]);
+        }
+
+        return back()->with('success', tr('تم تحديث نوع الشركة والتخصصات.', 'Company type and specializations updated.'));
     }
 
     public function invoices(): JsonResponse

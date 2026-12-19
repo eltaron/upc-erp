@@ -50,6 +50,8 @@
     <a href="{{ route('platform.subscriptions.index') }}" class="{{ request()->routeIs('platform.subscriptions.*') ? 'active' : '' }}"><i class="fa-solid fa-credit-card"></i> {{ tr('الاشتراكات', 'Subscriptions') }}</a>
     <a href="{{ route('platform.billing.index') }}" class="{{ request()->routeIs('platform.billing.*') ? 'active' : '' }}"><i class="fa-solid fa-file-invoice-dollar"></i> {{ tr('الفوترة', 'Billing') }}</a>
     <a href="{{ route('platform.users.index') }}" class="{{ request()->routeIs('platform.users.*') ? 'active' : '' }}"><i class="fa-solid fa-users-gear"></i> {{ tr('المستخدمون', 'Users') }}</a>
+    <a href="{{ route('platform.reports.index') }}" class="{{ request()->routeIs('platform.reports.*') ? 'active' : '' }}"><i class="fa-solid fa-chart-line"></i> {{ tr('التقارير', 'Reports') }}</a>
+    <a href="{{ route('platform.signup-requests.index') }}" class="{{ request()->routeIs('platform.signup-requests.*') ? 'active' : '' }}"><i class="fa-solid fa-user-plus"></i> {{ tr('طلبات التسجيل', 'Signup requests') }}@php $pendingSignups = \Illuminate\Support\Facades\Schema::hasTable('signup_requests') ? \App\Models\SignupRequest::pending()->count() : 0; @endphp @if($pendingSignups) <span class="badge-soft badge-warn">{{ $pendingSignups }}</span>@endif</a>
   </nav>
 
   @if (session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif

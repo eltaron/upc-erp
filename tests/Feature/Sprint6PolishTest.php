@@ -340,7 +340,8 @@ class Sprint6PolishTest extends TestCase
             'title' => ['ar' => 'مشروع شركة أخرى', 'en' => 'Other tenant project'],
             'published' => true, 'sort' => 999,
         ]);
-        $html = $this->get('/')->assertOk()->getContent();
+        // Sprint 21: company site boot data moved from `/` (SaaS landing) to /company.
+        $html = $this->get('/company')->assertOk()->getContent();
         $this->assertStringNotContainsString('other-tenant-secret-project', $html);
     }
 

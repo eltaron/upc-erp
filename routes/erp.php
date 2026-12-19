@@ -43,10 +43,24 @@ Route::middleware('auth:web')->group(function () {
     });
     Route::post('/logout', [AuthController::class, 'logout'])->defaults('area', 'erp')->name('logout');
 
+    // Sprint 23: tenant control panel — own public site/theme/services
+    Route::prefix('site-panel')->name('site-panel.')->controller(\App\Http\Controllers\Erp\SitePanelController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'update')->name('update');
+        Route::post('/services', 'storeService')->name('services.store');
+        Route::put('/services/{id}', 'updateService')->name('services.update');
+        Route::delete('/services/{id}', 'destroyService')->name('services.destroy');
+        Route::post('/packages', 'storePackage')->name('packages.store');
+        Route::put('/packages/{id}', 'updatePackage')->name('packages.update');
+        Route::delete('/packages/{id}', 'destroyPackage')->name('packages.destroy');
+    });
+
     // Tenant subscription billing + usage + numbering (before generic API)
     Route::get('/billing', [BillingController::class, 'index'])->name('billing');
     Route::post('/billing/branding', [BillingController::class, 'updateBranding'])->name('billing.branding');
     Route::post('/billing/numbering', [BillingController::class, 'updateNumbering'])->name('billing.numbering.update');
+    Route::post('/billing/seats', [BillingController::class, 'updateSeats'])->name('billing.seats.update');
+    Route::post('/billing/company-profile', [BillingController::class, 'updateCompanyProfile'])->name('billing.company-profile.update');
     Route::prefix('api')->name('api.')->controller(BillingController::class)->group(function () {
         Route::get('/billing/usage', 'usage')->name('billing.usage');
         Route::get('/billing/invoices', 'invoices')->name('billing.invoices');

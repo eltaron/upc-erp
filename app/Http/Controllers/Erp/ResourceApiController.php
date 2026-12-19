@@ -84,6 +84,7 @@ class ResourceApiController extends Controller
     {
         $map = $this->writable($request, $resource);
         $this->guardQuota($request, $resource);
+        $this->guardSeat($request, $resource);
         $class = $map->def()['model'];
         $model = new $class;
 
@@ -122,6 +123,7 @@ class ResourceApiController extends Controller
         }
         $map = $this->writable($request, $resource);
         $model = $this->find($map, $id);
+        $this->guardSeat($request, $resource, $model);
 
         $password = $this->extractPassword($request, $resource, false);
         $saved = $this->safely(fn () => DB::transaction(function () use ($map, $model, $request, $password, $resource) {
@@ -281,15 +283,47 @@ class ResourceApiController extends Controller
     /** Plan quota enforcement on create (users/clients/projects/units). */
     private function guardQuota(Request $request, string $resource): void
     {
-        $key = \App\Saas\QuotaService::RESOURCE_KEYS[$resource] ?? null;
         $tenant = app(TenantContext::class)->get();
-        if (! $key || ! $tenant) {
+        if (! $tenant) {
+            return;
+        }
+        // Sprint 22: storage quota gates new media uploads.
+        if ($resource === 'media') {
+            \App\Saas\QuotaService::guard($tenant, 'storage_mb');
+
+            return;
+        }
+        $key = \App\Saas\QuotaService::RESOURCE_KEYS[$resource] ?? null;
+        if (! $key) {
             return;
         }
         if ($key === 'clients' && ! filter_var($request->input('portal', $request->input('portal_access', false)), FILTER_VALIDATE_BOOLEAN)) {
             return; // quota counts portal clients only
         }
         \App\Saas\QuotaService::guard($tenant, $key);
+    }
+
+    /**
+     * Sprint 22 role-seat enforcement on ERP user create / role change.
+     * Runs after the plan user quota; both must pass.
+     */
+    private function guardSeat(Request $request, string $resource, ?Model $existing = null): void
+    {
+        if ($resource !== 'users') {
+            return;
+        }
+        $tenant = app(TenantContext::class)->get();
+        if (! $tenant) {
+            return;
+        }
+        // Only a create, or an update that actually asks for a role, can
+        // consume a new seat; profile-only edits never trip the guard.
+        if ($existing && ! $request->hasAny(['role', 'role_id'])) {
+            return;
+        }
+        $seatType = \App\Saas\SeatService::seatTypeForPayload(
+            $tenant, $request->only(['role', 'role_id']), $existing);
+        \App\Saas\SeatService::guard($tenant, $seatType, $existing?->getKey());
     }
 
     private function mapper(string $resource): ResourceMapper

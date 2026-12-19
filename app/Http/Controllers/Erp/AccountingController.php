@@ -18,7 +18,7 @@ class AccountingController extends Controller
     private function guard(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('accounting') && ! $tenant->entitledTo('finance')) {
+        if ($tenant && ! $tenant->entitledTo('accounting')) {
             abort(403, tr('المحاسبة غير مشمولة في خطة الاشتراك', 'Accounting is not included in your plan'));
         }
     }

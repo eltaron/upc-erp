@@ -19,7 +19,7 @@ class MaintenanceController extends Controller
     private function guard(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('maintenance') && ! $tenant->entitledTo('real-estate')) {
+        if ($tenant && ! $tenant->entitledTo('maintenance')) {
             abort(403, tr('وحدة الصيانة غير مشمولة في خطة الاشتراك', 'Maintenance is not included in your plan'));
         }
     }

@@ -16,7 +16,7 @@ class MessagingController extends Controller
     private function guard(): void
     {
         $tenant = app(TenantContext::class)->get();
-        if ($tenant && ! $tenant->entitledTo('messaging') && ! $tenant->entitledTo('notifications')) {
+        if ($tenant && ! $tenant->entitledTo('messaging')) {
             abort(403, tr('المراسلة غير مشمولة في خطة الاشتراك', 'Messaging is not included in your plan'));
         }
     }

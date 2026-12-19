@@ -20,6 +20,16 @@ class CrmSeeder extends Seeder
     public function run(): void
     {
         $crm = $this->data('crm');
+
+        // Sprint 25 idempotency: the source rows have no unique natural
+        // key (duplicate name+phone contacts/leads are real), so the
+        // import runs once — if the full dataset is already present,
+        // re-seeding is a no-op instead of duplicating 2,377 rows.
+        if (DB::table('crm_companies')->count() >= count($crm['crmCompanies'])
+            && DB::table('crm_contacts')->count() >= count($crm['crmContacts'])
+            && DB::table('crm_leads')->count() >= count($crm['crmLeads'])) {
+            return;
+        }
         $now = now();
         $owner = User::where('email', 'sales@ultra-progress.com')->value('id');
 
