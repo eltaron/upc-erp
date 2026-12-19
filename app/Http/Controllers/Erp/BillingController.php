@@ -39,8 +39,15 @@ class BillingController extends Controller
         $tenant = app(TenantContext::class)->get();
         abort_unless($tenant, 404);
 
+        $plan = $tenant->plan();
+        $price = $plan?->priceForTenant($tenant);
+
         return response()->json([
-            'plan' => $tenant->plan()?->only(['id', 'name', 'slug', 'price_monthly', 'currency']),
+            'market' => $tenant->marketCode(),
+            'plan' => $plan ? $plan->only(['id', 'name', 'slug']) + [
+                'price_monthly' => $price['amount'], 'currency' => $price['currency'],
+                'price_market' => $price['market'], 'price_fallback' => $price['fallback'],
+            ] : null,
             'subscription' => $tenant->subscription?->only(['id', 'status', 'trial_ends_at', 'current_period_start', 'current_period_end']),
             'usage' => QuotaService::summary($tenant),
         ]);

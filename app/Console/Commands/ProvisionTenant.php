@@ -22,7 +22,8 @@ class ProvisionTenant extends Command
         {--admin-email= : Tenant admin email}
         {--admin-name= : Tenant admin name}
         {--admin-password= : Tenant admin password (generated if omitted)}
-        {--plan=basic : Plan slug (basic|pro|enterprise)}';
+        {--plan=basic : Plan slug (basic|pro|enterprise)}
+        {--market= : Pricing market code (SA|EG), default SA}';
 
     protected $description = 'Provision a new SaaS tenant with roles, trial subscription and admin user';
 
@@ -42,6 +43,7 @@ class ProvisionTenant extends Command
                 $this->option('admin-email') ?: null,
                 $this->option('admin-name') ?: null,
                 $this->option('admin-password') ?: null,
+                $this->option('market') ?: null,
             );
         } catch (InvalidArgumentException $e) {
             $this->error($e->getMessage());

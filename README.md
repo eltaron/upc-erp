@@ -64,15 +64,20 @@ Production (MySQL): see `.env.production.example` and `DEPLOY.md`.
   (`App\Models\Concerns\BelongsToTenant`). Resolution order: subdomain
   of `SAAS_BASE_DOMAIN` → `X-Tenant-Slug` header → session →
   `SAAS_DEFAULT_TENANT` (see `config/saas.php`).
-- **Plans & entitlements:** Basic / Pro / Enterprise starter plans
-  (placeholder prices — set real pricing in Platform Admin). Module
+- **Plans & entitlements:** Basic / Pro / Enterprise with dual-market
+  pricing (before VAT): Saudi Arabia SAR 199/499/999 monthly, Egypt
+  EGP 1,499/2,999/5,999 monthly. Regional prices live in `plan_prices`
+  and are editable in Platform Admin; each tenant's market
+  (`tenants.market`, SA default) decides its invoice price, currency,
+  VAT rate (SA 15% / EG 14%) and timezone. Missing regional price
+  falls back to the default market, then the legacy plan price. Module
   entitlements and quotas (users, clients, projects, units, storage)
   are enforced server-side.
 - **Platform Admin** (`/platform`): tenants (provision, suspend,
   trial extension), plans, subscriptions with history, cross-tenant
   users, MRR dashboard, billing operations.
 - **Provisioning:**
-  `php artisan saas:provision-tenant "Acme Contracting" acme --admin-email=owner@acme.example --plan=pro`
+  `php artisan saas:provision-tenant "Acme Contracting" acme --admin-email=owner@acme.example --plan=pro --market=EG`
 - **Subscription billing:** invoices/payments, trial conversion,
   renewals (`saas:billing-cycle`, scheduled daily), past-due + grace
   enforcement, per-tenant branding/settings/currency/VAT and document

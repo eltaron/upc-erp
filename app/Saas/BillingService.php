@@ -61,7 +61,10 @@ class BillingService
     public static function createInvoice(Tenant $tenant, Subscription $subscription, string $reason = 'subscription', ?Carbon $periodStart = null, ?Carbon $periodEnd = null): BillingInvoice
     {
         $plan = $subscription->plan;
-        $amount = round((float) $plan->price_monthly, 2);
+        // Dual-market pricing: bill the tenant's market price/currency
+        // (SA→SAR, EG→EGP), falling back per Plan::resolvedPrice().
+        $price = $plan->priceForTenant($tenant);
+        $amount = $price['amount'];
         $taxRate = (float) ($tenant->vat_rate ?? config('upc.vat_rate', 15));
         $tax = round($amount * $taxRate / 100, 2);
         $isTrial = $subscription->status === 'trial';
@@ -83,11 +86,13 @@ class BillingService
             'tax_amount' => $tax,
             'total' => round($amount + $tax, 2),
             'amount_paid' => 0,
-            'currency' => $plan->currency ?: ($tenant->currency ?: config('upc.currency', 'SAR')),
+            'currency' => $price['currency'],
             'status' => $isTrial ? 'draft' : 'issued',
             'due_date' => $due->toDateString(),
             'issued_at' => $isTrial ? null : now(),
-            'meta' => ['reason' => $reason, 'proration' => 'none-full-period'],
+            'meta' => ['reason' => $reason, 'proration' => 'none-full-period',
+                'market' => $tenant->marketCode(), 'price_market' => $price['market'],
+                'price_fallback' => $price['fallback']],
         ]);
     }
 

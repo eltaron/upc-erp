@@ -15,7 +15,7 @@ class PlanController extends Controller
     public function index(): View
     {
         return view('platform.plans.index', [
-            'plans' => Plan::withCount('subscriptions')->orderBy('sort')->orderBy('price_monthly')->paginate(15),
+            'plans' => Plan::with('prices')->withCount('subscriptions')->orderBy('sort')->orderBy('price_monthly')->paginate(15),
         ]);
     }
 
@@ -26,7 +26,8 @@ class PlanController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        Plan::create($this->validated($request));
+        $plan = Plan::create($this->validated($request));
+        $this->syncPrices($request, $plan);
 
         return redirect()->route('platform.plans.index')->with('success', tr('تم إنشاء الخطة.', 'Plan created.'));
     }
@@ -39,8 +40,38 @@ class PlanController extends Controller
     public function update(Request $request, Plan $plan): RedirectResponse
     {
         $plan->update($this->validated($request, $plan));
+        $this->syncPrices($request, $plan);
 
         return redirect()->route('platform.plans.index')->with('success', tr('تم تحديث الخطة.', 'Plan updated.'));
+    }
+
+    /**
+     * Regional prices (prices[SA], prices[EG], …). Blank = leave/remove
+     * that market's row so billing falls back. The default market also
+     * mirrors into plans.price_monthly/currency for backward compat.
+     */
+    private function syncPrices(Request $request, Plan $plan): void
+    {
+        $data = $request->validate([
+            'prices' => ['nullable', 'array'],
+            'prices.*' => ['nullable', 'numeric', 'min:0', 'max:1000000'],
+        ]);
+        foreach (config('saas.markets', []) as $market => $config) {
+            $amount = $data['prices'][$market] ?? null;
+            if ($amount === null || $amount === '') {
+                if ($request->has('prices')) {
+                    $plan->prices()->where('market', $market)->delete();
+                }
+                continue;
+            }
+            $plan->prices()->updateOrCreate(
+                ['market' => $market],
+                ['currency' => $config['currency'], 'price_monthly' => $amount]
+            );
+            if ($market === strtoupper(config('saas.default_market', 'SA'))) {
+                $plan->update(['price_monthly' => $amount, 'currency' => $config['currency']]);
+            }
+        }
     }
 
     /** Deactivate/reactivate without touching existing subscriptions. */

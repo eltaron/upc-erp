@@ -18,8 +18,8 @@ class DashboardController extends Controller
         $latest = Subscription::with(['tenant', 'plan'])->whereIn('id', $latestIds)->get();
 
         $mrrByCurrency = $latest->where('status', 'active')
-            ->groupBy(fn ($s) => $s->plan?->currency ?? 'SAR')
-            ->map(fn ($rows) => $rows->sum(fn ($s) => (float) ($s->plan?->price_monthly ?? 0)));
+            ->groupBy(fn ($s) => $s->plan?->priceForTenant($s->tenant)['currency'] ?? 'SAR')
+            ->map(fn ($rows) => $rows->sum(fn ($s) => $s->plan?->priceForTenant($s->tenant)['amount'] ?? 0));
 
         return view('platform.dashboard', [
             'tenantCounts' => Tenant::query()->selectRaw('status, COUNT(*) as c')->groupBy('status')->pluck('c', 'status'),

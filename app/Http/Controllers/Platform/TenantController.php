@@ -35,7 +35,10 @@ class TenantController extends Controller
 
     public function create(): View
     {
-        return view('platform.tenants.create', ['plans' => Plan::where('is_active', true)->orderBy('sort')->get()]);
+        return view('platform.tenants.create', [
+            'plans' => Plan::with('prices')->where('is_active', true)->orderBy('sort')->get(),
+            'markets' => config('saas.markets', []),
+        ]);
     }
 
     public function store(Request $request, ProvisionTenantService $service): RedirectResponse
@@ -47,11 +50,13 @@ class TenantController extends Controller
             'admin_email' => ['required', 'email', 'max:255'],
             'admin_name' => ['nullable', 'string', 'max:255'],
             'admin_password' => ['nullable', 'string', 'min:8', 'max:255'],
+            'market' => ['nullable', Rule::in(array_keys(config('saas.markets', [])))],
         ]);
 
         $result = $service->provision(
             $data['name'], $data['slug'], Plan::findOrFail($data['plan_id']),
             $data['admin_email'], $data['admin_name'] ?? null, $data['admin_password'] ?? null,
+            $data['market'] ?? null,
         );
 
         return redirect()->route('platform.tenants.show', $result['tenant'])
@@ -78,7 +83,7 @@ class TenantController extends Controller
 
     public function edit(Tenant $tenant): View
     {
-        return view('platform.tenants.edit', compact('tenant'));
+        return view('platform.tenants.edit', ['tenant' => $tenant, 'markets' => config('saas.markets', [])]);
     }
 
     public function update(Request $request, Tenant $tenant): RedirectResponse
@@ -88,8 +93,16 @@ class TenantController extends Controller
             'slug' => ['required', 'string', 'max:63', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
                 Rule::unique('tenants', 'slug')->ignore($tenant->id)],
             'status' => ['required', Rule::in(['active', 'suspended'])],
+            'market' => ['nullable', Rule::in(array_keys(config('saas.markets', [])))],
         ]);
-        $tenant->update($data);
+        if (! empty($data['market']) && $data['market'] !== $tenant->marketCode()) {
+            // Market switch applies to future invoices; issued ones keep
+            // their currency/amounts. Align currency/VAT/timezone too.
+            $config = config('saas.markets.'.$data['market']);
+            $data += ['currency' => $config['currency'], 'vat_rate' => $config['vat_rate'],
+                'timezone' => $config['timezone']];
+        }
+        $tenant->update(array_filter($data, fn ($v) => $v !== null));
 
         return redirect()->route('platform.tenants.show', $tenant)
             ->with('success', tr('تم تحديث الشركة.', 'Tenant updated.'));

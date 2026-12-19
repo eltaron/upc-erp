@@ -6,7 +6,7 @@
 <th>{{ tr('الخطة', 'Plan') }}</th><th>{{ tr('السعر', 'Price') }}</th><th>{{ tr('التجربة', 'Trial') }}</th><th>{{ tr('الموديولات', 'Modules') }}</th><th>{{ tr('الاشتراكات', 'Subscriptions') }}</th><th>{{ tr('الحالة', 'Status') }}</th><th></th></tr></thead><tbody>
 @forelse ($plans as $plan)
 <tr><td><b>{{ $plan->name }}</b><br><small class="muted" dir="ltr">{{ $plan->slug }}</small></td>
-<td>{{ number_format($plan->price_monthly, 2) }} {{ $plan->currency }}</td>
+<td>@forelse ($plan->prices as $price)<div>{{ number_format($price->price_monthly, 2) }} {{ $price->currency }} <small class="muted">({{ $price->market }})</small></div>@empty{{ number_format($plan->price_monthly, 2) }} {{ $plan->currency }}@endforelse</td>
 <td>{{ $plan->trial_days ?? 14 }} {{ tr('يوم', 'days') }}</td>
 <td>{{ in_array('*', $plan->modules ?? [], true) ? tr('الكل', 'All') : count($plan->modules ?? []) }}</td>
 <td>{{ $plan->subscriptions_count }}</td>
