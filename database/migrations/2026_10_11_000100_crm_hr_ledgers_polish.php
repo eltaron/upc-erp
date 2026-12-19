@@ -76,7 +76,9 @@ return new class extends Migration
             $table->string('notes')->nullable();
             $table->json('meta')->nullable();
             $table->timestamps();
-            $table->unique(['tenant_id', 'installment_schedule_id', 'period_key']);
+            // Explicit short name: Laravel's generated name would be 73 chars,
+            // exceeding MySQL's 64-char identifier limit (error 1059).
+            $table->unique(['tenant_id', 'installment_schedule_id', 'period_key'], 'inst_late_fees_tenant_sched_period_unique');
         });
 
         Schema::table('crm_leads', function (Blueprint $table) {
